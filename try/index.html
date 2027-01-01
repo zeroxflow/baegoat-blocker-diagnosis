@@ -5,15 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fbf8f4">
-<title>배곳 · 헤일리 영어 Lesson 81 직접 체험</title>
-<meta name="description" content="헤일리 영어의 실제 Lesson 81 강의를 듣고, 어순 조립 → 말하기 → AI 억양 채점까지 10초 만에 직접 체험해 보세요.">
+<title>배곳 · 영어 듣고말해 365 무료 체험</title>
+<meta name="description" content="배곳에서 헤일리 영어 ‘영어 듣고말해 365’ 실제 Lesson 81 강의를 듣고, 어순 조립 → 말하기 → AI 억양 채점까지 30초 만에 무료 체험해 보세요.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/baegoat-favicon.png">
+<link rel="apple-touch-icon" href="assets/baegoat-apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="배곳">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="배곳 · 헤일리 영어와 10초 영어 체험">
-<meta property="og:description" content="자막으로 아는 영어를 듣고 말하는 영어로. 실제 소리 강의 → 어순·말하기 → AI 억양 채점.">
-<meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/try/lesson81-thumb.jpg">
+<meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/try/">
+<meta property="og:title" content="배곳 · 영어 듣고말해 365 무료 체험">
+<meta property="og:description" content="자막으로 아는 영어를 듣고 말하는 영어로. 실제 소리 강의 → 어순·말하기 → AI 억양 채점까지 배곳에서 무료로 체험해 보세요.">
+<meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/try/assets/baegoat-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="배곳 — 좋아하는 배움이 나의 실력으로">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배곳 · 영어 듣고말해 365 무료 체험">
+<meta name="twitter:description" content="자막으로 아는 영어를 듣고 말하는 영어로. 실제 소리 강의 → 어순·말하기 → AI 억양 채점까지 배곳에서 무료로 체험해 보세요.">
+<meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/try/assets/baegoat-og.png">
+<link rel="preload" href="assets/baegoat-logo.png" as="image">
 <link rel="preload" href="../assets/serif-kr.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="lesson81-thumb.jpg" as="image">
 <style>
@@ -21,8 +32,8 @@
 :root{
   --bg:#fbf8f4; --paper:#fffdfa; --paper-2:#f6f1e9;
   --ink:#1c1614; --ink-2:#403733; --ink-3:#5f554e; --muted:#877d73; --faint:#aa9f94;
-  --accent:#0b7a68; --accent-ink:#07584c; --accent-2:#12947e;
-  --sage:#e9f1ed; --sage-2:#f3f8f5;
+  --accent:#7a2a8c; --accent-ink:#5c1e6e; --accent-2:#9a45b0;
+  --sage:#f4e9f9; --sage-2:#faf4fd;
   --clay:#b4552d; --clay-bg:#fbf2ea; --clay-line:rgba(180,85,45,.22);
   --violet:#5b4bcf;
   --kakao:#fee500; --kakao-ink:#191919;
@@ -59,14 +70,16 @@ button{font-family:var(--f-sans);color:inherit}
 
 /* ── 공통 헤더 ── */
 .top{display:flex; align-items:center; justify-content:space-between; height:34px; flex:none}
-.brand{font-family:var(--f-serif); font-weight:800; font-size:25px; letter-spacing:-.04em; line-height:1; color:var(--ink)}
-.brand .dot{color:var(--accent); margin-left:1px}
+.brand{display:flex; align-items:center; flex:none; height:34px}
+.brand-logo{display:block; height:27px; width:auto}
+.appbrand{flex:none; display:inline-flex; align-items:center; margin-left:1px}
+.appbrand img{display:block; height:20px; width:auto}
 .badge{
   display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; color:var(--ink-3);
   background:rgba(255,253,250,.6); border:1px solid var(--hair-2); padding:5px 10px; border-radius:999px;
   letter-spacing:.02em; white-space:nowrap;
 }
-.badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px rgba(11,122,104,.12)}
+.badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px rgba(122,42,140,.12)}
 
 /* ── 3단계 헤어라인 레일 ── */
 .rail{flex:none; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; list-style:none; margin:14px 0 0; padding:0}
@@ -79,7 +92,7 @@ button{font-family:var(--f-sans);color:inherit}
 .rstep[data-state="active"] .rn{color:var(--accent)}
 .rstep[data-state="active"] .rd{color:var(--accent); opacity:.55}
 .rstep[data-state="active"] .rt{color:var(--ink); font-weight:800}
-.rstep[data-state="done"]{border-top-color:rgba(11,122,104,.4)}
+.rstep[data-state="done"]{border-top-color:rgba(122,42,140,.4)}
 .rstep[data-state="done"] .rn{color:var(--accent)}
 .rstep[data-state="done"] .rd{display:none}
 .rstep[data-state="done"] .rt{color:var(--ink-3)}
@@ -140,11 +153,11 @@ button{font-family:var(--f-sans);color:inherit}
 .cta{
   display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:58px; padding:0 16px;
   border:0; border-radius:16px; cursor:pointer; font-size:16.5px; font-weight:800; letter-spacing:-.025em; color:#fffdf8; line-height:1.15;
-  background:linear-gradient(180deg,#0e8573 0%,#0a6f60 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 28px -16px rgba(7,90,77,.7);
+  background:linear-gradient(180deg,#9a45b0 0%,#7a2a8c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 28px -16px rgba(90,30,107,.7);
   transition:transform .14s ease, box-shadow .14s ease, background .2s ease;
 }
-.cta:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 16px -12px rgba(7,90,77,.6)}
+.cta:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 16px -12px rgba(90,30,107,.6)}
 .cta .arr{display:inline-block; transition:transform .2s ease}
 .cta:hover .arr{transform:translateX(3px)}
 .cta-note{margin:11px 0 0; text-align:center; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:-.005em}
@@ -164,7 +177,7 @@ button{font-family:var(--f-sans);color:inherit}
 .mic-done b span{color:var(--accent); font-variant-numeric:tabular-nums}
 .mic-done em{display:block; margin-top:4px; font-style:normal; font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
 .mic-wave{display:flex; align-items:center; justify-content:center; gap:3px; height:56px; margin-top:14px; padding:0 2px}
-.mic-wave i{flex:1 1 0; max-width:5px; min-width:2px; border-radius:3px; background:linear-gradient(180deg,#169480 0%,#0b7a68 100%); opacity:.92}
+.mic-wave i{flex:1 1 0; max-width:5px; min-width:2px; border-radius:3px; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); opacity:.92}
 .mic-meter{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:11px; padding-top:10px; border-top:1px solid var(--hair); font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
 .mic-meter b{font-size:11.5px; font-weight:800; color:var(--accent-ink)}
 .teaser{position:relative; margin-top:12px; flex:none; border-radius:18px; border:1px solid var(--hair); background:var(--paper); box-shadow:var(--shadow); overflow:hidden; padding:15px 14px 12px; min-height:198px}
@@ -178,7 +191,7 @@ button{font-family:var(--f-sans);color:inherit}
 .teaser-blur .xl{font-family:var(--f-sans); font-size:9.5px; font-weight:600; fill:#8d837a}
 .teaser-cover{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px 18px}
 .teaser-msg{display:flex; flex-direction:column; align-items:center; padding:12px 16px 11px; border-radius:14px; background:rgba(255,253,250,.93); border:1px solid var(--hair); box-shadow:0 14px 28px -20px rgba(48,30,16,.4), 0 1px 0 rgba(255,255,255,.7) inset}
-.teaser-lock{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; color:var(--accent-ink); background:var(--sage); border:1px solid rgba(11,122,104,.24); margin-bottom:9px}
+.teaser-lock{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; color:var(--accent-ink); background:var(--sage); border:1px solid rgba(122,42,140,.24); margin-bottom:9px}
 .teaser-cover b{font-family:var(--f-serif); font-size:16.5px; font-weight:800; line-height:1.42; letter-spacing:-.025em; color:var(--ink)}
 .teaser-cover span:not(.teaser-lock){margin-top:6px; font-size:11px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
 
@@ -196,7 +209,7 @@ button{font-family:var(--f-sans);color:inherit}
 .prompt{margin:0; font-family:var(--f-serif); font-size:22px; font-weight:800; line-height:1.32; letter-spacing:-.025em; color:var(--ink)}
 .prompt-kr{margin:7px 0 0; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:-.015em}
 .okbar{display:flex; align-items:center; gap:10px; margin-top:20px; min-height:44px; animation:riseIn .5s cubic-bezier(.2,.8,.25,1) both}
-.ok-ic{flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fffdf8; display:grid; place-items:center; box-shadow:0 8px 14px -8px rgba(11,122,104,.7)}
+.ok-ic{flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fffdf8; display:grid; place-items:center; box-shadow:0 8px 14px -8px rgba(122,42,140,.7)}
 .ok-t{font-family:var(--f-serif); font-size:24px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1}
 .ok-wave{margin-left:auto; flex:none; display:flex; align-items:flex-end; justify-content:flex-end; gap:3px; height:22px}
 .ok-wave i{width:3px; border-radius:3px; background:var(--accent); height:36%; animation:wv 1s ease-in-out infinite}
@@ -220,7 +233,7 @@ button{font-family:var(--f-sans);color:inherit}
 }
 .slot.filled{border-color:transparent; background:transparent; padding:0}
 .slot.next{border-color:var(--accent); background:var(--sage-2); animation:slotPulse 1.9s ease-in-out infinite}
-@keyframes slotPulse{0%,100%{box-shadow:0 0 0 0 rgba(11,122,104,0)}50%{box-shadow:0 0 0 4px rgba(11,122,104,.1)}}
+@keyframes slotPulse{0%,100%{box-shadow:0 0 0 0 rgba(122,42,140,0)}50%{box-shadow:0 0 0 4px rgba(122,42,140,.1)}}
 .sentence .chip{height:42px; padding:0 13px; font-size:18px}
 .chip{
   display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 15px; border-radius:11px;
@@ -230,14 +243,14 @@ button{font-family:var(--f-sans);color:inherit}
   user-select:none; -webkit-user-select:none; touch-action:manipulation; line-height:1;
 }
 .chip:active{transform:translateY(1px); box-shadow:0 0 0 rgba(30,24,20,.12), 0 4px 8px -6px rgba(30,24,20,.26)}
-.chip.placed{background:var(--sage); border-color:rgba(11,122,104,.38); color:var(--accent-ink); box-shadow:0 1px 0 rgba(11,122,104,.2), 0 8px 14px -10px rgba(11,122,104,.34)}
+.chip.placed{background:var(--sage); border-color:rgba(122,42,140,.38); color:var(--accent-ink); box-shadow:0 1px 0 rgba(122,42,140,.2), 0 8px 14px -10px rgba(122,42,140,.34)}
 .sentence.correct .chip{animation:chipPop .5s cubic-bezier(.2,.8,.25,1) both; animation-delay:calc(var(--i, 0) * 70ms)}
 @keyframes chipPop{0%{transform:scale(1)}42%{transform:scale(1.1) translateY(-2px)}100%{transform:scale(1)}}
 
 /* 오답 즉시 해설 — 자리별 하이라이트 (초록 = 맞은 자리 / 장미 = 틀린 자리) */
 .sentence.evaluated .slot{position:relative; border-style:solid; padding:0 4px}
 .sentence.evaluated .slot .chip{height:34px; padding:0 9px; border:0; background:transparent; box-shadow:none; cursor:default; font-size:17px}
-.slot.ok{border-color:rgba(11,122,104,.45); background:var(--sage)}
+.slot.ok{border-color:rgba(122,42,140,.45); background:var(--sage)}
 .slot.ok .chip{color:var(--accent-ink)}
 .slot.bad{border-color:rgba(190,86,60,.42); background:#fbede6}
 .slot.bad .chip{color:#8f3d25; text-decoration:line-through; text-decoration-thickness:1.5px; text-decoration-color:rgba(190,86,60,.5)}
@@ -321,7 +334,7 @@ button{font-family:var(--f-sans);color:inherit}
 .sent-mini .kr{margin-top:6px; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:-.015em}
 .micstage{margin:auto 0; padding:16px 0 14px; display:flex; flex-direction:column; align-items:center; text-align:center}
 .micwrap{position:relative; width:136px; height:136px; display:grid; place-items:center}
-.halo{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(11,122,104,.15) 0%, rgba(11,122,104,0) 68%); animation:halo 2.8s ease-out infinite}
+.halo{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(122,42,140,.15) 0%, rgba(122,42,140,0) 68%); animation:halo 2.8s ease-out infinite}
 .halo.h2{animation-delay:-1.4s}
 @keyframes halo{0%{transform:scale(.74); opacity:.9}100%{transform:scale(1.3); opacity:0}}
 .ring{position:absolute; top:0; left:0; width:136px; height:136px; transform:rotate(-90deg); pointer-events:none; overflow:visible}
@@ -329,12 +342,12 @@ button{font-family:var(--f-sans);color:inherit}
 .recording .ring circle{opacity:1}
 .micbtn{
   position:relative; width:112px; height:112px; border-radius:50%; border:1px solid rgba(255,255,255,.2); cursor:pointer; display:grid; place-items:center; color:#fffdf8; padding:0;
-  background:radial-gradient(120% 120% at 30% 18%, #169480 0%, #0b7a68 58%, #075a4d 100%);
-  box-shadow:0 26px 38px -20px rgba(7,90,77,.78), inset 0 1px 0 rgba(255,255,255,.25);
+  background:radial-gradient(120% 120% at 30% 18%, #8f37a3 0%, #7a2a8c 58%, #541a63 100%);
+  box-shadow:0 26px 38px -20px rgba(90,30,107,.78), inset 0 1px 0 rgba(255,255,255,.25);
   transition:transform .14s ease, box-shadow .14s ease, background .25s ease;
   touch-action:manipulation;
 }
-.micbtn:active{transform:translateY(2px); box-shadow:0 14px 24px -18px rgba(7,90,77,.78), inset 0 1px 0 rgba(255,255,255,.22)}
+.micbtn:active{transform:translateY(2px); box-shadow:0 14px 24px -18px rgba(90,30,107,.78), inset 0 1px 0 rgba(255,255,255,.22)}
 .recording .micbtn{animation:recBeat 1.6s ease-in-out infinite}
 @keyframes recBeat{50%{transform:scale(1.035)}}
 .eq{display:flex; align-items:center; justify-content:center; gap:4px; height:44px}
@@ -349,17 +362,17 @@ button{font-family:var(--f-sans);color:inherit}
 }
 .ghost-btn:active{transform:translateY(1px); background:var(--sage-2)}
 .ghost-btn.urge{animation:urge 1.6s ease-in-out infinite}
-@keyframes urge{50%{border-color:rgba(11,122,104,.55); box-shadow:0 0 0 4px rgba(11,122,104,.1)}}
+@keyframes urge{50%{border-color:rgba(122,42,140,.55); box-shadow:0 0 0 4px rgba(122,42,140,.1)}}
 .mic-msg{margin:10px 0 0; padding:9px 11px; border-radius:10px; background:var(--clay-bg); border:1px solid var(--clay-line); font-size:12px; font-weight:600; line-height:1.45; color:#7a4024; text-align:center; animation:hintIn .3s ease both}
 .dub-note{margin:10px 0 0; text-align:center; font-size:10.5px; font-weight:500; line-height:1.5; color:var(--faint); letter-spacing:-.01em}
 
 .dub-analyze{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-bottom:24px}
 .pulse-core{position:relative; width:100px; height:100px; display:grid; place-items:center}
-.pulse-core span{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(11,122,104,.34); animation:coreRing 1.8s ease-out infinite}
+.pulse-core span{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(122,42,140,.34); animation:coreRing 1.8s ease-out infinite}
 .pulse-core span:nth-child(2){animation-delay:-.6s}
 .pulse-core span:nth-child(3){animation-delay:-1.2s}
 @keyframes coreRing{0%{transform:scale(.62); opacity:.9}100%{transform:scale(1.22); opacity:0}}
-.core{position:relative; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; color:#fffdf8; background:radial-gradient(120% 120% at 30% 20%, #169480, #0b7a68); box-shadow:0 18px 30px -16px rgba(7,90,77,.7)}
+.core{position:relative; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; color:#fffdf8; background:radial-gradient(120% 120% at 30% 20%, #8f37a3, #7a2a8c); box-shadow:0 18px 30px -16px rgba(90,30,107,.7)}
 .core svg{animation:spinSpark 1.5s ease-in-out infinite}
 @keyframes spinSpark{50%{transform:scale(1.14) rotate(16deg)}}
 .an-title{margin:22px 0 0; font-family:var(--f-serif); font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
@@ -415,7 +428,7 @@ button{font-family:var(--f-sans);color:inherit}
 .recaplist{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column}
 .recaplist li{display:flex; align-items:center; gap:9px; padding:5px 0; border-top:1px solid var(--hair); font-size:13px; font-weight:600; color:var(--ink-2); letter-spacing:-.02em}
 .recaplist li:first-child{border-top:1px solid var(--hair)}
-.recaplist .ck{flex:none; width:17px; height:17px; border-radius:50%; border:1px solid rgba(11,122,104,.32); background:var(--sage-2); color:var(--accent); display:grid; place-items:center; font-size:9px; font-weight:800; line-height:1}
+.recaplist .ck{flex:none; width:17px; height:17px; border-radius:50%; border:1px solid rgba(122,42,140,.32); background:var(--sage-2); color:var(--accent); display:grid; place-items:center; font-size:9px; font-weight:800; line-height:1}
 .recaplist .rt{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--accent-ink); font-variant-numeric:tabular-nums}
 .recap-foot{margin-top:2px; padding-top:8px; border-top:1px solid var(--hair); display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--ink); letter-spacing:-.015em}
 .recap-foot .clock{flex:none; font-size:10px; font-weight:800; color:#fffdf8; background:var(--accent); border-radius:5px; padding:3px 6px; letter-spacing:.04em; font-variant-numeric:tabular-nums}
@@ -427,7 +440,8 @@ button{font-family:var(--f-sans);color:inherit}
 .kp-head{display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; color:var(--accent-ink); letter-spacing:.04em}
 .kp-dot{width:5px; height:5px; border-radius:50%; background:var(--accent)}
 .kp-row{display:flex; align-items:flex-start; gap:8px; margin-top:9px}
-.kp-avatar{flex:none; width:28px; height:28px; border-radius:9px; background:var(--accent); color:#fffdf8; font-family:var(--f-serif); font-weight:800; font-size:13px; display:grid; place-items:center}
+.kp-avatar{flex:none; width:28px; height:28px; border-radius:9px; overflow:hidden; background:#f4e9f9; box-shadow:0 0 0 1px var(--hair); display:grid; place-items:center}
+.kp-avatar img{width:100%; height:100%; object-fit:cover; display:block}
 .kp-bubble{flex:1; min-width:0; background:var(--kakao); border-radius:3px 12px 12px 12px; padding:9px 11px 10px; box-shadow:0 8px 16px -12px rgba(140,110,10,.5)}
 .kp-bubble b{display:block; font-size:12.5px; font-weight:800; color:#191919; letter-spacing:-.015em; line-height:1.4}
 .kp-bubble span{display:block; margin-top:2px; font-size:11.5px; font-weight:500; color:#3a3320; letter-spacing:-.01em; line-height:1.4}
@@ -444,12 +458,12 @@ button{font-family:var(--f-sans);color:inherit}
 .kakao-btn:active{transform:translateY(1px)}
 .kakao-btn .cta-arr{display:none}
 .kakao-btn.is-baegoat{
-  background:linear-gradient(180deg,#12947e 0%,#0b7a68 58%,#075a4d 100%); color:#fffdf8;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 16px 28px -16px rgba(7,90,77,.74), 0 0 0 1px rgba(7,90,77,.22);
+  background:linear-gradient(180deg,#9a45b0 0%,#7a2a8c 58%,#541a63 100%); color:#fffdf8;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 16px 28px -16px rgba(90,30,107,.74), 0 0 0 1px rgba(90,30,107,.22);
 }
 .kakao-btn.is-baegoat .kakao-ic{display:none}
 .kakao-btn.is-baegoat .cta-arr{display:inline-block}
-.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 8px 16px -12px rgba(7,90,77,.6)}
+.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 8px 16px -12px rgba(90,30,107,.6)}
 .ccnote{margin:7px 0 0; text-align:center; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
 .ccnote b{color:var(--accent-ink); font-weight:800}
 .course{
@@ -464,7 +478,7 @@ button{font-family:var(--f-sans);color:inherit}
 .course .ct em{display:block; font-style:normal; margin-top:2px; font-size:10.5px; font-weight:500; color:var(--muted); letter-spacing:-.005em}
 .course .arr{flex:none; font-size:14px; color:var(--accent); margin-right:2px}
 .lecture{display:flex; align-items:center; justify-content:center; min-height:36px; margin-top:2px; font-size:13px; font-weight:800; color:var(--accent-ink); text-decoration:none; letter-spacing:-.015em}
-.lecture span{border-bottom:1px solid rgba(11,122,104,.3); padding-bottom:2px}
+.lecture span{border-bottom:1px solid rgba(122,42,140,.3); padding-bottom:2px}
 .retry{margin-top:0; border:0; background:none; cursor:pointer; padding:6px 12px; font-size:11.5px; font-weight:600; color:var(--muted); text-decoration:underline; text-underline-offset:3px; letter-spacing:-.01em; align-self:center}
 .foot-ai{margin:2px 0 0; text-align:center; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em}
 
@@ -476,7 +490,7 @@ button{font-family:var(--f-sans);color:inherit}
 .clip-scrim{position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(18,8,34,.46) 0%, rgba(18,8,34,.06) 24%, rgba(18,8,34,.10) 42%, rgba(18,8,34,.80) 60%, rgba(18,8,34,.97) 72%, rgba(18,8,34,.98) 100%)}
 .clip-badge{position:absolute; top:10px; left:10px; display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.01em; color:#fff; white-space:nowrap; background:rgba(20,9,36,.5); border:1px solid rgba(255,255,255,.26); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
 .clip-badge i{width:5px; height:5px; border-radius:50%; background:#ffd75e; box-shadow:0 0 0 3px rgba(255,215,94,.2)}
-.clip-cta{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:7px; height:44px; padding:0 17px 0 10px; border-radius:999px; background:linear-gradient(180deg,#139780 0%,#0b7a68 100%); color:#fffdf8; font-size:14.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 16px 28px -12px rgba(5,54,46,.8), inset 0 1px 0 rgba(255,255,255,.24), 0 0 0 1px rgba(255,255,255,.14); transition:transform .14s ease}
+.clip-cta{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:7px; height:44px; padding:0 17px 0 10px; border-radius:999px; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); color:#fffdf8; font-size:14.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 16px 28px -12px rgba(64,18,76,.8), inset 0 1px 0 rgba(255,255,255,.24), 0 0 0 1px rgba(255,255,255,.14); transition:transform .14s ease}
 .clip-facade:active .clip-cta{transform:translate(-50%,-50%) scale(.96)}
 .clip-play-ic{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.2)}
 .clip-play-ic svg{display:block; margin-left:2px}
@@ -502,7 +516,7 @@ button{font-family:var(--f-sans);color:inherit}
 .clip.is-slim .clip-facade, .clip.is-slim .clip-stage, .clip.is-slim .clip-replay{display:none}
 
 /* 결과 화면의 원음 다시 듣기 pill + 시트 */
-.aud-pill{flex:none; margin-left:auto; display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 9px 0 7px; border-radius:999px; border:1px solid rgba(11,122,104,.34); background:var(--sage-2); color:var(--accent-ink); font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer}
+.aud-pill{flex:none; margin-left:auto; display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 9px 0 7px; border-radius:999px; border:1px solid rgba(122,42,140,.34); background:var(--sage-2); color:var(--accent-ink); font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer}
 .aud-pill svg{display:block}
 .aud-pill:active{transform:scale(.96)}
 .inton-head .aud-pill{align-self:center}
@@ -540,7 +554,7 @@ button{font-family:var(--f-sans);color:inherit}
   <!-- ══════════ STEP 1 · 인트로 (헤일리 영어 커버) ══════════ -->
   <section class="view" id="v-intro" aria-label="인트로">
     <header class="top rise" style="--d:0ms">
-      <div class="brand" aria-label="배곳">배곳<span class="dot">.</span></div>
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
       <span class="badge">직접 체험</span>
     </header>
 
@@ -602,6 +616,7 @@ button{font-family:var(--f-sans);color:inherit}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
       <span class="apptitle">어순 조립</span>
+      <span class="appbrand" aria-label="배곳"><img src="assets/baegoat-mark.png" width="18" height="20" alt="배곳"></span>
       <span class="appstep" data-count>02 / 03</span>
     </header>
 
@@ -737,6 +752,7 @@ button{font-family:var(--f-sans);color:inherit}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
       <span class="apptitle">말하기·더빙</span>
+      <span class="appbrand" aria-label="배곳"><img src="assets/baegoat-mark.png" width="18" height="20" alt="배곳"></span>
       <span class="appstep" data-count>02 / 03</span>
     </header>
 
@@ -858,10 +874,10 @@ button{font-family:var(--f-sans);color:inherit}
           <span class="l"><i class="sw dash"></i>내 억양</span>
         </div>
         <svg id="intonChart" viewBox="0 0 330 118" role="img" aria-label="원음과 내 억양의 높낮이 비교 그래프. way에서 원음은 내려가고 내 억양은 올라갔어요.">
-          <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#0b7a68" opacity=".08"/>
+          <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#7a2a8c" opacity=".08"/>
           <line x1="4" y1="54" x2="326" y2="54" stroke="#e6dfd5" stroke-width="1"/>
           <g class="reveal">
-            <path id="origPath" fill="none" stroke="#0f8a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="origPath" fill="none" stroke="#7a2a8c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <path id="minePath" fill="none" stroke="#b4552d" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
             <line id="mineLine" x1="90.4" y1="8" x2="90.4" y2="84" stroke="#b4552d" stroke-width="1.4" opacity=".55"/>
             <circle id="mineDot" cx="90.4" cy="30" r="4.4" fill="#b4552d" stroke="#fffdfa" stroke-width="1.8"/>
@@ -914,9 +930,9 @@ button{font-family:var(--f-sans);color:inherit}
           <p class="teaser-sub">영상 속 억양과 비교한 내 점수</p>
           <p class="teaser-note">‘way’에서 원음과 내 억양의 높낮이 비교</p>
           <svg viewBox="0 0 330 118">
-            <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#0b7a68" opacity=".08"/>
+            <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#7a2a8c" opacity=".08"/>
             <line x1="4" y1="54" x2="326" y2="54" stroke="#e6dfd5" stroke-width="1"/>
-            <path id="tOrig" fill="none" stroke="#0f8a76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="tOrig" fill="none" stroke="#7a2a8c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <path id="tMine" fill="none" stroke="#b4552d" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
             <g id="tLabels"></g>
           </svg>
@@ -948,7 +964,7 @@ button{font-family:var(--f-sans);color:inherit}
   <!-- ══════════ STEP 4 · 전환 (카톡 친추 + 강의 상세) ══════════ -->
   <section class="view" id="v-cta" aria-label="카톡으로 받아보기" hidden>
     <header class="top">
-      <div class="brand" aria-label="배곳">배곳<span class="dot">.</span></div>
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
       <span class="badge">직접 체험</span>
     </header>
 
@@ -968,7 +984,7 @@ button{font-family:var(--f-sans);color:inherit}
     <div class="kpreview" aria-label="내일 아침 8시에 받게 될 카톡 미리보기">
       <div class="kp-head"><span class="kp-dot" aria-hidden="true"></span>내일 아침 8:00 도착 예정</div>
       <div class="kp-row">
-        <div class="kp-avatar" aria-hidden="true">배</div>
+        <div class="kp-avatar" aria-hidden="true"><img src="assets/baegoat-icon.png" width="28" height="28" alt=""></div>
         <div class="kp-bubble">
           <b>좋은 아침이에요! 오늘의 한 문장이에요.</b>
           <span>“The best way is to —” · 제일 좋은 방법은 ~하는 거예요</span>
