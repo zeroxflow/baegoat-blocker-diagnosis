@@ -442,6 +442,14 @@ button{font-family:var(--f-sans);color:inherit}
 }
 .kakao-btn svg{flex:none; display:block}
 .kakao-btn:active{transform:translateY(1px)}
+.kakao-btn .cta-arr{display:none}
+.kakao-btn.is-baegoat{
+  background:linear-gradient(180deg,#12947e 0%,#0b7a68 58%,#075a4d 100%); color:#fffdf8;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 16px 28px -16px rgba(7,90,77,.74), 0 0 0 1px rgba(7,90,77,.22);
+}
+.kakao-btn.is-baegoat .kakao-ic{display:none}
+.kakao-btn.is-baegoat .cta-arr{display:inline-block}
+.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 8px 16px -12px rgba(7,90,77,.6)}
 .ccnote{margin:7px 0 0; text-align:center; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
 .ccnote b{color:var(--accent-ink); font-weight:800}
 .course{
@@ -863,12 +871,13 @@ button{font-family:var(--f-sans);color:inherit}
       </div>
 
       <div class="foot" id="dubFoot">
-        <a class="kakao-btn" id="toKakao" href="https://pf.kakao.com/_xeyxjWX" target="_blank" rel="noopener">
-          <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
-          <span>내 목소리 진짜 점수 받으러 카톡 추가</span>
+        <a class="kakao-btn is-kakao" id="toKakao" href="https://pf.kakao.com/_xeyxjWX" target="_blank" rel="noopener">
+          <svg class="kakao-ic" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
+          <span class="cta-label">내 목소리 진짜 점수 받으러 카톡 추가</span>
+          <span class="cta-arr" aria-hidden="true">→</span>
         </a>
         <p class="direct-row">
-          <a id="lectureDetailDirect" href="https://baegoat.com/kr/lecture/1194" target="_blank" rel="noopener">영어 듣고말해 365 상세 보기 <span aria-hidden="true">→</span></a>
+          <a id="lectureDetailDirect" href="https://baegoat.com/kr/lecture/1194" target="_blank" rel="noopener"><span class="cta-label">영어 듣고말해 365 상세 보기</span> <span aria-hidden="true">→</span></a>
           <span class="sep" aria-hidden="true">·</span>
           <span>체험용 샘플 분석 화면입니다</span>
         </p>
@@ -915,19 +924,20 @@ button{font-family:var(--f-sans);color:inherit}
         <div class="teaser-cover">
           <div class="teaser-msg">
             <span class="teaser-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
-            <b>내 진짜 발음·억양 점수는<br>카톡 첫 미션에서 바로 무료 채점돼요!</b>
+            <b id="teaserTitle">내 진짜 발음·억양 점수는<br>카톡 첫 미션에서 바로 무료 채점돼요!</b>
             <span>정확성 · 유창성 · 억양 유사도까지 원음과 비교해요</span>
           </div>
         </div>
       </div>
 
       <div class="foot" id="micFoot">
-        <a class="kakao-btn" id="toKakaoMic" href="https://pf.kakao.com/_xeyxjWX" target="_blank" rel="noopener">
-          <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
-          <span>내 진짜 억양 점수, 카톡으로 무료 받기</span>
+        <a class="kakao-btn is-kakao" id="toKakaoMic" href="https://pf.kakao.com/_xeyxjWX" target="_blank" rel="noopener">
+          <svg class="kakao-ic" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
+          <span class="cta-label">내 진짜 억양 점수, 카톡으로 무료 받기</span>
+          <span class="cta-arr" aria-hidden="true">→</span>
         </a>
         <p class="direct-row">
-          <a id="lectureDetailDirectMic" href="https://baegoat.com/kr/lecture/1194" target="_blank" rel="noopener">영어 듣고말해 365 상세 보기 <span aria-hidden="true">→</span></a>
+          <a id="lectureDetailDirectMic" href="https://baegoat.com/kr/lecture/1194" target="_blank" rel="noopener"><span class="cta-label">영어 듣고말해 365 상세 보기</span> <span aria-hidden="true">→</span></a>
           <span class="sep" aria-hidden="true">·</span>
           <span>녹음은 저장·전송되지 않아요</span>
         </p>
@@ -1740,21 +1750,66 @@ button{font-family:var(--f-sans);color:inherit}
   $('#retryAssemble').addEventListener('click', function(){ resetAssemble(); window.scrollTo(0, 0); });
   $('#retryBtn').addEventListener('click', function(){ stopLesson(); videoFail.hidden = true; resetAssemble(); resetDub(); show('intro'); setRail(1); });
 
-  /* ───────────── 카톡 링크 (UTM·캠페인 파라미터 유지) ───────────── */
-  function buildKakaoUrl(){
-    var CHANNEL = 'https://pf.kakao.com/_xeyxjWX';
-    var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'baegoat', 'fbclid', 'gclid'];
+  /* ───────────── 도착지 A/B 스위치 (?cta=kakao 기본 | ?cta=join) ───────────── */
+  var KAKAO_URL = 'https://pf.kakao.com/_xeyxjWX';
+  var LECTURE_URL = 'https://baegoat.com/kr/lecture/1194';
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'baegoat', 'fbclid', 'gclid'];
+  var pageParams = new URLSearchParams(location.search);
+
+  /* 도착지 URL에 광고 추적 파라미터 8종을 그대로 붙인다 */
+  function withTracking(base){
     try{
-      var qs = new URLSearchParams(location.search);
-      var out = new URL(CHANNEL);
-      KEYS.forEach(function(k){ var v = qs.get(k); if(v) out.searchParams.set(k, v); });
+      var out = new URL(base);
+      TRACK_KEYS.forEach(function(k){
+        var v = pageParams.get(k);
+        if(v) out.searchParams.set(k, v);
+      });
       return out.toString();
-    }catch(e){ return CHANNEL; }
+    }catch(e){ return base; }
   }
-  (function initKakao(){
-    var href = buildKakaoUrl();
-    var links = [$('#toKakao'), $('#toKakaoMic'), $('#kakaoCta')];
-    links.forEach(function(el){ if(el) el.href = href; });
+
+  var CTA_VARIANT = pageParams.get('cta') === 'join' ? {
+    /* B안 — 배곳 강의 상세·가입 직행 */
+    key: 'join', primaryClass: 'is-baegoat',
+    primaryUrl: LECTURE_URL, secondaryUrl: KAKAO_URL,
+    samplePrimary: '배곳에서 내 진짜 점수 무료로 받기',
+    micPrimary: '배곳에서 내 억양 점수 바로 확인하기',
+    secondary: '카카오톡으로 내일 아침 받기',
+    teaser: '내 진짜 발음·억양 점수는<br>배곳에서 바로 무료로 채점돼요!'
+  } : {
+    /* A안(기본) — 카카오톡 채널 직행 */
+    key: 'kakao', primaryClass: 'is-kakao',
+    primaryUrl: KAKAO_URL, secondaryUrl: LECTURE_URL,
+    samplePrimary: '내 목소리 진짜 점수 받으러 카톡 추가',
+    micPrimary: '내 진짜 억양 점수, 카톡으로 무료 받기',
+    secondary: '영어 듣고말해 365 상세 보기',
+    teaser: '내 진짜 발음·억양 점수는<br>카톡 첫 미션에서 바로 무료 채점돼요!'
+  };
+
+  (function initCtaVariant(){
+    document.documentElement.setAttribute('data-cta', CTA_VARIANT.key);
+    var primaryHref = withTracking(CTA_VARIANT.primaryUrl);
+    var secondaryHref = withTracking(CTA_VARIANT.secondaryUrl);
+    function wire(primary, secondary, primaryText){
+      if(primary){
+        primary.href = primaryHref;
+        primary.classList.remove('is-kakao', 'is-baegoat');
+        primary.classList.add(CTA_VARIANT.primaryClass);
+        var label = $('.cta-label', primary);
+        if(label) label.textContent = primaryText;
+      }
+      if(secondary){
+        secondary.href = secondaryHref;
+        var slabel = $('.cta-label', secondary);
+        if(slabel) slabel.textContent = CTA_VARIANT.secondary;
+      }
+    }
+    wire($('#toKakao'), $('#lectureDetailDirect'), CTA_VARIANT.samplePrimary);
+    wire($('#toKakaoMic'), $('#lectureDetailDirectMic'), CTA_VARIANT.micPrimary);
+    var teaserTitle = $('#teaserTitle');
+    if(teaserTitle) teaserTitle.innerHTML = CTA_VARIANT.teaser;
+    /* 구 STEP 4 뷰(현재 미노출)도 같은 카톡 링크를 유지 */
+    if($('#kakaoCta')) $('#kakaoCta').href = withTracking(KAKAO_URL);
   })();
 
   /* ───────────── 초기 상태 ───────────── */
