@@ -149,7 +149,7 @@ button{font-family:var(--f-sans);color:inherit}
 .pull .kr{margin:4px 0 0; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:-.015em}
 
 /* ── 공통 CTA ── */
-.foot{margin-top:auto; padding-top:14px; flex:none}
+.foot{margin-top:auto; padding-top:12px; flex:none}
 .cta{
   display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:58px; padding:0 16px;
   border:0; border-radius:16px; cursor:pointer; font-size:16.5px; font-weight:800; letter-spacing:-.025em; color:#fffdf8; line-height:1.15;
@@ -162,8 +162,8 @@ button{font-family:var(--f-sans);color:inherit}
 .cta:hover .arr{transform:translateX(3px)}
 .cta-note{margin:11px 0 0; text-align:center; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:-.005em}
 .tiny-note{margin:9px 0 0; text-align:center; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em}
-.direct-row{display:flex; align-items:center; justify-content:center; gap:6px; margin:9px 0 0; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em; white-space:nowrap}
-.direct-row a{display:inline-flex; align-items:center; gap:2px; padding:4px 0; font-size:10.5px; font-weight:700; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(135,125,115,.4); text-underline-offset:2.5px; letter-spacing:-.005em}
+.direct-row{display:flex; align-items:center; justify-content:center; gap:5px; margin:7px 0 0; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em; white-space:nowrap}
+.direct-row a{display:inline-flex; align-items:center; gap:2px; padding:3px 0; font-size:10.5px; font-weight:700; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(135,125,115,.4); text-underline-offset:2.5px; letter-spacing:-.005em}
 .direct-row a:active{color:var(--ink-2)}
 .direct-row .sep{color:var(--hair-3); font-weight:800}
 
@@ -176,24 +176,37 @@ button{font-family:var(--f-sans);color:inherit}
 .mic-done b{display:block; font-family:var(--f-serif); font-size:20px; font-weight:800; letter-spacing:-.025em; color:var(--ink); line-height:1.15}
 .mic-done b span{color:var(--accent); font-variant-numeric:tabular-nums}
 .mic-done em{display:block; margin-top:4px; font-style:normal; font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
-.mic-wave{display:flex; align-items:center; justify-content:center; gap:3px; height:56px; margin-top:14px; padding:0 2px}
-.mic-wave i{flex:1 1 0; max-width:5px; min-width:2px; border-radius:3px; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); opacity:.92}
+.mic-wave{position:relative; display:flex; align-items:center; justify-content:center; gap:2.5px; height:54px; margin-top:13px; padding:0 1px}
+.mic-wave::before{content:""; position:absolute; left:6px; right:6px; top:50%; height:1px; transform:translateY(-.5px); background:linear-gradient(90deg, rgba(122,42,140,0), rgba(122,42,140,.13) 14%, rgba(122,42,140,.13) 86%, rgba(122,42,140,0)); pointer-events:none}
+.mic-wave i{position:relative; z-index:1; flex:1 1 0; max-width:4px; min-width:2.5px; border-radius:999px; background:linear-gradient(180deg,#7a2a8c 0%,#9a45b0 46%,#b57cc4 100%); box-shadow:0 1px 2px rgba(122,42,140,.14)}
 .mic-meter{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:11px; padding-top:10px; border-top:1px solid var(--hair); font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
-.mic-meter b{font-size:11.5px; font-weight:800; color:var(--accent-ink)}
-.teaser{position:relative; margin-top:12px; flex:none; border-radius:18px; border:1px solid var(--hair); background:var(--paper); box-shadow:var(--shadow); overflow:hidden; padding:15px 14px 12px; min-height:198px}
-.teaser-blur{filter:blur(3.4px); opacity:.62; pointer-events:none; user-select:none; -webkit-user-select:none}
-.teaser-blur .inton-head{display:flex; align-items:baseline; gap:8px; font-size:13px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
-.teaser-blur .inton-head .pct{font-size:27px; font-weight:800; color:var(--accent); letter-spacing:-.04em; line-height:1}
-.teaser-blur .inton-head .pct small{font-size:14px; font-weight:800; letter-spacing:-.02em; margin-left:1px; color:var(--accent-ink)}
-.teaser-blur .teaser-sub{margin:6px 0 0; font-size:11px; font-weight:500; color:var(--muted)}
-.teaser-blur .teaser-note{margin:8px 0 0; font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
-.teaser-blur svg{display:block; width:100%; height:auto; margin-top:4px}
+.mic-meter b{display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 8px; border-radius:999px; background:var(--sage-2); border:1px solid rgba(122,42,140,.14); font-size:11px; font-weight:800; color:var(--accent-ink); letter-spacing:-.01em; line-height:1.35; white-space:nowrap}
+.mic-meter b::before{content:""; flex:none; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:.75}
+.mic-meter b[data-level="low"]{background:#fbf4ea; border-color:rgba(180,85,45,.16); color:#7c5a38}
+.mic-meter b[data-level="low"]::before{background:#c68a5a}
+.mic-meter b[data-level="none"]{background:var(--paper-2); border-color:var(--hair); color:var(--muted)}
+.mic-meter b[data-level="none"]::before{background:var(--faint)}
+.teaser{position:relative; margin-top:12px; flex:none; border-radius:18px; border:1px solid var(--hair); background:var(--paper); box-shadow:var(--shadow); overflow:hidden; padding:0}
+.teaser-head{position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 11px 10px 14px; border-bottom:1px solid rgba(122,42,140,.10); background:linear-gradient(180deg, rgba(250,244,253,.7) 0%, rgba(255,253,250,0) 100%)}
+.teaser-tag{display:inline-flex; align-items:center; gap:5px; min-width:0; font-size:11px; font-weight:800; color:var(--accent-ink); letter-spacing:-.015em; white-space:nowrap}
+.teaser-tag svg{flex:none; display:block; color:var(--accent)}
+.teaser-tag em{font-style:normal; font-weight:700; color:var(--muted)}
+.teaser-head .aud-pill{margin-left:0; height:27px; padding:0 10px 0 8px; background:#fffdfa; border-color:rgba(122,42,140,.26); box-shadow:0 1px 2px rgba(30,20,12,.05); font-size:11px}
+.teaser-stage{position:relative; padding:14px 14px 11px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:158px}
+.teaser-blur{width:100%; display:flex; flex-direction:column; align-items:center; filter:blur(3.6px); opacity:.58; pointer-events:none; user-select:none; -webkit-user-select:none}
+.teaser-blur .tb-score{display:flex; align-items:baseline; gap:6px}
+.teaser-blur .tb-lab{font-size:11px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
+.teaser-blur .tb-pct{font-size:30px; font-weight:800; color:var(--accent); letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums}
+.teaser-blur .tb-pct small{font-size:15px; font-weight:800; letter-spacing:-.02em; margin-left:1px; color:var(--accent-ink)}
+.teaser-blur svg{display:block; width:100%; max-width:296px; height:auto; margin-top:4px}
 .teaser-blur .xl{font-family:var(--f-sans); font-size:9.5px; font-weight:600; fill:#8d837a}
-.teaser-cover{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px 18px}
-.teaser-msg{display:flex; flex-direction:column; align-items:center; padding:12px 16px 11px; border-radius:14px; background:rgba(255,253,250,.93); border:1px solid var(--hair); box-shadow:0 14px 28px -20px rgba(48,30,16,.4), 0 1px 0 rgba(255,255,255,.7) inset}
-.teaser-lock{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; color:var(--accent-ink); background:var(--sage); border:1px solid rgba(122,42,140,.24); margin-bottom:9px}
-.teaser-cover b{font-family:var(--f-serif); font-size:16.5px; font-weight:800; line-height:1.42; letter-spacing:-.025em; color:var(--ink)}
-.teaser-cover span:not(.teaser-lock){margin-top:6px; font-size:11px; font-weight:500; color:var(--ink-3); letter-spacing:-.01em}
+.teaser-frost{position:absolute; inset:0; pointer-events:none; background:radial-gradient(118% 92% at 50% 50%, rgba(255,253,250,0) 34%, rgba(255,253,250,.74) 100%)}
+.teaser-cover{position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 12px; pointer-events:none}
+.teaser-msg{display:flex; flex-direction:column; align-items:center; padding:8px 16px 9px; border-radius:15px; background:rgba(255,255,255,.88); border:1px solid #e9dff0; -webkit-backdrop-filter:blur(12px) saturate(1.12); backdrop-filter:blur(12px) saturate(1.12); box-shadow:0 18px 34px -22px rgba(72,36,96,.42), inset 0 1px 0 rgba(255,255,255,.92); max-width:calc(100% - 4px)}
+.teaser-cover b{display:inline-flex; align-items:center; gap:6px; font-family:var(--f-serif); font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.025em; color:var(--ink); white-space:nowrap}
+.teaser-lock{flex:none; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; color:#fffdf8; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); box-shadow:0 4px 10px -5px rgba(122,42,140,.65)}
+.teaser-lock svg{display:block}
+.teaser-sub{margin-top:3px; font-size:10.8px; font-weight:500; color:var(--ink-3); letter-spacing:-.012em; white-space:nowrap}
 
 /* ── STEP 2 · 어순 조립 ── */
 .appbar{display:flex; align-items:center; gap:10px; height:36px; flex:none}
@@ -448,22 +461,22 @@ button{font-family:var(--f-sans);color:inherit}
 .kp-bubble em{display:block; margin-top:5px; padding-top:5px; border-top:1px solid rgba(25,25,25,.12); font-style:normal; font-size:10.5px; font-weight:700; color:#5b4b10; letter-spacing:-.01em}
 .ctasfoot{display:flex; flex-direction:column; align-items:stretch; padding-top:10px}
 .kakao-btn{
-  display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:58px; padding:0 14px;
-  background:var(--kakao); color:var(--kakao-ink); border-radius:16px; border:0;
-  font-size:16.5px; font-weight:800; letter-spacing:-.025em; text-decoration:none; line-height:1.15;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 16px 26px -18px rgba(160,120,0,.55), 0 0 0 1px rgba(25,25,25,.06);
+  display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:58px; padding:0 16px;
+  background:linear-gradient(180deg,#ffe933 0%,#fee500 100%); color:#191600; border-radius:18px; border:1px solid rgba(0,0,0,.06);
+  font-size:16.5px; font-weight:800; letter-spacing:-.028em; text-decoration:none; line-height:1.15;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 12px 22px -14px rgba(150,112,0,.42), 0 2px 4px rgba(30,24,12,.05);
   transition:transform .12s ease, box-shadow .12s ease;
 }
 .kakao-btn svg{flex:none; display:block}
-.kakao-btn:active{transform:translateY(1px)}
+.kakao-btn:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 12px -10px rgba(150,112,0,.4), 0 1px 2px rgba(30,24,12,.05)}
 .kakao-btn .cta-arr{display:none}
 .kakao-btn.is-baegoat{
-  background:linear-gradient(180deg,#9a45b0 0%,#7a2a8c 58%,#541a63 100%); color:#fffdf8;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 16px 28px -16px rgba(90,30,107,.74), 0 0 0 1px rgba(90,30,107,.22);
+  background:linear-gradient(180deg,#9640aa 0%,#7a2a8c 58%,#581a68 100%); color:#fffdf8; border-color:rgba(70,22,84,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 24px -14px rgba(90,30,107,.62), 0 2px 4px rgba(40,16,52,.1);
 }
 .kakao-btn.is-baegoat .kakao-ic{display:none}
 .kakao-btn.is-baegoat .cta-arr{display:inline-block}
-.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 8px 16px -12px rgba(90,30,107,.6)}
+.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 7px 14px -10px rgba(90,30,107,.55), 0 1px 2px rgba(40,16,52,.1)}
 .ccnote{margin:7px 0 0; text-align:center; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
 .ccnote b{color:var(--accent-ink); font-weight:800}
 .course{
@@ -520,7 +533,6 @@ button{font-family:var(--f-sans);color:inherit}
 .aud-pill svg{display:block}
 .aud-pill:active{transform:scale(.96)}
 .inton-head .aud-pill{align-self:center}
-.teaser .teaser-aud{position:absolute; top:10px; right:10px; z-index:2; margin:0; background:rgba(255,253,250,.94)}
 .clip-sheet{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:22px; background:rgba(18,10,24,.66); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
 .clip-sheet-card{width:100%; max-width:346px; border-radius:20px; background:var(--paper); padding:12px 12px 10px; box-shadow:0 30px 60px -20px rgba(10,4,20,.6)}
 .clip-sheet-card .clip{aspect-ratio:16/9; border-radius:14px; margin-top:0; box-shadow:none; background:#000}
@@ -542,6 +554,19 @@ button{font-family:var(--f-sans);color:inherit}
   .recaplist li{padding:6px 0}
   .explain{padding:12px 13px 11px}
   .diag li{font-size:11.5px; line-height:1.45}
+  .tutor-head{margin-top:12px}
+  .tutor-card{padding:14px 15px 12px}
+  .mic-done b{font-size:19px}
+  .mic-wave{height:46px; margin-top:11px}
+  .mic-meter{margin-top:9px; padding-top:8px}
+  .teaser{margin-top:10px}
+  .teaser-head{padding:9px 10px 9px 13px}
+  .teaser-stage{padding:11px 12px 9px; min-height:134px}
+  .teaser-blur svg{max-width:262px}
+  .teaser-blur .tb-pct{font-size:26px}
+  .teaser-msg{padding:7px 14px 8px}
+  .foot{padding-top:8px}
+  .direct-row{margin-top:5px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
@@ -920,28 +945,34 @@ button{font-family:var(--f-sans);color:inherit}
           </div>
         </div>
         <div class="mic-wave" id="micWave" aria-hidden="true"></div>
-        <div class="mic-meter"><span>내 목소리 음량 체크</span><b id="micLevelNote">또렷하게 들어왔어요</b></div>
+        <div class="mic-meter"><span>내 목소리 음량 체크</span><b id="micLevelNote" data-level="ok">잘 들어왔어요</b></div>
       </div>
 
       <div class="teaser" aria-label="내 진짜 AI 억양 점수 미리보기">
-        <button class="aud-pill teaser-aud" id="origPlayBtnMic" type="button" aria-label="Lesson 81 원음 구간 다시 듣기"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M8.2 5.4v13.2a1 1 0 0 0 1.52.85l10.6-6.6a1 1 0 0 0 0-1.7L9.72 4.55A1 1 0 0 0 8.2 5.4z" fill="currentColor"/></svg>원음 듣기</button>
-        <div class="teaser-blur" aria-hidden="true">
-          <div class="inton-head"><span class="lab">억양 유사도</span><span class="pct">??<small>%</small></span></div>
-          <p class="teaser-sub">영상 속 억양과 비교한 내 점수</p>
-          <p class="teaser-note">‘way’에서 원음과 내 억양의 높낮이 비교</p>
-          <svg viewBox="0 0 330 118">
-            <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#7a2a8c" opacity=".08"/>
-            <line x1="4" y1="54" x2="326" y2="54" stroke="#e6dfd5" stroke-width="1"/>
-            <path id="tOrig" fill="none" stroke="#7a2a8c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="tMine" fill="none" stroke="#b4552d" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
-            <g id="tLabels"></g>
-          </svg>
+        <div class="teaser-head">
+          <span class="teaser-tag">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+            AI 발음·억양 분석 <em>(잠금)</em>
+          </span>
+          <button class="aud-pill" id="origPlayBtnMic" type="button" aria-label="Lesson 81 원음 구간 다시 듣기"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M8.2 5.4v13.2a1 1 0 0 0 1.52.85l10.6-6.6a1 1 0 0 0 0-1.7L9.72 4.55A1 1 0 0 0 8.2 5.4z" fill="currentColor"/></svg>원음 듣기</button>
         </div>
-        <div class="teaser-cover">
-          <div class="teaser-msg">
-            <span class="teaser-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
-            <b id="teaserTitle">내 진짜 발음·억양 점수는<br>카톡 첫 미션에서 바로 무료 채점돼요!</b>
-            <span>정확성 · 유창성 · 억양 유사도까지 원음과 비교해요</span>
+        <div class="teaser-stage">
+          <div class="teaser-blur" aria-hidden="true">
+            <div class="tb-score"><span class="tb-lab">억양 유사도</span><span class="tb-pct">??<small>%</small></span></div>
+            <svg viewBox="0 0 330 118">
+              <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#7a2a8c" opacity=".08"/>
+              <line x1="4" y1="54" x2="326" y2="54" stroke="#e6dfd5" stroke-width="1"/>
+              <path id="tOrig" fill="none" stroke="#7a2a8c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="tMine" fill="none" stroke="#b4552d" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="tLabels"></g>
+            </svg>
+          </div>
+          <div class="teaser-frost" aria-hidden="true"></div>
+          <div class="teaser-cover">
+            <div class="teaser-msg">
+              <b id="teaserTitle"><span class="teaser-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>내 진짜 발음·억양 점수</b>
+              <span class="teaser-sub" id="teaserSub">카톡 첫 미션에서 원음과 비교해 드려요</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1526,27 +1557,39 @@ button{font-family:var(--f-sans);color:inherit}
     var wave = $('#micWave');
     wave.innerHTML = '';
     var N = 44, src = waveSamples.slice();
+    /* 3프레임 이동평균으로 파형을 매끄럽게 잇는다 */
+    var sm = src.map(function(v, i){
+      var a = src[i - 1] == null ? v : src[i - 1];
+      var b = src[i + 1] == null ? v : src[i + 1];
+      return v * 0.5 + (a + b) * 0.25;
+    });
     var peak = 0, sum = 0;
-    src.forEach(function(v){ if(v > peak) peak = v; sum += v; });
-    var avg = src.length ? sum / src.length : 0;
-    var norm = Math.max(0.16, peak);
+    sm.forEach(function(v){ if(v > peak) peak = v; sum += v; });
+    var avg = sm.length ? sum / sm.length : 0;
+    var norm = Math.max(0.012, peak);
     for(var i = 0; i < N; i++){
-      var pct = 8;
-      if(src.length){
-        var idx = Math.min(src.length - 1, Math.round(i * (src.length - 1) / (N - 1)));
-        pct = Math.max(8, Math.min(100, Math.round(src[idx] / norm * 100)));
+      var ratio = 0;
+      if(sm.length){
+        var idx = Math.min(sm.length - 1, Math.round(i * (sm.length - 1) / (N - 1)));
+        ratio = Math.max(0, Math.min(1, sm[idx] / norm));
       }
+      /* 제곱근 압축으로 작은 소리도 또렷한 막대로 살리고, 최소 14% 둥근 캡 유지 */
+      var shaped = Math.pow(ratio, 0.66);
+      var pct = 14 + shaped * 86;
       var bar = document.createElement('i');
-      bar.style.height = pct + '%';
+      bar.style.height = pct.toFixed(1) + '%';
+      bar.style.opacity = (0.42 + 0.58 * Math.min(1, shaped * 1.25)).toFixed(2);
       wave.appendChild(bar);
     }
-    var note;
-    if(!src.length) note = '음량 그래프를 그리지 못했어요';
-    else if(avg < 0.012) note = '소리가 거의 잡히지 않았어요';
-    else if(avg < 0.05) note = '조금 작게 들어왔어요';
-    else note = '또렷하게 들어왔어요';
+    /* 조용한 방·평범한 통화 거리에서도 '잘 들어왔어요'가 되도록 기준을 낮추되,
+       거의 무음이면 부드러운 안내 배지로만 알린다 */
+    var note, level;
+    if(!src.length){ level = 'none'; note = '음량을 그리지 못했어요'; }
+    else if(avg < 0.004 && peak < 0.025){ level = 'none'; note = '소리가 거의 잡히지 않았어요'; }
+    else if(avg < 0.018 && peak < 0.075){ level = 'low'; note = '조금 작게 들렸어요 · 괜찮아요'; }
+    else { level = 'ok'; note = '잘 들어왔어요'; }
     var noteEl = $('#micLevelNote');
-    if(noteEl) noteEl.textContent = note;
+    if(noteEl){ noteEl.textContent = note; noteEl.setAttribute('data-level', level); }
   }
 
   function showResult(){
@@ -1791,7 +1834,8 @@ button{font-family:var(--f-sans);color:inherit}
     samplePrimary: '배곳에서 내 진짜 점수 무료로 받기',
     micPrimary: '배곳에서 내 억양 점수 바로 확인하기',
     secondary: '카카오톡으로 내일 아침 받기',
-    teaser: '내 진짜 발음·억양 점수는<br>배곳에서 바로 무료로 채점돼요!'
+    teaser: '내 진짜 발음·억양 점수',
+    teaserSub: '배곳에서 원음과 바로 비교해 드려요'
   } : {
     /* A안(기본) — 카카오톡 채널 직행 */
     key: 'kakao', primaryClass: 'is-kakao',
@@ -1799,7 +1843,8 @@ button{font-family:var(--f-sans);color:inherit}
     samplePrimary: '내 목소리 진짜 점수 받으러 카톡 추가',
     micPrimary: '내 진짜 억양 점수, 카톡으로 무료 받기',
     secondary: '영어 듣고말해 365 상세 보기',
-    teaser: '내 진짜 발음·억양 점수는<br>카톡 첫 미션에서 바로 무료 채점돼요!'
+    teaser: '내 진짜 발음·억양 점수',
+    teaserSub: '카톡 첫 미션에서 원음과 비교해 드려요'
   };
 
   (function initCtaVariant(){
@@ -1823,7 +1868,13 @@ button{font-family:var(--f-sans);color:inherit}
     wire($('#toKakao'), $('#lectureDetailDirect'), CTA_VARIANT.samplePrimary);
     wire($('#toKakaoMic'), $('#lectureDetailDirectMic'), CTA_VARIANT.micPrimary);
     var teaserTitle = $('#teaserTitle');
-    if(teaserTitle) teaserTitle.innerHTML = CTA_VARIANT.teaser;
+    if(teaserTitle){
+      var tLock = $('.teaser-lock', teaserTitle);
+      teaserTitle.textContent = CTA_VARIANT.teaser;
+      if(tLock) teaserTitle.insertBefore(tLock, teaserTitle.firstChild);
+    }
+    var teaserSub = $('#teaserSub');
+    if(teaserSub) teaserSub.textContent = CTA_VARIANT.teaserSub;
     /* 구 STEP 4 뷰(현재 미노출)도 같은 카톡 링크를 유지 */
     if($('#kakaoCta')) $('#kakaoCta').href = withTracking(KAKAO_URL);
   })();
