@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf8f4">
+<title>배곳 · 3초 영어 발음 체크</title>
+<meta name="description" content="2.4초 원음을 듣고 딱 한 문장만 따라 말해 보세요. 내 영어 발음이 원어민에게 어떻게 들리는지 3초 만에 확인해 보세요.">
+<link rel="icon" type="image/png" href="assets/baegoat-favicon.png">
+<link rel="apple-touch-icon" href="assets/baegoat-apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="배곳">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/speak/">
+<meta property="og:title" content="내 영어 발음, 원어민엔 어떻게 들릴까?">
+<meta property="og:description" content="2.4초 원음을 듣고 딱 한 문장만 따라 말해 보세요. 내 영어 발음이 원어민에게 어떻게 들리는지 3초 만에 확인해 보세요.">
+<meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/try/assets/baegoat-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="배곳 — 좋아하는 배움이 나의 실력으로">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 영어 발음, 원어민엔 어떻게 들릴까?">
+<meta name="twitter:description" content="2.4초 원음을 듣고 딱 한 문장만 따라 말해 보세요. 내 영어 발음이 원어민에게 어떻게 들리는지 3초 만에 확인해 보세요.">
+<meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/try/assets/baegoat-og.png">
+<link rel="preload" href="assets/baegoat-logo.png" as="image">
+<link rel="preload" href="assets/serif-kr.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/lesson81-thumb.jpg" as="image">
+<style>
+@font-face{font-family:"Baegoat Serif";src:url("assets/serif-kr.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --bg:#fbf8f4; --paper:#fffdfa; --paper-2:#f6f1e9;
+  --ink:#1c1614; --ink-2:#403733; --ink-3:#5f554e; --muted:#877d73; --faint:#aa9f94;
+  --accent:#7a2a8c; --accent-ink:#5c1e6e; --accent-2:#9a45b0;
+  --sage:#f4e9f9; --sage-2:#faf4fd;
+  --clay:#b4552d; --clay-bg:#fbf2ea; --clay-line:rgba(180,85,45,.22);
+  --violet:#5b4bcf;
+  --kakao:#fee500; --kakao-ink:#191600;
+  --hair:rgba(30,24,20,.08); --hair-2:rgba(30,24,20,.14); --hair-3:rgba(30,24,20,.22);
+  --shadow:0 1px 2px rgba(30,20,12,.04), 0 16px 36px -20px rgba(48,30,16,.26);
+  --f-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --f-serif:"Baegoat Serif","Noto Serif KR","Noto Serif CJK KR","AppleMyungjo",Batang,Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh; color:var(--ink); font-family:var(--f-sans); font-size:15px; line-height:1.5;
+  letter-spacing:-.02em; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(120% 46% at 50% -12%, #fffefc 0%, rgba(255,254,252,0) 62%),
+    linear-gradient(180deg,#fbf8f4 0%,#f8f4ee 100%);
+  background-attachment:fixed;
+}
+button{font-family:var(--f-sans);color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.wrap{
+  max-width:430px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column;
+  padding:calc(16px + env(safe-area-inset-top)) 22px calc(14px + env(safe-area-inset-bottom));
+}
+
+/* ── 뷰 ── */
+.view{display:flex; flex-direction:column; flex:1; min-height:0; animation:viewIn .4s cubic-bezier(.2,.75,.25,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:riseIn .62s cubic-bezier(.2,.8,.25,1) both; animation-delay:var(--d,0ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── 공통 헤더 ── */
+.top{display:flex; align-items:center; justify-content:space-between; height:34px; flex:none}
+.brand{display:flex; align-items:center; flex:none; height:34px}
+.brand-logo{display:block; height:27px; width:auto}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; color:var(--ink-3);
+  background:rgba(255,253,250,.6); border:1px solid var(--hair-2); padding:5px 10px; border-radius:999px;
+  letter-spacing:.02em; white-space:nowrap;
+}
+.badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px rgba(122,42,140,.12)}
+
+/* ── VIEW 1 · 바로 따라 말하기 ── */
+.hero-h1{margin:16px 0 0; font-family:var(--f-serif); font-weight:800; font-size:28px; line-height:1.25; letter-spacing:-.035em; color:var(--ink); flex:none}
+.hero-h1 .em{color:var(--accent); display:inline-block; white-space:nowrap}
+.sub{margin:8px 0 0; font-size:13px; line-height:1.55; font-weight:500; color:var(--ink-3); letter-spacing:-.018em; flex:none}
+
+/* 실제 Lesson 81 유튜브 원음 구간 카드 (0.9–3.32초) */
+.clip{position:relative; margin-top:14px; flex:none; width:100%; aspect-ratio:16/9; border-radius:20px; overflow:hidden; background:#2a1648; box-shadow:0 2px 4px rgba(30,20,12,.08), 0 22px 38px -22px rgba(56,24,84,.55); isolation:isolate}
+.clip-facade{position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; margin:0; background:#2a1648; cursor:pointer; display:block; color:#fff; text-align:left; -webkit-appearance:none; appearance:none}
+.clip-thumb{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.clip-facade:active .clip-thumb{transform:scale(1.04)}
+.clip-scrim{position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(18,8,34,.42) 0%, rgba(18,8,34,.05) 28%, rgba(18,8,34,.04) 58%, rgba(18,8,34,.58) 100%)}
+.clip-badge{position:absolute; top:11px; left:11px; display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.01em; color:#fff; white-space:nowrap; background:rgba(20,9,36,.5); border:1px solid rgba(255,255,255,.26); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.clip-badge i{width:5px; height:5px; border-radius:50%; background:#ffd75e; box-shadow:0 0 0 3px rgba(255,215,94,.2)}
+.clip-cta{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:7px; height:46px; padding:0 18px 0 10px; border-radius:999px; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); color:#fffdf8; font-size:15px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 16px 28px -12px rgba(64,18,76,.8), inset 0 1px 0 rgba(255,255,255,.24), 0 0 0 1px rgba(255,255,255,.14); transition:transform .14s ease}
+.clip-facade:active .clip-cta{transform:translate(-50%,-50%) scale(.96)}
+.clip-play-ic{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.2)}
+.clip-play-ic svg{display:block; margin-left:2px}
+.clip-stage{position:absolute; inset:0; background:#000}
+.clip-iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
+.clip-replay{position:absolute; top:10px; right:10px; z-index:3; display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px 0 9px; border-radius:999px; border:1px solid rgba(255,255,255,.34); background:rgba(20,9,36,.66); color:#fff; font-size:11px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+.clip-replay:active{transform:scale(.96)}
+.clip-eq{display:inline-flex; align-items:flex-end; gap:2px; height:10px}
+.clip-eq b{display:block; width:2.5px; height:40%; border-radius:2px; background:currentColor; opacity:.55}
+.clip.playing .clip-eq b{opacity:1; animation:wv 1s ease-in-out infinite}
+.clip.playing .clip-eq b:nth-child(2){animation-delay:-.3s}
+.clip.playing .clip-eq b:nth-child(3){animation-delay:-.6s}
+@keyframes wv{0%,100%{height:26%}50%{height:96%}}
+
+/* 따라 말할 문장 카드 */
+.sent-mini{margin-top:12px; flex:none; background:var(--paper); border:1px solid var(--hair); border-radius:18px; padding:13px 16px 14px; box-shadow:var(--shadow)}
+.tagrow{display:flex; justify-content:space-between; align-items:center}
+.mini-pill{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:800; color:var(--accent-ink); letter-spacing:.08em}
+.mini-pill::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+.dur{font-size:11px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.01em}
+.sent-mini .en{margin:8px 0 0; font-family:var(--f-serif); font-weight:800; font-size:21px; line-height:1.3; letter-spacing:-.03em; color:var(--ink)}
+.sent-mini .kr{margin:5px 0 0; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:-.015em}
+
+/* ── 공통 CTA ── */
+.foot{margin-top:auto; padding-top:12px; flex:none}
+.cta{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:58px; padding:0 16px;
+  border:0; border-radius:18px; cursor:pointer; font-size:16.5px; font-weight:800; letter-spacing:-.025em; color:#fffdf8; line-height:1.15;
+  background:linear-gradient(180deg,#9a45b0 0%,#7a2a8c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 28px -16px rgba(90,30,107,.7);
+  transition:transform .14s ease, box-shadow .14s ease, background .2s ease;
+  -webkit-appearance:none; appearance:none; touch-action:manipulation;
+}
+.cta:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 16px -12px rgba(90,30,107,.6)}
+.cta .arr{display:inline-block; transition:transform .2s ease}
+.mic-cta{position:relative; overflow:hidden; min-height:60px; gap:10px; padding:0 18px}
+.mic-cta .mic-ic{flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.18); box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.mic-cta .mic-ic svg{display:block}
+.mic-cta .eq{display:flex; align-items:center; justify-content:center; gap:3.5px; flex:none; width:42px; height:28px}
+.mic-cta .eq i{display:block; width:4px; height:30%; border-radius:4px; background:#fffdf8; transition:height .07s linear}
+.mic-cta .rec-bar{position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.2); pointer-events:none}
+.mic-cta .rec-bar i{display:block; height:100%; width:100%; transform-origin:left center; transform:scaleX(0); background:#ffd75e}
+.cta-extra{position:relative; margin-top:9px; min-height:22px; display:flex; align-items:center; justify-content:center; flex:none}
+.ghost-link{border:0; background:none; padding:3px 8px; border-radius:8px; cursor:pointer; font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em; text-decoration:underline; text-decoration-color:rgba(135,125,115,.42); text-underline-offset:3px; -webkit-appearance:none; appearance:none}
+.ghost-link:active{color:var(--ink-2)}
+.ghost-link.urge{color:var(--accent-ink); text-decoration-color:rgba(122,42,140,.4); animation:urge 1.6s ease-in-out infinite}
+@keyframes urge{50%{box-shadow:0 0 0 4px rgba(122,42,140,.1)}}
+.rec-hint{font-size:11px; font-weight:600; color:var(--accent-ink); letter-spacing:-.01em}
+.ready-note{margin:0 0 0; text-align:center; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em; flex:none}
+.mic-msg{margin:9px 0 0; padding:8px 11px; border-radius:10px; background:var(--clay-bg); border:1px solid var(--clay-line); font-size:11.5px; font-weight:600; line-height:1.45; color:#7a4024; text-align:center; flex:none; animation:hintIn .3s ease both}
+@keyframes hintIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ── VIEW 2 · 결과 (AI Tutor) ── */
+.dub-result{display:flex; flex-direction:column; flex:1; min-height:0}
+.tutor-head{display:flex; align-items:center; gap:4px; margin-top:14px; flex:none}
+.tutor-t{font-family:var(--f-serif); font-size:20px; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin-right:1px}
+.spark{color:#6c5ce0; display:block}
+.tutor-head .spark.s2{transform:translateY(-4px) scale(.72)}
+.again{margin-left:auto; border:1px solid var(--hair-2); background:transparent; color:var(--ink-2); font-size:11px; font-weight:700; letter-spacing:-.01em; border-radius:999px; padding:6px 10px; cursor:pointer; line-height:1.2; -webkit-appearance:none; appearance:none}
+.again:active{background:var(--paper)}
+.tutor-card{margin-top:10px; flex:none; background:var(--paper); border:1px solid var(--hair); border-radius:18px; padding:16px 16px 15px; box-shadow:var(--shadow); animation:riseIn .48s cubic-bezier(.2,.8,.25,1) both}
+.sample-badge{display:inline-flex; align-items:center; gap:4px; padding:3px 8px 3px 7px; border-radius:999px; background:var(--clay-bg); border:1px solid var(--clay-line); color:#8a4a28; font-size:9.5px; font-weight:800; letter-spacing:-.005em; white-space:nowrap; line-height:1.3}
+.sample-badge::before{content:""; flex:none; width:4px; height:4px; border-radius:50%; background:var(--clay)}
+.sample-row{display:flex; align-items:center; gap:8px; margin-top:10px; flex:none}
+.sample-row .aud-pill{margin-left:auto; height:27px; padding:0 10px 0 8px; background:#fffdfa; border-color:rgba(122,42,140,.26); box-shadow:0 1px 2px rgba(30,20,12,.05); font-size:11px}
+.ok-ic{flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fffdf8; display:grid; place-items:center; box-shadow:0 8px 14px -8px rgba(122,42,140,.7)}
+.mic-done{display:flex; align-items:center; gap:10px}
+.mic-done .ok-ic{width:30px; height:30px}
+.mic-done b{display:block; font-family:var(--f-serif); font-size:20px; font-weight:800; letter-spacing:-.025em; color:var(--ink); line-height:1.15}
+.mic-done b span{color:var(--accent); font-variant-numeric:tabular-nums}
+.mic-done em{display:block; margin-top:4px; font-style:normal; font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
+.mic-wave{position:relative; display:flex; align-items:center; justify-content:center; gap:2.5px; height:54px; margin-top:13px; padding:0 1px}
+.mic-wave::before{content:""; position:absolute; left:6px; right:6px; top:50%; height:1px; transform:translateY(-.5px); background:linear-gradient(90deg, rgba(122,42,140,0), rgba(122,42,140,.13) 14%, rgba(122,42,140,.13) 86%, rgba(122,42,140,0)); pointer-events:none}
+.mic-wave i{position:relative; z-index:1; flex:1 1 0; max-width:4px; min-width:2.5px; border-radius:999px; background:linear-gradient(180deg,#7a2a8c 0%,#9a45b0 46%,#b57cc4 100%); box-shadow:0 1px 2px rgba(122,42,140,.14)}
+.mic-meter{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:11px; padding-top:10px; border-top:1px solid var(--hair); font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
+.mic-meter b{display:inline-flex; align-items:center; gap:5px; padding:3px 9px 3px 8px; border-radius:999px; background:var(--sage-2); border:1px solid rgba(122,42,140,.14); font-size:11px; font-weight:800; color:var(--accent-ink); letter-spacing:-.01em; line-height:1.35; white-space:nowrap}
+.mic-meter b::before{content:""; flex:none; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:.75}
+.mic-meter b[data-level="low"]{background:#fbf4ea; border-color:rgba(180,85,45,.16); color:#7c5a38}
+.mic-meter b[data-level="low"]::before{background:#c68a5a}
+.mic-meter b[data-level="none"]{background:var(--paper-2); border-color:var(--hair); color:var(--muted)}
+.mic-meter b[data-level="none"]::before{background:var(--faint)}
+
+/* 잠금 티저 — 에디토리얼 글래스모픽 */
+.teaser{position:relative; margin-top:12px; flex:none; border-radius:18px; border:1px solid var(--hair); background:var(--paper); box-shadow:var(--shadow); overflow:hidden; padding:0}
+.teaser-head{position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 11px 10px 14px; border-bottom:1px solid rgba(122,42,140,.10); background:linear-gradient(180deg, rgba(250,244,253,.7) 0%, rgba(255,253,250,0) 100%)}
+.teaser-tag{display:inline-flex; align-items:center; gap:5px; min-width:0; font-size:11px; font-weight:800; color:var(--accent-ink); letter-spacing:-.015em; white-space:nowrap}
+.teaser-tag svg{flex:none; display:block; color:var(--accent)}
+.teaser-tag em{font-style:normal; font-weight:700; color:var(--muted)}
+.teaser-head .aud-pill{margin-left:0; height:27px; padding:0 10px 0 8px; background:#fffdfa; border-color:rgba(122,42,140,.26); box-shadow:0 1px 2px rgba(30,20,12,.05); font-size:11px}
+.teaser-stage{position:relative; padding:14px 14px 11px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:158px}
+.teaser-blur{width:100%; display:flex; flex-direction:column; align-items:center; filter:blur(3.6px); opacity:.58; pointer-events:none; user-select:none; -webkit-user-select:none}
+.teaser-blur .tb-score{display:flex; align-items:baseline; gap:6px}
+.teaser-blur .tb-lab{font-size:11px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
+.teaser-blur .tb-pct{font-size:30px; font-weight:800; color:var(--accent); letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums}
+.teaser-blur .tb-pct small{font-size:15px; font-weight:800; letter-spacing:-.02em; margin-left:1px; color:var(--accent-ink)}
+.teaser-blur svg{display:block; width:100%; max-width:296px; height:auto; margin-top:4px}
+.teaser-blur .xl{font-family:var(--f-sans); font-size:9.5px; font-weight:600; fill:#8d837a}
+.teaser-frost{position:absolute; inset:0; pointer-events:none; background:radial-gradient(118% 92% at 50% 50%, rgba(255,253,250,0) 34%, rgba(255,253,250,.74) 100%)}
+.teaser-cover{position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 12px; pointer-events:none}
+.teaser-msg{display:flex; flex-direction:column; align-items:center; padding:8px 16px 9px; border-radius:15px; background:rgba(255,255,255,.88); border:1px solid #e9dff0; -webkit-backdrop-filter:blur(12px) saturate(1.12); backdrop-filter:blur(12px) saturate(1.12); box-shadow:0 18px 34px -22px rgba(72,36,96,.42), inset 0 1px 0 rgba(255,255,255,.92); max-width:calc(100% - 4px)}
+.teaser-cover b{display:inline-flex; align-items:center; gap:6px; font-family:var(--f-serif); font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.025em; color:var(--ink); white-space:nowrap}
+.teaser-lock{flex:none; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; color:#fffdf8; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); box-shadow:0 4px 10px -5px rgba(122,42,140,.65)}
+.teaser-lock svg{display:block}
+.teaser-sub{margin-top:3px; font-size:10.8px; font-weight:500; color:var(--ink-3); letter-spacing:-.012em; white-space:nowrap}
+
+/* 체험용 예시 결과 카드 */
+.score-row{display:flex; align-items:flex-start; gap:6px}
+.score-main{flex:none; padding-right:6px}
+.score-main .lab{display:flex; align-items:center; gap:3px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.06em}
+.score-main .val{display:flex; align-items:baseline; margin-top:2px; font-size:42px; font-weight:800; color:var(--accent); letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums}
+.score-main .val small{font-size:19px; font-weight:800; letter-spacing:-.02em; margin-left:1px; color:var(--accent-ink)}
+.subscores{flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding-top:2px}
+.ss{text-align:center}
+.ss .lab{font-size:11px; font-weight:500; color:var(--muted); letter-spacing:-.02em}
+.ss .val{margin-top:3px; font-size:17px; font-weight:800; color:var(--ink); letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.info-ic{display:inline-block; vertical-align:-1px; color:var(--faint)}
+.message{margin-top:12px; padding:1px 0 1px 11px; border-left:2px solid var(--accent)}
+.message b{display:block; font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.4}
+.message span{display:block; margin-top:1px; font-size:13px; font-weight:500; color:var(--ink-2); letter-spacing:-.02em; line-height:1.4}
+.divider{height:1px; background:var(--hair); margin:12px 0 10px}
+.pron-lab{font-size:10px; font-weight:800; color:var(--muted); letter-spacing:.1em}
+.pron-en{margin-top:4px; font-size:14.5px; font-weight:800; color:var(--accent-ink); letter-spacing:-.02em; line-height:1.35}
+.inton{margin-top:12px; flex:none; border-radius:18px; padding:14px 14px 7px; background:var(--paper); border:1px solid var(--hair); box-shadow:var(--shadow); animation:riseIn .48s .08s cubic-bezier(.2,.8,.25,1) both}
+.inton-head{display:flex; align-items:baseline; gap:8px; font-size:13px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
+.inton-head .pct{font-size:27px; font-weight:800; color:var(--accent); letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums}
+.inton-head .info-ic{align-self:center}
+.inton-sub{margin:6px 0 0; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
+.inton-note{margin:8px 0 0; font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.legend{display:flex; gap:14px; margin-top:9px; font-size:10.5px; font-weight:600; color:var(--ink-3)}
+.legend .l{display:inline-flex; align-items:center; gap:5px}
+.legend .sw{width:16px; height:0; border-top:2px solid var(--accent-2); border-radius:2px}
+.legend .sw.dash{border-top:2px dashed var(--clay)}
+#intonChart{display:block; width:100%; height:auto; margin-top:4px; overflow:visible}
+#intonChart .xl{font-family:var(--f-sans); font-size:9.5px; font-weight:600; fill:#8d837a; letter-spacing:-.01em}
+#intonChart .xl.on{font-weight:800; fill:var(--accent-ink)}
+#intonChart .reveal{animation:chartIn .78s .15s cubic-bezier(.2,.8,.25,1) both}
+@keyframes chartIn{from{opacity:0; transform:translateY(5px)}to{opacity:1; transform:none}}
+
+/* 원음 다시 듣기 pill + 시트 */
+.aud-pill{flex:none; margin-left:auto; display:inline-flex; align-items:center; gap:4px; height:26px; padding:0 9px 0 7px; border-radius:999px; border:1px solid rgba(122,42,140,.34); background:var(--sage-2); color:var(--accent-ink); font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; -webkit-appearance:none; appearance:none}
+.aud-pill svg{display:block}
+.aud-pill:active{transform:scale(.96)}
+.clip-sheet{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:22px; background:rgba(18,10,24,.66); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+.clip-sheet-card{width:100%; max-width:346px; border-radius:20px; background:var(--paper); padding:12px 12px 10px; box-shadow:0 30px 60px -20px rgba(10,4,20,.6)}
+.clip-sheet-card .clip{aspect-ratio:16/9; border-radius:14px; margin-top:0; box-shadow:none; background:#000}
+.clip-sheet-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 4px 2px}
+.clip-sheet-foot span{font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
+.clip-sheet-foot button{flex:none; height:30px; padding:0 12px; border-radius:999px; border:0; background:var(--accent); color:#fffdf8; font-size:11.5px; font-weight:800; cursor:pointer; -webkit-appearance:none; appearance:none}
+
+/* 분석 중 (결과 진입 순간의 짧은 전환) */
+.dub-analyze{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-bottom:24px}
+.pulse-core{position:relative; width:100px; height:100px; display:grid; place-items:center}
+.pulse-core span{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(122,42,140,.34); animation:coreRing 1.8s ease-out infinite}
+.pulse-core span:nth-child(2){animation-delay:-.6s}
+.pulse-core span:nth-child(3){animation-delay:-1.2s}
+@keyframes coreRing{0%{transform:scale(.62); opacity:.9}100%{transform:scale(1.22); opacity:0}}
+.core{position:relative; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; color:#fffdf8; background:radial-gradient(120% 120% at 30% 20%, #8f37a3, #7a2a8c); box-shadow:0 18px 30px -16px rgba(90,30,107,.7)}
+.core svg{animation:spinSpark 1.5s ease-in-out infinite}
+@keyframes spinSpark{50%{transform:scale(1.14) rotate(16deg)}}
+.an-title{margin:22px 0 0; font-family:var(--f-serif); font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.an-sub{margin:7px 0 0; font-size:12px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
+.skeleton{margin-top:24px; width:100%; border-radius:16px; padding:16px; background:var(--paper); border:1px solid var(--hair); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:11px; overflow:hidden; position:relative}
+.sk{height:12px; border-radius:6px; background:linear-gradient(90deg,#efe9e1 0%,#fbf8f3 42%,#efe9e1 78%); background-size:220% 100%; animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* 하단 전환 버튼 */
+.kakao-btn{
+  display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:58px; padding:0 16px;
+  background:linear-gradient(180deg,#ffe933 0%,#fee500 100%); color:#191600; border-radius:18px; border:1px solid rgba(0,0,0,.06);
+  font-size:16.5px; font-weight:800; letter-spacing:-.028em; text-decoration:none; line-height:1.15;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 12px 22px -14px rgba(150,112,0,.42), 0 2px 4px rgba(30,24,12,.05);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.kakao-btn svg{flex:none; display:block}
+.kakao-btn:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 12px -10px rgba(150,112,0,.4), 0 1px 2px rgba(30,24,12,.05)}
+.kakao-btn .cta-arr{display:none}
+.kakao-btn.is-baegoat{
+  background:linear-gradient(180deg,#9640aa 0%,#7a2a8c 58%,#581a68 100%); color:#fffdf8; border-color:rgba(70,22,84,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 24px -14px rgba(90,30,107,.62), 0 2px 4px rgba(40,16,52,.1);
+}
+.kakao-btn.is-baegoat .kakao-ic{display:none}
+.kakao-btn.is-baegoat .cta-arr{display:inline-block}
+.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 7px 14px -10px rgba(90,30,107,.55), 0 1px 2px rgba(40,16,52,.1)}
+.direct-row{display:flex; align-items:center; justify-content:center; gap:5px; margin:8px 0 0; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em; white-space:nowrap}
+.direct-row a{display:inline-flex; align-items:center; gap:2px; padding:3px 0; font-size:10.5px; font-weight:700; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(135,125,115,.4); text-underline-offset:2.5px; letter-spacing:-.005em}
+.direct-row a:active{color:var(--ink-2)}
+.direct-row .sep{color:var(--hair-3); font-weight:800}
+
+@media (max-height:740px){
+  .wrap{padding-top:calc(12px + env(safe-area-inset-top)); padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .hero-h1{font-size:26px; margin-top:13px}
+  .sub{font-size:12.5px; margin-top:6px}
+  .clip{margin-top:11px}
+  .sent-mini{margin-top:10px; padding:11px 15px 12px}
+  .sent-mini .en{font-size:19.5px; margin-top:7px}
+  .foot{padding-top:9px}
+  .cta,.mic-cta{min-height:56px}
+  .cta-extra{margin-top:6px}
+  .tutor-head{margin-top:11px}
+  .tutor-card{padding:14px 15px 12px}
+  .mic-done b{font-size:19px}
+  .mic-wave{height:46px; margin-top:11px}
+  .mic-meter{margin-top:9px; padding-top:8px}
+  .teaser{margin-top:10px}
+  .teaser-head{padding:9px 10px 9px 13px}
+  .teaser-stage{padding:11px 12px 9px; min-height:134px}
+  .teaser-blur svg{max-width:262px}
+  .teaser-blur .tb-pct{font-size:26px}
+  .teaser-msg{padding:7px 14px 8px}
+  .inton{margin-top:10px; padding:12px 13px 5px}
+  .inton-note{margin-top:6px; font-size:13px}
+  .legend{margin-top:6px}
+  .divider{margin:10px 0 8px}
+  .direct-row{margin-top:5px}
+  .kakao-btn{min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ VIEW 1 · 바로 따라 말하기 (원음 2.4초 → 2.5초 녹음) ══════════ -->
+  <section class="view" id="v-ready" aria-label="3초 영어 발음 체크">
+    <header class="top rise" style="--d:0ms">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">3초 발음 체크</span>
+    </header>
+
+    <h1 class="hero-h1 rise" style="--d:50ms">내 영어 발음,<br><span class="em">원어민엔 어떻게 들릴까?</span></h1>
+    <p class="sub rise" style="--d:90ms">2.4초 원음을 듣고 딱 한 문장만 따라 말해 보세요.</p>
+
+    <!-- 실제 Lesson 81 유튜브 영상의 이 문장 구간 (0.9–3.32초) -->
+    <div class="clip rise" id="clipMain" style="--d:130ms">
+      <button class="clip-facade" type="button" aria-label="2.4초 원음 듣기. 헤일리 영어 Lesson 81 실제 강의에서 The best way is to just tell the truth. 구간을 재생합니다.">
+        <img class="clip-thumb" src="assets/lesson81-thumb.jpg" width="1280" height="720" alt="" decoding="async" fetchpriority="high">
+        <span class="clip-scrim" aria-hidden="true"></span>
+        <span class="clip-badge"><i aria-hidden="true"></i>원음 · 헤일리 영어 Lesson 81</span>
+        <span class="clip-cta"><span class="clip-play-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M8.2 5.4v13.2a1 1 0 0 0 1.52.85l10.6-6.6a1 1 0 0 0 0-1.7L9.72 4.55A1 1 0 0 0 8.2 5.4z" fill="currentColor"/></svg></span><span>2.4초 원음 듣기</span></span>
+      </button>
+      <div class="clip-stage" hidden></div>
+      <button class="clip-replay" type="button" hidden><span class="clip-eq" aria-hidden="true"><b></b><b></b><b></b></span>↺ 다시 듣기</button>
+    </div>
+
+    <div class="sent-mini rise" style="--d:170ms">
+      <div class="tagrow">
+        <span class="mini-pill">따라 말할 문장</span>
+        <span class="dur">녹음 2.5초</span>
+      </div>
+      <div class="en">“The best way is to just tell the truth.”</div>
+      <div class="kr">제일 좋은 방법은 그냥 사실대로 말하는 거예요.</div>
+    </div>
+
+    <p class="mic-msg" id="micMsg" role="status" hidden></p>
+
+    <div class="foot rise" style="--d:210ms">
+      <button class="cta mic-cta" id="micCta" type="button" aria-label="눌러서 따라 말해보기. 2.5초 동안 녹음합니다.">
+        <span class="mic-ic" id="micIc" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <rect x="8.6" y="2.6" width="6.8" height="11.6" rx="3.4" fill="currentColor"/>
+            <path d="M5.2 11.4a6.8 6.8 0 0 0 13.6 0M12 18.2V21.4M8.2 21.4h7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="eq" id="eq" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="cta-label" id="micCtaLabel">눌러서 따라 말해보기</span>
+        <span class="rec-bar" aria-hidden="true"><i id="recBar"></i></span>
+      </button>
+      <div class="cta-extra">
+        <button class="ghost-link" id="fallbackBtn" type="button">마이크 없이 예시 결과 보기</button>
+        <span class="rec-hint" id="recHint" hidden>버튼을 다시 누르면 바로 멈춰요</span>
+      </div>
+      <p class="ready-note">녹음은 저장·전송되지 않아요</p>
+    </div>
+  </section>
+
+  <!-- ══════════ VIEW 2 · 결과 (AI Tutor) ══════════ -->
+  <section class="view" id="v-result" aria-label="발음 체크 결과" hidden>
+    <header class="top">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">3초 발음 체크</span>
+    </header>
+
+    <!-- 2-A 분석 중 (마이크 녹음 직후 짧은 전환) -->
+    <div class="dub-analyze" id="analyze" hidden>
+      <div class="pulse-core" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <div class="core">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2.4l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2zM19 15.4l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg>
+        </div>
+      </div>
+      <h2 class="an-title">AI가 발음과 억양을 분석하고 있어요…</h2>
+      <p class="an-sub">발음 정확성 · 유창성 · 억양을 원음과 비교하고 있어요</p>
+      <div class="skeleton" aria-hidden="true">
+        <div class="sk" style="width:42%"></div>
+        <div class="sk" style="width:88%; height:24px; border-radius:8px"></div>
+        <div class="sk" style="width:70%"></div>
+        <div class="sk" style="width:96%; height:62px; border-radius:12px"></div>
+      </div>
+    </div>
+
+    <!-- 2-B 실제 마이크 녹음 결과 (44-bar 파형 + 잠금 티저) -->
+    <div class="dub-result" id="micResult" hidden>
+      <div class="tutor-head">
+        <span class="tutor-t">AI Tutor</span>
+        <span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.4l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z"/></svg></span>
+        <span class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.4l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z"/></svg></span>
+        <button class="again" id="againBtnMic" type="button">↺ 다시 말해보기</button>
+      </div>
+
+      <div class="tutor-card">
+        <div class="mic-done">
+          <span class="ok-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <div>
+            <b>녹음 완료! <span id="micDur">2.5초</span></b>
+            <em>내 목소리로 문장을 끝까지 말했어요</em>
+          </div>
+        </div>
+        <div class="mic-wave" id="micWave" aria-hidden="true"></div>
+        <div class="mic-meter"><span>내 목소리 음량 체크</span><b id="micLevelNote" data-level="ok">잘 들어왔어요</b></div>
+      </div>
+
+      <div class="teaser" aria-label="내 진짜 AI 억양 점수 미리보기">
+        <div class="teaser-head">
+          <span class="teaser-tag">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+            AI 발음·억양 분석 <em>(잠금)</em>
+          </span>
+          <button class="aud-pill" id="origPlayBtnMic" type="button" aria-label="Lesson 81 원음 구간 다시 듣기"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M8.2 5.4v13.2a1 1 0 0 0 1.52.85l10.6-6.6a1 1 0 0 0 0-1.7L9.72 4.55A1 1 0 0 0 8.2 5.4z" fill="currentColor"/></svg>원음 듣기</button>
+        </div>
+        <div class="teaser-stage">
+          <div class="teaser-blur" aria-hidden="true">
+            <div class="tb-score"><span class="tb-lab">억양 유사도</span><span class="tb-pct">??<small>%</small></span></div>
+            <svg viewBox="0 0 330 118">
+              <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#7a2a8c" opacity=".08"/>
+              <line x1="4" y1="54" x2="326" y2="54" stroke="#e6dfd5" stroke-width="1"/>
+              <path id="tOrig" fill="none" stroke="#7a2a8c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="tMine" fill="none" stroke="#b4552d" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <g id="tLabels"></g>
+            </svg>
+          </div>
+          <div class="teaser-frost" aria-hidden="true"></div>
+          <div class="teaser-cover">
+            <div class="teaser-msg">
+              <b id="teaserTitle"><span class="teaser-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span id="teaserTitleText">내 진짜 발음·억양 점수</span></b>
+              <span class="teaser-sub" id="teaserSub">카톡 첫 미션에서 원음과 비교해 드려요</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot" id="micFoot">
+        <a class="kakao-btn is-kakao" id="primaryMic" href="https://pf.kakao.com/_xeyxjWX/friend" target="_blank" rel="noopener">
+          <svg class="kakao-ic" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
+          <span class="cta-label">내 진짜 억양 점수, 카톡으로 무료 받기</span>
+          <span class="cta-arr" aria-hidden="true">→</span>
+        </a>
+        <p class="direct-row">
+          <a id="secondaryMic" href="https://baegoat.com/kr/lecture/1194" target="_blank" rel="noopener"><span class="cta-label">영어 듣고말해 365 상세 보기</span> <span aria-hidden="true">→</span></a>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>녹음은 저장·전송되지 않아요</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2-C 체험용 예시 결과 (마이크 없이 보기) -->
+    <div class="dub-result" id="sampleResult" hidden>
+      <div class="tutor-head">
+        <span class="tutor-t">AI Tutor</span>
+        <span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.4l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z"/></svg></span>
+        <span class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.4l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z"/></svg></span>
+        <button class="again" id="againBtn" type="button">↺ 다시 말해보기</button>
+      </div>
+
+      <div class="sample-row">
+        <span class="sample-badge" id="sampleBadge">체험용 예시 결과예요</span>
+        <button class="aud-pill" id="origPlayBtn" type="button" aria-label="Lesson 81 원음 구간 다시 듣기"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M8.2 5.4v13.2a1 1 0 0 0 1.52.85l10.6-6.6a1 1 0 0 0 0-1.7L9.72 4.55A1 1 0 0 0 8.2 5.4z" fill="currentColor"/></svg>원음 듣기</button>
+      </div>
+
+      <div class="tutor-card">
+        <div class="score-row">
+          <div class="score-main">
+            <div class="lab">점수
+              <svg class="info-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="val"><span id="scoreNum">96</span><small>점</small></div>
+          </div>
+          <div class="subscores">
+            <div class="ss"><div class="lab">정확성</div><div class="val">97점</div></div>
+            <div class="ss"><div class="lab">유창성</div><div class="val">96점</div></div>
+            <div class="ss"><div class="lab">완성도</div><div class="val">100점</div></div>
+          </div>
+        </div>
+        <div class="message"><b>훌륭해요!</b><span>아주 자연스럽게 말했어요.</span></div>
+        <div class="divider"></div>
+        <div class="pron-lab">발음 평가</div>
+        <div class="pron-en">The best way is to just tell the truth</div>
+      </div>
+
+      <div class="inton">
+        <div class="inton-head"><span class="lab">억양 유사도</span><span class="pct"><span id="pctNum">78</span>%</span>
+          <svg class="info-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <p class="inton-sub">영상 속 억양과 비교한 참고 값이에요.</p>
+        <p class="inton-note">‘way’에서 원음은 내리는데 반대로 올렸어요.</p>
+        <div class="legend" aria-hidden="true">
+          <span class="l"><i class="sw"></i>원음</span>
+          <span class="l"><i class="sw dash"></i>내 억양</span>
+        </div>
+        <svg id="intonChart" viewBox="0 0 330 118" role="img" aria-label="원음과 내 억양의 높낮이 비교 그래프. way에서 원음은 내려가고 내 억양은 올라갔어요.">
+          <rect x="76.5" y="7" width="30" height="84" rx="9" fill="#7a2a8c" opacity=".08"/>
+          <line x1="4" y1="54" x2="326" y2="54" stroke="#e6dfd5" stroke-width="1"/>
+          <g class="reveal">
+            <path id="origPath" fill="none" stroke="#7a2a8c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="minePath" fill="none" stroke="#b4552d" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <line id="mineLine" x1="90.4" y1="8" x2="90.4" y2="84" stroke="#b4552d" stroke-width="1.4" opacity=".55"/>
+            <circle id="mineDot" cx="90.4" cy="30" r="4.4" fill="#b4552d" stroke="#fffdfa" stroke-width="1.8"/>
+          </g>
+          <g id="xLabels"></g>
+        </svg>
+      </div>
+
+      <div class="foot" id="sampleFoot">
+        <a class="kakao-btn is-kakao" id="primarySample" href="https://pf.kakao.com/_xeyxjWX/friend" target="_blank" rel="noopener">
+          <svg class="kakao-ic" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
+          <span class="cta-label">내 진짜 억양 점수, 카톡으로 무료 받기</span>
+          <span class="cta-arr" aria-hidden="true">→</span>
+        </a>
+        <p class="direct-row">
+          <a id="secondarySample" href="https://baegoat.com/kr/lecture/1194" target="_blank" rel="noopener"><span class="cta-label">영어 듣고말해 365 상세 보기</span> <span aria-hidden="true">→</span></a>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>녹음은 저장·전송되지 않아요</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 결과 화면에서 원음을 다시 들을 때 띄우는 실제 영상 구간 시트 -->
+<div class="clip-sheet" id="clipSheet" hidden role="dialog" aria-modal="true" aria-label="Lesson 81 원음 구간 듣기">
+  <div class="clip-sheet-card">
+    <div class="clip" id="clipSheetClip">
+      <div class="clip-stage"></div>
+      <button class="clip-replay" type="button" hidden><span class="clip-eq" aria-hidden="true"><b></b><b></b><b></b></span>↺ 다시 듣기</button>
+    </div>
+    <div class="clip-sheet-foot">
+      <span>Lesson 81 실제 강의 · 0:01–0:03 원음 구간</span>
+      <button id="clipSheetClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function setHidden(el, h){ if(!el) return; if(h) el.setAttribute('hidden', ''); else el.removeAttribute('hidden'); }
+
+  /* ───────────── 뷰 전환 (딱 2개: 바로 말하기 → 결과) ───────────── */
+  var READY = $('#v-ready'), RESULT = $('#v-result');
+  function showView(name){
+    READY.hidden = (name !== 'ready');
+    RESULT.hidden = (name !== 'result');
+    window.scrollTo(0, 0);
+    if(name !== 'ready' && clipMain) clipMain.pause();
+  }
+
+  /* ───────────── 실제 Lesson 81 유튜브 원음 구간 플레이어 (0.9–3.32초) ───────────── */
+  var CLIP = { id: 'nD5Q7ab94eU', start: 0.9, end: 3.32 };
+  function clipOrigin(){
+    try{ if(location.protocol === 'https:' || location.protocol === 'http:') return location.origin; }catch(e){}
+    return '';
+  }
+  function Clip(el){
+    this.el = el;
+    this.facade = $('.clip-facade', el);
+    this.stage = $('.clip-stage', el);
+    this.replay = $('.clip-replay', el);
+    this.iframe = null;
+    this.timer = null;
+    var self = this;
+    if(this.facade) this.facade.addEventListener('click', function(){ self.open(); });
+    if(this.replay) this.replay.addEventListener('click', function(e){ e.stopPropagation(); self.restart(); });
+    window.addEventListener('message', function(e){ self.onMsg(e); });
+  }
+  Clip.prototype.send = function(obj){
+    if(!this.iframe || !this.iframe.contentWindow) return;
+    try{ this.iframe.contentWindow.postMessage(JSON.stringify(obj), '*'); }catch(e){}
+  };
+  Clip.prototype.open = function(){
+    if(this.iframe){ this.restart(); return; }
+    var o = clipOrigin();
+    var src = 'https://www.youtube-nocookie.com/embed/' + CLIP.id +
+      '?start=' + CLIP.start + '&end=' + CLIP.end +
+      '&autoplay=1&playsinline=1&rel=0&controls=0&modestbranding=1&iv_load_policy=3&enablejsapi=1' +
+      (o ? '&origin=' + encodeURIComponent(o) : '');
+    var ifr = document.createElement('iframe');
+    ifr.className = 'clip-iframe';
+    ifr.title = 'Lesson 81 실제 강의 — The best way is to just tell the truth. 구간';
+    ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    ifr.setAttribute('allowfullscreen', '');
+    ifr.setAttribute('frameborder', '0');
+    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    var self = this;
+    ifr.addEventListener('load', function(){
+      self.send({ event: 'listening', id: self.el.id || 'clip', channel: 'widget' });
+      setTimeout(function(){ if(self.iframe === ifr && !self.el.classList.contains('playing')) self.seekPlay(); }, 60);
+      setTimeout(function(){ if(self.iframe === ifr && !self.el.classList.contains('playing')) self.seekPlay(); }, 900);
+    });
+    this.iframe = ifr;
+    this.el.classList.add('is-live');
+    if(this.facade) this.facade.hidden = true;
+    this.stage.hidden = false;
+    this.stage.appendChild(ifr);
+    if(this.replay) this.replay.hidden = false;
+    ifr.src = src;
+  };
+  /* 유튜브 플레이어에 이 문장 구간만 재생하도록 명령 (start 0.9s → end 3.32s) */
+  Clip.prototype.seekPlay = function(){
+    this.el.classList.add('playing');
+    this.send({ event: 'command', func: 'seekTo', args: [CLIP.start, true] });
+    this.send({ event: 'command', func: 'playVideo', args: [] });
+  };
+  Clip.prototype.restart = function(){ this.seekPlay(); };
+  Clip.prototype.pause = function(){
+    clearTimeout(this.timer); this.timer = null;
+    this.el.classList.remove('playing');
+    this.send({ event: 'command', func: 'pauseVideo', args: [] });
+  };
+  Clip.prototype.reset = function(){
+    clearTimeout(this.timer); this.timer = null;
+    if(this.iframe){
+      this.send({ event: 'command', func: 'pauseVideo', args: [] });
+      try{ this.iframe.remove(); }catch(e){}
+      this.iframe = null;
+    }
+    this.stage.innerHTML = ''; this.stage.hidden = true;
+    if(this.replay) this.replay.hidden = true;
+    if(this.facade) this.facade.hidden = false;
+    this.el.classList.remove('is-live', 'playing');
+  };
+  /* 유튜브가 보내주는 재생 위치를 보고 end(3.32초)에 맞춰 정확히 멈춘다 */
+  Clip.prototype.onMsg = function(e){
+    if(!this.iframe || e.source !== this.iframe.contentWindow) return;
+    if(!/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin || '')) return;
+    var d = e.data;
+    if(typeof d === 'string'){ try{ d = JSON.parse(d); }catch(err){ return; } }
+    if(!d || typeof d !== 'object') return;
+    if(d.event === 'onReady'){ this.seekPlay(); return; }
+    var info = d.info || null;
+    if(!info || typeof info.currentTime !== 'number') return;
+    var self = this;
+    if(info.playerState === 1){
+      this.el.classList.add('playing');
+      var remain = (CLIP.end - info.currentTime) * 1000;
+      clearTimeout(this.timer);
+      if(remain <= 80){ this.pause(); return; }
+      this.timer = setTimeout(function(){ self.pause(); }, remain + 70);
+    } else if(info.playerState === 0 || info.playerState === 2){
+      this.el.classList.remove('playing');
+      clearTimeout(this.timer); this.timer = null;
+    }
+  };
+
+  var clipMain = new Clip($('#clipMain'));
+  var clipSheetClip = new Clip($('#clipSheetClip'));
+  var clipSheet = $('#clipSheet');
+  function openClipSheet(){
+    clipSheet.hidden = false;
+    clipSheetClip.open();
+  }
+  function closeClipSheet(){
+    if(!clipSheet) return;
+    clipSheetClip.pause();
+    clipSheet.hidden = true;
+  }
+  $('#origPlayBtn').addEventListener('click', openClipSheet);
+  $('#origPlayBtnMic').addEventListener('click', openClipSheet);
+  $('#clipSheetClose').addEventListener('click', closeClipSheet);
+  clipSheet.addEventListener('click', function(e){ if(e.target === clipSheet) closeClipSheet(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !clipSheet.hidden) closeClipSheet(); });
+
+  /* ───────────── VIEW 1 · 2.5초 마이크 녹음 ───────────── */
+  var analyzeEl = $('#analyze'), micResult = $('#micResult'), sampleResult = $('#sampleResult');
+  var micCta = $('#micCta'), micCtaLabel = $('#micCtaLabel'), micIc = $('#micIc'), eq = $('#eq');
+  var recBar = $('#recBar'), fallbackBtn = $('#fallbackBtn'), recHint = $('#recHint'), micMsg = $('#micMsg');
+  var eqBars = $$('#eq i');
+  var REC_MS = 2500;
+  var IDLE_LABEL = '눌러서 따라 말해보기';
+  var dubState = 'ready'; /* ready | requesting | recording | analyzing | result */
+  var stream = null, audioCtx = null, analyser = null, freqData = null, timeData = null;
+  var recTimer = null, rafId = null, recStart = 0, lastWavePush = 0, waveSamples = [], recDurMs = 0;
+
+  function endMedia(){
+    if(recTimer){ clearTimeout(recTimer); recTimer = null; }
+    if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+    if(stream){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} stream = null; }
+    if(audioCtx){ try{ audioCtx.close(); }catch(e){} audioCtx = null; analyser = null; freqData = null; timeData = null; }
+  }
+
+  function setRecUI(rec){
+    micCta.classList.toggle('recording', !!rec);
+    setHidden(micIc, !!rec);
+    setHidden(eq, !rec);
+    fallbackBtn.hidden = !!rec;
+    recHint.hidden = !rec;
+    if(!rec){
+      recBar.style.transform = 'scaleX(0)';
+      micCtaLabel.textContent = IDLE_LABEL;
+    }
+  }
+
+  function drawEq(el){
+    var n = eqBars.length, i, h;
+    if(analyser && freqData){
+      analyser.getByteFrequencyData(freqData);
+      for(i = 0; i < n; i++){
+        h = 14 + (freqData[1 + i * 2] / 255) * 86;
+        eqBars[i].style.height = h.toFixed(0) + '%';
+      }
+    } else {
+      for(i = 0; i < n; i++){
+        h = 26 + Math.abs(Math.sin(el / 160 + i * 0.9)) * 66;
+        eqBars[i].style.height = h.toFixed(0) + '%';
+      }
+    }
+  }
+
+  function recTick(){
+    if(dubState !== 'recording') return;
+    var el = performance.now() - recStart;
+    var p = Math.min(1, el / REC_MS);
+    recBar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    micCtaLabel.textContent = '듣고 있어요… ' + Math.max(0, (REC_MS - el) / 1000).toFixed(1) + '초';
+    drawEq(el);
+    if(analyser && timeData && el - lastWavePush >= 30){
+      lastWavePush = el;
+      analyser.getByteTimeDomainData(timeData);
+      var sumSq = 0;
+      for(var w = 0; w < timeData.length; w++){ var dv = (timeData[w] - 128) / 128; sumSq += dv * dv; }
+      if(waveSamples.length < 160) waveSamples.push(Math.sqrt(sumSq / timeData.length));
+    }
+    if(p >= 1){ stopRecording(); return; }
+    rafId = requestAnimationFrame(recTick);
+  }
+
+  function beginRecUI(){
+    dubState = 'recording';
+    setRecUI(true);
+    micMsg.hidden = true;
+    recStart = performance.now();
+    recBar.style.transform = 'scaleX(0)';
+    drawEq(0);
+    recTimer = setTimeout(function(){ if(dubState === 'recording') stopRecording(); }, REC_MS);
+    rafId = requestAnimationFrame(recTick);
+  }
+
+  function micFail(msg){
+    endMedia();
+    if(dubState === 'recording' || dubState === 'requesting'){
+      dubState = 'ready';
+      setRecUI(false);
+    }
+    micMsg.hidden = false;
+    micMsg.textContent = msg + ' 아래 예시 결과로 바로 확인해 보세요.';
+    fallbackBtn.classList.add('urge');
+  }
+
+  function startRecording(){
+    if(dubState !== 'ready') return;
+    clipMain.pause();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      micFail('이 브라우저에서는 마이크를 바로 열 수 없어요.');
+      return;
+    }
+    micMsg.hidden = true;
+    fallbackBtn.classList.remove('urge');
+    dubState = 'requesting';
+    micCtaLabel.textContent = '마이크를 준비하고 있어요…';
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(s){
+      if(dubState !== 'requesting'){ try{ s.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} return; }
+      stream = s;
+      try{
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(AC){
+          audioCtx = new AC();
+          var src = audioCtx.createMediaStreamSource(stream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          analyser.smoothingTimeConstant = 0.75;
+          src.connect(analyser);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          timeData = new Uint8Array(analyser.fftSize);
+          if(audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+        }
+      }catch(e){ analyser = null; freqData = null; timeData = null; }
+      waveSamples = []; lastWavePush = 0; recDurMs = 0;
+      beginRecUI();
+    }).catch(function(){
+      if(dubState === 'requesting'){
+        dubState = 'ready';
+        micCtaLabel.textContent = IDLE_LABEL;
+      }
+      micFail('마이크 권한이 막혀 있어요.');
+    });
+  }
+
+  function stopRecording(){
+    if(dubState !== 'recording') return;
+    recDurMs = Math.max(200, Math.min(REC_MS, performance.now() - recStart));
+    endMedia();
+    setRecUI(false);
+    startMicAnalysis();
+  }
+
+  function startMicAnalysis(){
+    dubState = 'analyzing';
+    showView('result');
+    analyzeEl.hidden = false; micResult.hidden = true; sampleResult.hidden = true;
+    window.scrollTo(0, 0);
+    setTimeout(function(){
+      if(dubState !== 'analyzing') return;
+      dubState = 'result';
+      analyzeEl.hidden = true;
+      micResult.hidden = false;
+      renderMicResult();
+      window.scrollTo(0, 0);
+    }, 1150);
+  }
+
+  function renderMicResult(){
+    var durEl = $('#micDur');
+    if(durEl) durEl.textContent = (recDurMs / 1000).toFixed(1) + '초';
+    var wave = $('#micWave');
+    wave.innerHTML = '';
+    var N = 44, src = waveSamples.slice();
+    /* 3프레임 이동평균으로 파형을 매끄럽게 잇는다 */
+    var sm = src.map(function(v, i){
+      var a = src[i - 1] == null ? v : src[i - 1];
+      var b = src[i + 1] == null ? v : src[i + 1];
+      return v * 0.5 + (a + b) * 0.25;
+    });
+    var peak = 0, sum = 0;
+    sm.forEach(function(v){ if(v > peak) peak = v; sum += v; });
+    var avg = sm.length ? sum / sm.length : 0;
+    var norm = Math.max(0.012, peak);
+    for(var i = 0; i < N; i++){
+      var ratio = 0;
+      if(sm.length){
+        var idx = Math.min(sm.length - 1, Math.round(i * (sm.length - 1) / (N - 1)));
+        ratio = Math.max(0, Math.min(1, sm[idx] / norm));
+      }
+      /* 제곱근 압축으로 작은 소리도 또렷한 막대로 살리고, 최소 14% 둥근 캡 유지 */
+      var shaped = Math.pow(ratio, 0.66);
+      var pct = 14 + shaped * 86;
+      var bar = document.createElement('i');
+      bar.style.height = pct.toFixed(1) + '%';
+      bar.style.opacity = (0.42 + 0.58 * Math.min(1, shaped * 1.25)).toFixed(2);
+      wave.appendChild(bar);
+    }
+    /* 조용한 방·평범한 통화 거리에서도 '잘 들어왔어요'가 되도록 기준을 낮추되,
+       거의 무음이면 부드러운 안내 배지로만 알린다 */
+    var note, level;
+    if(!src.length){ level = 'none'; note = '음량을 그리지 못했어요'; }
+    else if(avg < 0.004 && peak < 0.025){ level = 'none'; note = '소리가 거의 잡히지 않았어요'; }
+    else if(avg < 0.018 && peak < 0.075){ level = 'low'; note = '조금 작게 들렸어요 · 괜찮아요'; }
+    else { level = 'ok'; note = '잘 들어왔어요'; }
+    var noteEl = $('#micLevelNote');
+    if(noteEl){ noteEl.textContent = note; noteEl.setAttribute('data-level', level); }
+  }
+
+  function countUp(el, to, dur){
+    if(!el) return;
+    if(reduceMotion){ el.textContent = String(to); return; }
+    var t0 = null;
+    function frame(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(to * e));
+      if(p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function startSample(){
+    var allowed = (dubState === 'ready' || dubState === 'requesting' || dubState === 'recording');
+    if(!allowed) return;
+    if(dubState !== 'ready'){ endMedia(); setRecUI(false); }
+    dubState = 'result';
+    micMsg.hidden = true;
+    fallbackBtn.classList.remove('urge');
+    showView('result');
+    analyzeEl.hidden = true; micResult.hidden = true; sampleResult.hidden = false;
+    countUp($('#scoreNum'), 96, 800);
+    countUp($('#pctNum'), 78, 900);
+    window.scrollTo(0, 0);
+  }
+
+  function resetReady(){
+    endMedia();
+    dubState = 'ready';
+    if(clipMain) clipMain.reset();
+    closeClipSheet();
+    setRecUI(false);
+    micMsg.hidden = true; micMsg.textContent = '';
+    fallbackBtn.classList.remove('urge');
+    analyzeEl.hidden = true; micResult.hidden = true; sampleResult.hidden = true;
+    showView('ready');
+    window.scrollTo(0, 0);
+  }
+
+  micCta.addEventListener('click', function(){
+    if(dubState === 'ready') startRecording();
+    else if(dubState === 'recording') stopRecording();
+  });
+  fallbackBtn.addEventListener('click', startSample);
+  $('#againBtn').addEventListener('click', resetReady);
+  $('#againBtnMic').addEventListener('click', resetReady);
+
+  /* ───────────── 억양 그래프 그리기 (예시 결과 + 잠금 티저) ───────────── */
+  (function buildChart(){
+    var X0 = 8, X1 = 324, N = 24;
+    var origY = [56, 52, 46, 40, 36, 38, 46, 56, 64, 62, 68, 60, 52, 46, 42, 48, 42, 44, 52, 50, 58, 54, 62, 64];
+    var mineY = [58, 55, 49, 43, 38, 33, 30, 34, 42, 50, 56, 58, 52, 46, 44, 48, 42, 44, 52, 50, 58, 54, 62, 64];
+    function pts(arr){
+      return arr.map(function(y, i){ return [X0 + (X1 - X0) * i / (N - 1), y]; });
+    }
+    function smooth(p){
+      var d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+      for(var i = 0; i < p.length - 1; i++){
+        var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+        var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+        var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+        d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+      }
+      return d;
+    }
+    var mp = pts(mineY), op = pts(origY);
+    var mark = mp[6]; /* 'way' 위에서 내 억양이 꺾이는 지점 */
+    function paint(ids, withMark){
+      var o = $(ids.orig), m = $(ids.mine);
+      if(!o || !m) return;
+      o.setAttribute('d', smooth(op));
+      m.setAttribute('d', smooth(mp));
+      if(withMark){
+        $(ids.dot).setAttribute('cx', mark[0].toFixed(1));
+        $(ids.dot).setAttribute('cy', mark[1].toFixed(1));
+        $(ids.line).setAttribute('x1', mark[0].toFixed(1));
+        $(ids.line).setAttribute('x2', mark[0].toFixed(1));
+      }
+      var NS = 'http://www.w3.org/2000/svg';
+      var g = $(ids.labels);
+      if(!g) return;
+      var toks = ['The', 'best', 'way', 'is', 'to', 'just', 'tell', 'the', 'truth'];
+      toks.forEach(function(t, i){
+        var tx = document.createElementNS(NS, 'text');
+        tx.setAttribute('x', (18 + i * (312 - 18) / 8).toFixed(1));
+        tx.setAttribute('y', '110');
+        tx.setAttribute('text-anchor', 'middle');
+        tx.setAttribute('class', 'xl' + (t === 'way' ? ' on' : ''));
+        tx.textContent = t;
+        g.appendChild(tx);
+      });
+    }
+    paint({ orig: '#origPath', mine: '#minePath', dot: '#mineDot', line: '#mineLine', labels: '#xLabels' }, true);
+    paint({ orig: '#tOrig', mine: '#tMine', labels: '#tLabels' }, false);
+  })();
+
+  /* ───────────── 도착지 A/B 스위치 (?cta=kakao 기본 | ?cta=join) + UTM 8종 ───────────── */
+  var KAKAO_URL = 'https://pf.kakao.com/_xeyxjWX/friend';
+  var LECTURE_URL = 'https://baegoat.com/kr/lecture/1194';
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'baegoat', 'fbclid', 'gclid'];
+  var pageParams = new URLSearchParams(location.search);
+
+  /* 도착지 URL에 광고 추적 파라미터 8종을 그대로 붙인다 */
+  function withTracking(base){
+    try{
+      var out = new URL(base);
+      TRACK_KEYS.forEach(function(k){
+        var v = pageParams.get(k);
+        if(v) out.searchParams.set(k, v);
+      });
+      return out.toString();
+    }catch(e){ return base; }
+  }
+
+  var CTA_VARIANT = pageParams.get('cta') === 'join' ? {
+    /* B안 — 배곳 강의 상세 직행 */
+    key: 'join', primaryClass: 'is-baegoat',
+    primaryUrl: LECTURE_URL, secondaryUrl: KAKAO_URL,
+    primary: '배곳에서 내 억양 점수 바로 확인하기',
+    secondary: '카카오톡으로 내일 아침 받기',
+    teaser: '내 진짜 발음·억양 점수',
+    teaserSub: '배곳에서 원음과 바로 비교해 드려요'
+  } : {
+    /* A안(기본) — 카카오톡 채널 직행 */
+    key: 'kakao', primaryClass: 'is-kakao',
+    primaryUrl: KAKAO_URL, secondaryUrl: LECTURE_URL,
+    primary: '내 진짜 억양 점수, 카톡으로 무료 받기',
+    secondary: '영어 듣고말해 365 상세 보기',
+    teaser: '내 진짜 발음·억양 점수',
+    teaserSub: '카톡 첫 미션에서 원음과 비교해 드려요'
+  };
+
+  (function initCtaVariant(){
+    document.documentElement.setAttribute('data-cta', CTA_VARIANT.key);
+    var primaryHref = withTracking(CTA_VARIANT.primaryUrl);
+    var secondaryHref = withTracking(CTA_VARIANT.secondaryUrl);
+    function wire(link, href, cls, text){
+      if(!link) return;
+      link.href = href;
+      if(cls){
+        link.classList.remove('is-kakao', 'is-baegoat');
+        link.classList.add(cls);
+      }
+      var label = $('.cta-label', link);
+      if(label) label.textContent = text;
+    }
+    wire($('#primaryMic'), primaryHref, CTA_VARIANT.primaryClass, CTA_VARIANT.primary);
+    wire($('#primarySample'), primaryHref, CTA_VARIANT.primaryClass, CTA_VARIANT.primary);
+    wire($('#secondaryMic'), secondaryHref, null, CTA_VARIANT.secondary);
+    wire($('#secondarySample'), secondaryHref, null, CTA_VARIANT.secondary);
+    var tTitle = $('#teaserTitleText');
+    if(tTitle) tTitle.textContent = CTA_VARIANT.teaser;
+    var tSub = $('#teaserSub');
+    if(tSub) tSub.textContent = CTA_VARIANT.teaserSub;
+  })();
+
+  /* ───────────── 초기 상태 ───────────── */
+  showView('ready');
+})();
+</script>
+</body>
+</html>
