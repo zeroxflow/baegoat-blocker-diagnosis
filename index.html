@@ -109,6 +109,19 @@ button{font-family:var(--f-read)}
   filter:drop-shadow(0 8px 22px rgba(214,54,107,.22));
 }
 
+/* ── 6인 코치 전환 UI (히어로 상단 우측 — ‹ 버튼 반대편) ── */
+.coach-switch{position:absolute;top:14px;right:12px;z-index:3;display:flex;align-items:center;gap:4px;padding:4px 6px 4px 10px;border-radius:999px;background:rgba(255,255,255,.68);border:1px solid rgba(200,115,140,.26);box-shadow:0 4px 14px rgba(100,40,60,.08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.coach-now{font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#5a3a47;line-height:1;white-space:nowrap}
+.cs-btn{flex:none;width:28px;height:28px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:#fff;overflow:hidden;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.cs-btn img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%;pointer-events:none;-webkit-user-drag:none}
+.cs-btn.is-on{border-color:var(--rose);box-shadow:0 0 0 2px rgba(255,255,255,.95),0 2px 8px rgba(232,72,122,.35);transform:scale(1.08)}
+.cs-btn:active{transform:scale(.95)}
+
+/* 퀴즈·DB 벽·결과 화면의 작은 코치 아바타 */
+.coach-chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px 0 2px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(200,115,140,.26);font-size:11px;font-weight:800;letter-spacing:-.01em;color:#5a3a47;white-space:nowrap;line-height:1}
+.coach-chip img{display:block;width:20px;height:20px;border-radius:50%;object-fit:cover;object-position:50% 14%;-webkit-user-drag:none}
+.quiz-top .coach-chip{position:absolute;right:0;top:10px}
+
 /* 블러 → 리빌 티저 박스 */
 .teaser{
   position:relative; z-index:3; margin:-4px 18px 0; padding:18px 18px 13px; border-radius:14px;
@@ -539,12 +552,22 @@ button{font-family:var(--f-read)}
          베이스 <img>(poster와 동일 프레임) 위에 <video>를 겹치고,
          prefers-reduced-motion: reduce·자동재생 실패·로드 실패 시 .hero-video를 내려 정지 이미지로 폴백한다. -->
     <section class="hero" aria-label="배곳 영어 코치">
-      <img class="hero-media hero-fallback" src="assets/hero-coach-poster.jpg" width="900" height="1600" alt="AI로 생성한 가상의 배곳 영어 코치 — 밝은 로즈 아이보리 아침 햇살 속에서 부드럽게 미소 짓는 모습">
+      <img class="hero-media hero-fallback" id="heroFallback" src="assets/hero-coach-poster.jpg" width="900" height="1600" alt="AI로 생성한 가상의 배곳 영어 코치 민준 — 밝은 로즈 아이보리 아침 햇살 속에서 부드럽게 미소 짓는 모습">
       <video class="hero-media hero-video" id="heroVideo" autoplay loop muted playsinline preload="metadata" poster="assets/hero-coach-poster.jpg" width="1080" height="1920" aria-hidden="true" tabindex="-1">
         <source src="assets/hero-coach-loop.mp4" type="video/mp4">
       </video>
       <div class="hero-veil" aria-hidden="true"></div>
       <button type="button" class="round-back hero-back" id="btnLandingReset" aria-label="처음부터 다시 시작">‹</button>
+      <!-- 6인 코치 전환 칩 바 (m1 민준 · m2 도현 · m3 지훈 · f1 서연 · f2 지아 · f3 하은) -->
+      <div class="coach-switch" id="coachSwitch" role="group" aria-label="영어 코치 6인 전환">
+        <span class="coach-now" id="coachNow" aria-live="polite">민준</span>
+        <button type="button" class="cs-btn is-on" data-coach="m1" title="민준 · 다정·햇살" aria-label="민준 코치 (다정·햇살)" aria-pressed="true"><img src="assets/hero-coach-poster.jpg" alt="" width="28" height="28" draggable="false"></button>
+        <button type="button" class="cs-btn" data-coach="m2" title="도현 · 지적·비즈니스" aria-label="도현 코치 (지적·비즈니스)" aria-pressed="false"><img src="assets/coaches/m2.jpg" alt="" width="28" height="28" draggable="false"></button>
+        <button type="button" class="cs-btn" data-coach="m3" title="지훈 · 여행·회화" aria-label="지훈 코치 (여행·회화)" aria-pressed="false"><img src="assets/coaches/m3.jpg" alt="" width="28" height="28" draggable="false"></button>
+        <button type="button" class="cs-btn" data-coach="f1" title="서연 · 따뜻·초보" aria-label="서연 코치 (따뜻·초보)" aria-pressed="false"><img src="assets/coaches/f1.jpg" alt="" width="28" height="28" draggable="false"></button>
+        <button type="button" class="cs-btn" data-coach="f2" title="지아 · 시크·커리어" aria-label="지아 코치 (시크·커리어)" aria-pressed="false"><img src="assets/coaches/f2.jpg" alt="" width="28" height="28" draggable="false"></button>
+        <button type="button" class="cs-btn" data-coach="f3" title="하은 · 상큼·또래" aria-label="하은 코치 (상큼·또래)" aria-pressed="false"><img src="assets/coaches/f3.jpg" alt="" width="28" height="28" draggable="false"></button>
+      </div>
       <div class="hero-copy">
         <p class="hero-sub">원어민이 들으면 표정이 굳는 순간을 짚어주는</p>
         <h1 class="hero-title">영어막힘진단</h1>
@@ -641,6 +664,7 @@ button{font-family:var(--f-read)}
   <header class="quiz-top">
     <button type="button" class="round-back" id="btnBackChevron" aria-label="이전 단계로">‹</button>
     <div class="dots" id="dots" role="progressbar" aria-label="진행률" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"></div>
+    <span class="coach-chip" data-coach-avatar id="quizCoachChip"><img src="assets/hero-coach-poster.jpg" alt="" width="20" height="20" draggable="false"><span class="cc-name">민준</span></span>
   </header>
 
   <div class="quiz-body" id="quizBody" aria-live="polite"></div>
@@ -1114,7 +1138,8 @@ button{font-family:var(--f-read)}
     step: 0,
     draft: loadDraft(),
     timer: null,
-    reviewIdx: 0
+    reviewIdx: 0,
+    coach: 'm1'
   };
   var revealAutoTimer = null;
   var revealTimers = [];
@@ -1352,6 +1377,85 @@ button{font-family:var(--f-read)}
     return '<div class="art-stage art-' + kind + '" aria-hidden="true">' +
       '<img src="' + ART[kind] + '" alt="" width="900" height="900" draggable="false">' +
     '</div>';
+  }
+
+  /* ── 6인 코치 라인업 (m1 민준 · m2 도현 · m3 지훈 · f1 서연 · f2 지아 · f3 하은) ──
+     URL ?coach=m1|m2|m3|f1|f2|f3 로 진입·전환한다. 바뀌면 history.replaceState로
+     ?coach= 만 갈아끼우고 다른 쿼리 파라미터(UTM 등)·해시는 그대로 둔다. */
+  var COACHES = [
+    { code:'m1', name:'민준', tag:'다정·햇살', video:'assets/hero-coach-loop.mp4', poster:'assets/hero-coach-poster.jpg',
+      alt:'AI로 생성한 가상의 배곳 영어 코치 민준 — 밝은 로즈 아이보리 아침 햇살 속에서 부드럽게 미소 짓는 모습' },
+    { code:'m2', name:'도현', tag:'지적·비즈니스', video:'assets/coaches/m2.mp4', poster:'assets/coaches/m2.jpg',
+      alt:'AI로 생성한 가상의 배곳 영어 코치 도현 — 토터스 안경과 옥스퍼드 셔츠 차림으로 미소 짓는 모습' },
+    { code:'m3', name:'지훈', tag:'여행·회화', video:'assets/coaches/m3.mp4', poster:'assets/coaches/m3.jpg',
+      alt:'AI로 생성한 가상의 배곳 영어 코치 지훈 — 아이보리 린넨 셔츠 차림으로 환하게 미소 짓는 모습' },
+    { code:'f1', name:'서연', tag:'따뜻·초보', video:'assets/coaches/f1.mp4', poster:'assets/coaches/f1.jpg',
+      alt:'AI로 생성한 가상의 배곳 영어 코치 서연 — 크림 니트 차림으로 부드럽게 미소 짓는 모습' },
+    { code:'f2', name:'지아', tag:'시크·커리어', video:'assets/coaches/f2.mp4', poster:'assets/coaches/f2.jpg',
+      alt:'AI로 생성한 가상의 배곳 영어 코치 지아 — 베이지 블레이저 차림으로 미소 짓는 모습' },
+    { code:'f3', name:'하은', tag:'상큼·또래', video:'assets/coaches/f3.mp4', poster:'assets/coaches/f3.jpg',
+      alt:'AI로 생성한 가상의 배곳 영어 코치 하은 — 코랄 니트 카디건 차림으로 환하게 웃는 모습' }
+  ];
+  var COACH_BY = {};
+  COACHES.forEach(function(c){ COACH_BY[c.code] = c; });
+
+  function currentCoach(){ return COACH_BY[state.coach] || COACHES[0]; }
+  function coachFromURL(){
+    try {
+      var code = new URLSearchParams(location.search).get('coach');
+      return (code && COACH_BY[code]) ? code : 'm1';
+    } catch (e){ return 'm1'; }
+  }
+  function coachURL(code){
+    try {
+      var p = new URLSearchParams(location.search);
+      p.set('coach', code);
+      var qs = p.toString();
+      return location.pathname + (qs ? '?' + qs : '') + (location.hash || '');
+    } catch (e){ return location.pathname + '?coach=' + code; }
+  }
+  function coachChipHTML(){
+    var c = currentCoach();
+    return '<span class="coach-chip" data-coach-avatar><img src="' + c.poster + '" alt="" width="20" height="20" draggable="false"><span class="cc-name">' + esc(c.name) + '</span></span>';
+  }
+  function paintCoach(code, opts){
+    opts = opts || {};
+    var c = COACH_BY[code] || COACHES[0];
+    state.coach = c.code;
+    var img = $('#heroFallback');
+    if (img){ img.src = c.poster; img.alt = c.alt; }
+    var v = $('#heroVideo');
+    if (v){
+      v.poster = c.poster;
+      var src = v.querySelector('source');
+      if (src) src.src = c.video;
+      if (opts.reload !== false){
+        try { v.load(); } catch (e){}
+        var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (rm){ v.classList.add('is-off'); try { v.pause(); } catch (e){} }
+        else {
+          v.classList.remove('is-off');
+          var pr = v.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(function(){ v.classList.add('is-off'); });
+        }
+      }
+    }
+    $$('.cs-btn').forEach(function(b){
+      var on = b.getAttribute('data-coach') === c.code;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    var now = $('#coachNow');
+    if (now) now.textContent = c.name;
+    $$('[data-coach-avatar]').forEach(function(el){
+      var i = el.querySelector('img');
+      if (i) i.src = c.poster;
+      var n = el.querySelector('.cc-name');
+      if (n) n.textContent = c.name;
+    });
+    if (opts.updateURL !== false){
+      try { history.replaceState(null, '', coachURL(c.code)); } catch (e){}
+    }
   }
 
   function diagFeedbackHTML(q, opt){
@@ -1918,6 +2022,7 @@ button{font-family:var(--f-read)}
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10h-4v-6a4 4 0 0 0-8 0v6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
             '배곳' +
           '</span>' +
+          coachChipHTML() +
           '<span class="res-badge mono">DIAGNOSIS REPORT</span>' +
         '</header>' +
 
@@ -2115,6 +2220,15 @@ button{font-family:var(--f-read)}
     });
     $('#revPrev').addEventListener('click', function(){ renderReview(state.reviewIdx - 1); });
     $('#revNext').addEventListener('click', function(){ renderReview(state.reviewIdx + 1); });
+    /* 6인 코치 전환 칩 바 — 누르면 히어로 영상·포스터·아바타·?coach= 가 함께 바뀐다 */
+    var sw = $('#coachSwitch');
+    if (sw) sw.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.cs-btn') : null;
+      if (!b) return;
+      var code = b.getAttribute('data-coach');
+      if (!code || code === state.coach) return;
+      paintCoach(code);
+    });
     $('#tocToggle').addEventListener('click', function(){
       var btn = $('#tocToggle');
       var body = $('#tocBody');
@@ -2129,8 +2243,10 @@ button{font-family:var(--f-read)}
 
     /* 시작 화면 — 항상 랜딩 */
     state.view = 'landing';
+    state.coach = coachFromURL();
     setView('landing');
     revealAutoTimer = setTimeout(playReveal, 60);
+    paintCoach(state.coach, { updateURL: false });
     heroVideoFallback();
   }
 
