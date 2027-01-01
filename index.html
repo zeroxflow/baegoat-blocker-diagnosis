@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff8f5">
+<title>배곳 · 30초 영어 막힘 유형 진단</title>
+<style>
+
+@font-face{font-family:"Baegoat Serif";src:url("assets/serif-kr.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+/* ============================================================
+   배곳 · 30초 영어 막힘 유형 진단 — v3.2 (로즈 아이보리·크림 매거진 톤)
+   로즈 아이보리·소프트 피치 크림(#fff8f5 ~ #fceee8) 위에
+   코랄 로즈 그라데이션(#ff7a9e → #e8487a)과 샴페인 골드(#b97d3c).
+   명조 세리프 제목(Hahmlet → AppleMyungjo → Batang) + 얇은 산세리프 본문.
+   외부 요청 0건 — 폰트는 시스템/앱 명명 폰트만 사용.
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{background:#fff8f5;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+:root{
+  --bg0:#fff8f5; --bg1:#fff8f5; --bg2:#fdf2ec; --bg3:#fceee8;
+  --ink:#2b1820; --ink2:#4a2e39; --muted:#755661;
+  --line:rgba(200,115,140,.22); --line-strong:rgba(200,115,140,.38);
+  --surface:rgba(255,255,255,.84); --surface-2:rgba(255,255,255,.62);
+  --rose:#e8487a; --rose-2:#c74b76; --rose-deep:#d6366b; --rose-ink:#fff;
+  --gold:#b97d3c; --gold-2:#96601f;
+  --kakao:#FEE500; --kakao-ink:#191919;
+  --f-serif:"Hahmlet","Baegoat Serif","Noto Serif KR","AppleMyungjo","Batang","Georgia",serif;
+  --f-read:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --col:480px;
+}
+body{
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--f-read);
+  font-size:16px; line-height:1.55;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(95% 44% at 50% -6%, rgba(255,122,158,.16), transparent 62%),
+    radial-gradient(70% 42% at 100% 30%, rgba(217,164,115,.10), transparent 70%),
+    radial-gradient(80% 50% at 0% 82%, rgba(255,122,158,.09), transparent 70%),
+    linear-gradient(180deg,#fff8f5 0%,#fdf2ec 48%,#fceee8 100%);
+  background-attachment:fixed;
+}
+body.no-scroll{overflow:hidden}
+:focus-visible{outline:2px solid var(--rose-2);outline-offset:3px}
+button{font-family:var(--f-read)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mono{font-family:var(--f-mono);font-weight:500}
+
+/* ── 넓은 화면 옆면 장식 ── */
+.side-deco{display:none}
+@media (min-width: 860px){
+  .side-deco{
+    display:block; position:fixed; top:50%; z-index:0; pointer-events:none;
+    font-family:var(--f-mono); font-size:10px; letter-spacing:.34em; white-space:nowrap;
+    color:rgba(199,75,118,.34);
+  }
+  .side-deco.left{left:30px; writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg)}
+  .side-deco.right{right:30px; writing-mode:vertical-rl; transform:translateY(-50%)}
+}
+
+/* ── 뷰 전환 ── */
+.view{position:relative;z-index:1;animation:viewIn .32s ease backwards}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ══════════════ 랜딩 ══════════════ */
+.land-col{position:relative;max-width:var(--col);margin:0 auto;min-height:100dvh;padding-bottom:196px}
+.ribbon{
+  display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:nowrap;
+  min-height:42px; padding:calc(6px + env(safe-area-inset-top)) 12px 6px;
+  background:linear-gradient(90deg,#ff5c8a 0%,#e8487a 50%,#ff5c8a 100%);
+  color:#fff; font-size:13.5px; font-weight:800; letter-spacing:-.01em; text-align:center;
+  box-shadow:inset 0 -1px 0 rgba(160,35,75,.28), 0 2px 12px rgba(232,72,122,.22);
+}
+.ribbon-pill{flex:none;background:#fff;color:#d6366b;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px}
+
+.hero{position:relative;height:clamp(380px,50vh,560px);overflow:hidden;background:#fff8f5}
+/* 히어로 미디어(베이스 poster 이미지 + 그 위 영상 레이어): 9:16 세로 영상에서 코치 얼굴·미소가 상단 중앙에 오도록 크롭 */
+.hero-media{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.hero-video{pointer-events:none}
+.hero-video.is-off{display:none}
+.hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(180deg, rgba(255,248,245,.60) 0%, rgba(255,248,245,.22) 7%, rgba(255,248,245,0) 16%),
+  linear-gradient(90deg, rgba(255,248,245,.45) 0%, rgba(255,248,245,0) 9%, rgba(255,248,245,0) 91%, rgba(255,248,245,.45) 100%),
+  linear-gradient(180deg, rgba(255,248,245,0) 58%, rgba(255,248,245,.36) 70%, rgba(255,248,245,.80) 82%, rgba(255,248,245,.97) 92%, #fff8f5 96%, #fff8f5 100%)}
+.round-back{
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(200,115,140,.30);
+  background:rgba(255,255,255,.72); color:var(--ink); font-size:24px; line-height:1; box-shadow:0 4px 14px rgba(100,40,60,.08);
+  display:grid; place-items:center; padding:0 2px 3px 0; cursor:pointer;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  transition:background .15s,border-color .15s;
+}
+.round-back:active{background:rgba(255,255,255,.95);border-color:rgba(232,72,122,.45)}
+.hero-back{position:absolute;top:14px;left:16px;z-index:3}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 30px;text-align:center}
+.hero-sub{margin:0 0 8px;font-size:13.5px;font-weight:500;letter-spacing:.01em;color:#5a3a47;text-shadow:0 1px 10px rgba(255,248,245,.9)}
+.hero-title{
+  margin:0; font-family:var(--f-serif); font-weight:800;
+  font-size:clamp(48px,15vw,70px); line-height:1.04; letter-spacing:-.02em;
+  background:linear-gradient(180deg,#ff6b94 0%,#e8487a 46%,#d6366b 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 8px 22px rgba(214,54,107,.22));
+}
+
+/* 블러 → 리빌 티저 박스 */
+.teaser{
+  position:relative; z-index:3; margin:-4px 18px 0; padding:18px 18px 13px; border-radius:14px;
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(232,72,122,.26);
+  box-shadow:0 10px 30px rgba(232,72,122,.10), 0 2px 8px rgba(100,40,60,.05);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  cursor:pointer; user-select:none; -webkit-user-select:none;
+  transition:transform .15s ease, border-color .2s ease;
+}
+.teaser:active{transform:scale(.997)}
+.teaser-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+.tl{display:flex;gap:10px;align-items:baseline;font-size:14.8px;line-height:1.55;font-weight:500;letter-spacing:-.01em;color:#3a222c}
+.tl-no{flex:none;font-family:var(--f-mono);font-size:11.5px;font-weight:700;color:var(--rose-2);letter-spacing:.03em;padding-top:1px}
+.tl-text{min-width:0}
+.nb{white-space:nowrap}
+.tok{display:inline-block;filter:blur(5px);opacity:.34;color:var(--rose-deep);font-weight:700;padding:0 1px;transition:filter .75s ease, opacity .75s ease}
+.tl.on .tok{filter:blur(0);opacity:1}
+.tl.reblur .tok-num{filter:blur(5px);opacity:.42}
+.teaser-foot{margin:13px 0 0;padding-top:11px;border-top:1px dashed rgba(200,115,140,.20);font-size:11px;letter-spacing:.06em;color:rgba(117,86,97,.78)}
+
+/* 어떻게 보는지 3포인트 */
+.how{padding:46px 22px 6px;text-align:center}
+.how-h{margin:0;font-size:14px;font-weight:500;letter-spacing:.01em;color:#4a2e39}
+.how-item{margin-top:32px}
+.how-ic{position:relative;display:inline-grid;place-items:center;width:56px;height:56px;color:var(--rose);filter:drop-shadow(0 4px 12px rgba(232,72,122,.30))}
+.how-ic::before{content:"";position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle, rgba(255,122,158,.24), rgba(255,122,158,0) 68%);pointer-events:none}
+.how-ic svg{position:relative;width:34px;height:34px;display:block}
+.how-item h3{margin:14px 0 0;font-family:var(--f-serif);font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.how-item p{margin:8px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
+
+/* 배곳 실측 증거 */
+.proof{margin:46px 22px 0;padding:22px 4px 18px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof-main{margin:0;font-size:14px;font-weight:500;color:var(--ink2)}
+.proof-main strong{font-family:var(--f-serif);font-weight:800;font-size:30px;letter-spacing:-.01em;margin-right:3px;
+  background:linear-gradient(180deg,#ff6b94 0%,#d6366b 78%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.proof-sub{margin:6px 0 0;font-size:13.5px;color:var(--ink2)}
+.proof-sub strong{color:var(--ink);font-weight:700}
+.proof-src{display:inline-block;margin-left:4px;font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
+.proof-bar{margin:13px auto 0;max-width:280px;height:4px;border-radius:99px;background:rgba(200,115,140,.18);overflow:hidden}
+.proof-bar i{display:block;height:100%;width:71%;border-radius:99px;background:linear-gradient(90deg,#ff7a9e,#e8487a);box-shadow:0 0 12px rgba(232,72,122,.35);animation:barGrow 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barGrow{from{width:0}}
+
+/* 후기 캐러셀 */
+.reviews{padding:46px 18px 0}
+.sec-title{margin:0;font-family:var(--f-serif);font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.rev-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rev-count{font-size:11.5px;letter-spacing:.08em;color:var(--rose-2)}
+.rev-sub{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.rev-card{margin-top:14px;padding:18px 17px 16px;border-radius:16px;background:rgba(255,255,255,.84);border:1px solid var(--line);box-shadow:0 6px 20px rgba(100,40,60,.06);min-height:176px}
+.rev-card.slide{animation:revIn .3s ease}
+@keyframes revIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.rev-top{display:flex;align-items:center;gap:10px}
+.avatar{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(232,72,122,.10);border:1px solid rgba(232,72,122,.30);font-family:var(--f-serif);font-weight:800;font-size:14px;color:var(--rose-2)}
+.rev-who{display:flex;flex-direction:column;line-height:1.3;min-width:0;flex:1}
+.rev-who strong{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rev-tag{font-size:11.5px;color:var(--muted)}
+.rev-rate{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:11.5px;color:var(--ink2)}
+.stars{font-size:11.5px;letter-spacing:2px;color:var(--gold)}
+.star.off{color:rgba(200,115,140,.28)}
+.rev-text{margin:13px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink)}
+.rev-date{margin-top:10px;font-size:10.5px;letter-spacing:.05em;color:var(--muted)}
+.rev-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.rev-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.rev-btn:active{background:rgba(232,72,122,.08)}
+.rev-dots{display:flex;gap:6px}
+.rd{width:5px;height:5px;border-radius:50%;background:rgba(200,115,140,.30)}
+.rd.on{background:var(--rose);box-shadow:0 0 6px rgba(232,72,122,.45)}
+
+/* 결과지 목차 미리보기 */
+.toc{margin:36px 18px 0}
+.toc-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid var(--line);color:var(--ink);box-shadow:0 6px 20px rgba(100,40,60,.05);text-align:left;cursor:pointer;min-height:56px}
+.toc-left{display:flex;flex-direction:column;gap:3px;min-width:0}
+.toc-kicker{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.2em;color:var(--rose-2);opacity:.85}
+.toc-toggle strong{font-size:15.5px;font-weight:700;letter-spacing:-.02em}
+.toc-sum{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.toc-chev{flex:none;font-size:20px;color:var(--rose-2);transition:transform .25s ease;display:inline-block;line-height:1}
+.toc-toggle[aria-expanded="true"] .toc-chev{transform:rotate(180deg)}
+.toc-body{margin-top:8px;padding:2px 16px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.toc-list{list-style:none;margin:0;padding:0}
+.toc-list li{display:flex;gap:12px;padding:13px 0;border-top:1px solid rgba(200,115,140,.14)}
+.toc-list li:first-child{border-top:0}
+.toc-list .mono{flex:none;font-size:11px;color:var(--rose-2);padding-top:3px}
+.toc-list strong{display:block;font-size:15px;font-weight:700}
+.toc-list p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+
+.landing-foot{margin-top:38px;padding:0 22px;text-align:center}
+.proto-note{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.proto-note.center{text-align:center;margin-top:14px}
+.brand-foot{margin:10px 0 0;font-size:11px;letter-spacing:.24em;font-weight:600;color:var(--rose-2);opacity:.85}
+.ai-note{margin:10px 0 0;font-size:10.5px;line-height:1.5;letter-spacing:-.005em;color:rgba(117,86,97,.72)}
+
+/* 고정 CTA 바 */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding-top:26px;background:linear-gradient(to top, rgba(255,248,245,.99) 52%, rgba(255,248,245,.88) 76%, rgba(255,248,245,0))}
+.cta-inner{max-width:var(--col);margin:0 auto;padding:0 18px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:9px}
+.cta-proof{display:inline-flex;align-items:center;gap:7px;margin:0;padding:7px 15px;border-radius:999px;background:rgba(43,24,32,.92);border:1px solid rgba(43,24,32,.28);font-size:12.5px;font-weight:600;color:#fff3f0;box-shadow:0 6px 16px rgba(43,24,32,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:#ff7a9e;box-shadow:0 0 8px rgba(255,122,158,.9);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,122,158,.55)}70%{box-shadow:0 0 0 8px rgba(255,122,158,0)}100%{box-shadow:0 0 0 0 rgba(255,122,158,0)}}
+.btn-cta{
+  width:100%; min-height:56px; padding:14px 16px; border:0; border-radius:14px;
+  background:linear-gradient(180deg,#ff7a9e 0%,#f0568a 46%,#e8487a 100%);
+  color:#fff; font-family:var(--f-read); font-size:17px; font-weight:800; letter-spacing:-.02em; cursor:pointer; text-shadow:0 1px 2px rgba(170,30,72,.30);
+  box-shadow:0 10px 26px rgba(232,72,122,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .12s ease, box-shadow .2s;
+}
+.btn-cta:active{transform:translateY(1px) scale(.995);box-shadow:0 5px 14px rgba(232,72,122,.24)}
+
+/* ══════════════ 스텝(퀴즈) ══════════════ */
+#view-quiz{display:flex;flex-direction:column;max-width:var(--col);margin:0 auto;min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 18px 0}
+.quiz-top{position:relative;display:flex;align-items:center;justify-content:center;height:48px;flex:none}
+.quiz-top .round-back{position:absolute;left:0;top:2px}
+.dots{display:flex;justify-content:center;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(200,115,140,.28);transition:background .25s ease, box-shadow .25s ease, transform .25s ease}
+.dot.on{background:var(--rose);box-shadow:0 0 6px rgba(232,72,122,.45)}
+.dot.cur{transform:scale(1.4)}
+.quiz-body{flex:1;display:flex;flex-direction:column;padding:0 0 14px;min-width:0}
+.quiz-body.enter .q-inner{animation:stepIn .34s ease backwards}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.q-inner{display:flex;flex-direction:column;flex:1;min-width:0}
+.art-stage{position:relative;display:block;width:100%;height:clamp(232px,34vh,320px);margin:2px 0 0;pointer-events:none;flex:none;overflow:hidden}
+.art-stage img{
+  display:block; width:100%; height:100%; object-fit:contain; object-position:50% 50%;
+  -webkit-user-drag:none; user-select:none; pointer-events:none;
+}
+.art-stage.art-wall{height:clamp(200px,27vh,260px)}
+/* v3.2 — 6지선택(상황) 스텝: 아트가 남는 높이를 흡수해 390×844 한 화면에 아치 아트+질문+6개 선택지+하단 CTA가 겹침 없이 들어온다 */
+#quizBody[data-step="moment"] .art-stage{flex:1 1 0;height:auto;min-height:104px;max-height:320px;margin-top:0}
+#quizBody[data-step="moment"] .q-copy{flex:none;padding-bottom:2px}
+#quizBody[data-step="moment"] .options{margin-top:16px;gap:8px}
+#quizBody[data-step="moment"] .opt{min-height:52px;padding:12px 16px}
+#quizBody[data-step="wall"]{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.q-copy{padding:4px 2px 0;min-width:0}
+.q-eyebrow{margin:0 0 9px;font-size:13.5px;font-style:italic;font-weight:500;letter-spacing:.01em;color:var(--rose-2)}
+.q-title{margin:0;font-family:var(--f-serif);font-weight:800;font-size:clamp(24px,6.8vw,30px);line-height:1.38;letter-spacing:-.015em;color:var(--ink)}
+.q-title.en{font-family:var(--f-serif);font-weight:700;font-size:clamp(22px,6.1vw,27px);line-height:1.4}
+.q-sub{margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+.blank{color:var(--rose-deep);border-bottom:2px dashed rgba(232,72,122,.55);padding:0 3px}
+
+.wall-teaser{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink2)}
+.gate-blur{color:var(--rose-2);font-weight:800;filter:blur(5px);user-select:none}
+
+.options{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.opt{
+  position:relative; display:flex; align-items:center; width:100%; min-height:54px; padding:14px 16px;
+  border-radius:11px; border:1px solid rgba(200,115,140,.24); background:rgba(255,255,255,.84); box-shadow:0 6px 20px rgba(100,40,60,.06);
+  color:var(--ink); font-family:var(--f-read); font-size:16px; font-weight:600; letter-spacing:-.012em;
+  text-align:left; line-height:1.42; cursor:pointer;
+  transition:border-color .18s, background .18s, transform .12s, opacity .25s, box-shadow .2s;
+}
+.opt:active{transform:scale(.995)}
+.opt.center{justify-content:center;text-align:center;font-size:16.5px;font-weight:500}
+.opt.sel{border-color:var(--rose);background:rgba(255,122,158,.10);box-shadow:0 0 0 1px rgba(232,72,122,.30), 0 10px 26px rgba(232,72,122,.14)}
+.opt-text{min-width:0;flex:1}
+.opt.center .opt-text{flex:none}
+.opt-text small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.opt-unsure{border-style:dashed;background:rgba(255,255,255,.55);color:var(--ink2)}
+.opt-unsure .opt-text::before{content:"? ";color:var(--rose-2);font-weight:800}
+.opt.correct{border-color:var(--gold);background:rgba(185,125,60,.12);box-shadow:0 0 0 1px rgba(185,125,60,.32)}
+.opt.correct .opt-text::after{content:"  ✓";color:var(--gold);font-weight:800}
+.opt.wrong{border-color:rgba(232,72,122,.8);background:rgba(232,72,122,.09)}
+.opt.dim{opacity:.46}
+.diag-tip-holder{min-height:0}
+.diag-tip{
+  position:fixed; left:50%; top:calc(66px + env(safe-area-inset-top)); z-index:30;
+  width:min(calc(100% - 36px), calc(var(--col) - 36px)); margin:0; padding:13px 15px; border-radius:12px;
+  border:1px solid rgba(185,125,60,.45); background:rgba(255,255,255,.97);
+  box-shadow:0 16px 40px rgba(100,40,60,.18);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  animation:tipIn .3s ease both;
+}
+.diag-tip.no{border-color:rgba(232,72,122,.45)}
+@keyframes tipIn{from{opacity:0;transform:translate(-50%, -8px)}to{opacity:1;transform:translate(-50%, 0)}}
+.dt-verdict{margin:0 0 5px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--gold-2)}
+.diag-tip.no .dt-verdict{color:var(--rose-2)}
+.dt-text{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+
+.said-bubble{margin:15px 0 14px;padding:13px 15px;border-radius:12px;border:1px solid rgba(200,115,140,.20);background:rgba(255,122,158,.07)}
+.said-k{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--rose-2);margin-bottom:4px}
+.said-en{margin:0;font-family:var(--f-serif);font-weight:700;font-size:17.5px;line-height:1.5;color:var(--ink)}
+
+.field{margin-top:24px}
+.text-in{
+  width:100%; height:58px; padding:0 2px; border:0; border-bottom:1px solid rgba(200,115,140,.40); border-radius:0;
+  background:transparent; color:var(--ink); font-family:var(--f-serif); font-size:22px; font-weight:700;
+  letter-spacing:-.01em; outline:none; transition:border-color .18s;
+}
+.text-in::placeholder{color:rgba(117,86,97,.55); font-weight:500; font-size:16.5px; font-family:var(--f-read)}
+.text-in:focus{border-bottom-color:var(--rose)}
+.text-in.sm{height:46px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;background:rgba(255,255,255,.82);font-size:15px;font-family:var(--f-read);font-weight:500}
+.field-hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.area-in{
+  width:100%; min-height:120px; padding:13px 14px; border:1px solid rgba(200,115,140,.26); border-radius:12px;
+  background:rgba(255,255,255,.84); color:var(--ink); font-family:var(--f-read); font-size:16px; font-weight:500;
+  line-height:1.6; letter-spacing:-.01em; resize:none; outline:none; transition:border-color .18s;
+}
+.area-in::placeholder{color:rgba(117,86,97,.50)}
+.area-in:focus{border-color:var(--rose)}
+.area-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+.hint{font-size:12.5px;color:var(--muted)}
+.counter{font-size:11.5px;color:var(--rose-2);letter-spacing:.04em}
+
+.quiz-foot{position:sticky;bottom:0;z-index:20;display:flex;gap:10px;padding:16px 0 calc(14px + env(safe-area-inset-bottom));margin-top:auto;background:linear-gradient(to top, rgba(255,248,245,.99) 58%, rgba(255,248,245,.82) 84%, rgba(255,248,245,0))}
+.btn-primary{
+  flex:1; min-width:0; height:56px; padding:0 14px; border:0; border-radius:14px;
+  background:linear-gradient(180deg,#ff7a9e 0%,#f0568a 46%,#e8487a 100%); color:#fff; text-shadow:0 1px 2px rgba(170,30,72,.30);
+  font-family:var(--f-read); font-size:17px; font-weight:800; letter-spacing:-.02em; cursor:pointer;
+  box-shadow:0 10px 26px rgba(232,72,122,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .12s, box-shadow .18s, background .2s, color .2s;
+}
+.btn-primary:active{transform:scale(.995)}
+.btn-primary:disabled{background:rgba(200,115,140,.14);color:rgba(117,86,97,.60);box-shadow:none;cursor:default}
+.btn-primary.btn-skip{background:rgba(255,255,255,.72);color:var(--ink2);border:1px solid var(--line-strong);box-shadow:none}
+
+/* ── 벽: 동의·카카오 버튼 ── */
+.consents{margin-top:24px;display:flex;flex-direction:column;gap:2px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 2px;cursor:pointer;position:relative}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chk-box{flex:none;width:20px;height:20px;border-radius:5px;border:1.5px solid rgba(200,115,140,.50);display:grid;place-items:center;transition:background .15s, border-color .15s}
+.chk-box::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .15s;margin-top:-2px}
+.chk input:checked + .chk-box{background:var(--rose);border-color:var(--rose)}
+.chk input:checked + .chk-box::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.chk input:focus-visible + .chk-box{outline:2px solid var(--rose-2);outline-offset:2px}
+.chk-text{font-size:14px;font-weight:500;color:var(--ink2);letter-spacing:-.01em}
+.chk-text b{color:var(--rose-2);font-weight:700;margin-right:2px}
+.chk-text b.optional{color:var(--muted)}
+.consent-help{margin:5px 2px 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.btn-kakao{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:56px; margin-top:20px; padding:14px 16px;
+  border:1px solid rgba(180,150,0,.32); border-radius:14px; background:var(--kakao); color:var(--kakao-ink);
+  font-family:var(--f-read); font-size:16.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer;
+  box-shadow:0 8px 20px rgba(180,150,0,.18), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .12s, box-shadow .2s, background .2s, color .2s;
+}
+.btn-kakao:active{transform:scale(.995)}
+.btn-kakao .kk-ic{flex:none}
+.btn-kakao:disabled{background:rgba(200,115,140,.12);color:rgba(117,86,97,.60);border-color:rgba(200,115,140,.18);box-shadow:none;cursor:default}
+.btn-kakao.ready{box-shadow:0 10px 24px rgba(180,150,0,.24), inset 0 1px 0 rgba(255,255,255,.55)}
+.link-btn{display:block;width:100%;min-height:44px;margin-top:8px;border:0;background:transparent;color:var(--muted);font-family:var(--f-read);font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.email-box{display:flex;gap:8px;margin-top:4px}
+.email-box .text-in{flex:1;min-width:0}
+.btn-mail{flex:none;padding:0 13px;height:46px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.82);color:var(--ink);font-weight:700;font-family:var(--f-read);font-size:13px;cursor:pointer;white-space:nowrap}
+.fine{margin-top:10px;font-size:12px;color:var(--muted)}
+.fine summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--rose-2);opacity:.85}
+.fine p{margin:4px 0 0;line-height:1.6}
+
+/* ══════════════ 결과 미리보기 ══════════════ */
+.res-wrap{max-width:var(--col);margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 16px}
+.brand{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-serif);font-weight:800;font-size:17px;letter-spacing:.02em;color:var(--ink)}
+.brand svg{width:19px;height:19px;flex:none;color:var(--rose)}
+.res-badge{font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.res-hero{position:relative;padding:22px 20px 18px;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#ffffff 0%,#fff7f2 100%);border:1px solid rgba(200,115,140,.22);box-shadow:0 16px 40px rgba(100,40,60,.10), inset 0 1px 0 #fff}
+.res-hero::before{content:"";position:absolute;inset:-58% 6% auto;height:210px;background:radial-gradient(ellipse at 50% 62%, rgba(255,122,158,.22), transparent 70%);pointer-events:none}
+.res-hero-top{position:relative;display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.16em;color:var(--rose-2);opacity:.9}
+.res-for{position:relative;margin:18px 0 2px;font-size:14px;font-weight:500;color:var(--ink2)}
+.res-type{
+  position:relative; margin:0; font-family:var(--f-serif); font-weight:800;
+  font-size:clamp(44px,13vw,60px); line-height:1.08; letter-spacing:-.02em;
+  background:linear-gradient(100deg,#ff6b94 0%,#ee4f83 34%,#d6366b 78%,#b97d3c 132%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 8px 20px rgba(214,54,107,.20));
+}
+.res-code{margin:8px 0 0;font-size:10.5px;letter-spacing:.16em;color:var(--rose-2);opacity:.85}
+/* v3.1 결과 상단 훅 — 무의식중 위험 문장 → 이렇게만 바꾸세요 */
+.res-hook{margin-top:18px;padding:14px 14px 13px;border-radius:14px;background:rgba(255,250,248,.92);border:1px solid rgba(232,72,122,.30);box-shadow:inset 0 1px 0 #fff, 0 6px 18px rgba(100,40,60,.05)}
+.rh-k{display:flex;align-items:center;gap:6px;margin:0;font-size:11.5px;font-weight:700;letter-spacing:-.005em;color:var(--rose-2)}
+.rh-x{flex:none;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:rgba(232,72,122,.14);color:#c03b68;font-size:9.5px;font-weight:800;line-height:1}
+.rh-bad{margin:6px 0 0;font-family:var(--f-serif);font-weight:700;font-size:16.5px;line-height:1.45;letter-spacing:.002em;color:#b93a64}
+.rh-arrow{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:11.5px;font-weight:800;letter-spacing:-.005em;color:var(--gold-2)}
+.rh-arrow span{flex:none;font-size:15px;line-height:1;font-weight:700}
+.rh-good{margin:5px 0 0;font-family:var(--f-serif);font-weight:800;font-size:17.5px;line-height:1.42;letter-spacing:.002em;color:var(--gold-2)}
+.score-box{margin-top:16px;padding:14px 0 0;border-top:1px dashed rgba(200,115,140,.22);display:flex;flex-direction:column;gap:8px}
+.score-k{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.score-main{font-family:var(--f-serif);font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.score-dots{display:flex;flex-wrap:wrap;gap:6px}
+.sd{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--ink2)}
+.sd.ok{color:#2b1208;border-color:var(--gold);background:var(--gold)}
+.sd.no{color:#b93a64;border-color:rgba(232,72,122,.45);background:rgba(232,72,122,.09)}
+.sd.mid{color:var(--rose-2);border-style:dashed;border-color:rgba(200,115,140,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-soft{background:rgba(255,122,158,.12);border-color:rgba(232,72,122,.32);color:#b93a64}
+.tear{height:0;margin:16px 0;border-top:1px dashed rgba(200,115,140,.24)}
+.res-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;position:relative}
+.res-lines li{display:flex;gap:10px;align-items:flex-start}
+.res-lines .mono{flex:none;font-size:11px;color:var(--rose-2);padding-top:3px;letter-spacing:.05em}
+.res-lines p{margin:0;font-size:15px;line-height:1.68;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+.res-grammar{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.res-grammar .mono{display:inline-block;margin-right:6px;font-size:10px;letter-spacing:.1em;color:var(--rose-2);padding:3px 7px;border-radius:6px;background:rgba(255,122,158,.08);border:1px solid rgba(232,72,122,.20)}
+.res-grammar + .res-grammar{margin-top:8px}
+.res-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px dashed rgba(200,115,140,.22)}
+.res-bar .mono{font-size:10px;letter-spacing:.1em;color:var(--muted);min-width:0}
+.barcode{flex:none;width:96px;height:22px;opacity:.28;background:repeating-linear-gradient(90deg,#c74b76 0 2px,transparent 2px 4px,#c74b76 4px 5px,transparent 5px 9px,#c74b76 9px 12px,transparent 12px 14px,#c74b76 14px 15px,transparent 15px 19px)}
+
+.bonus-card{margin-top:14px;padding:18px 17px 16px;border-radius:18px;background:linear-gradient(135deg, rgba(185,125,60,.12), rgba(232,72,122,.07));border:1px solid rgba(185,125,60,.32)}
+.bonus-card .sc-en{font-size:clamp(22px,6.2vw,27px)}
+.bonus-card .sc-head h2{font-size:16px}
+
+.diag-sec{margin-top:30px}
+.diag-sec h2{margin:0;font-family:var(--f-serif);font-size:21px;font-weight:800;letter-spacing:-.02em}
+.diag-lead{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.diag-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.diag-card{padding:16px 15px 14px;border-radius:16px;background:rgba(255,255,255,.84);border:1px solid var(--line);box-shadow:0 6px 20px rgba(100,40,60,.06)}
+.diag-card.wrong{border-color:rgba(232,72,122,.36)}
+.dc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dc-tag{font-size:10.5px;letter-spacing:.12em;color:var(--rose-2);opacity:.9}
+.dc-badge{flex:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.dc-badge.ok{color:#2b1208;background:var(--gold)}
+.dc-badge.no{color:#fff;background:var(--rose)}
+.dc-badge.unsure{color:var(--rose-2);background:rgba(232,72,122,.08);border:1px dashed rgba(232,72,122,.38)}
+.dc-said{margin:11px 0 0;font-size:13.5px;line-height:1.55;font-weight:500;color:var(--ink2)}
+.dc-said b{color:var(--ink);font-weight:700}
+.dc-prompt{margin:9px 0 0;font-size:16.5px;font-weight:800;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
+.dc-prompt.en{font-family:var(--f-serif);font-weight:700;font-size:19px;letter-spacing:.005em}
+.dc-ko{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.dc-row{display:flex;gap:8px;align-items:baseline;margin-top:10px;padding:9px 11px;border-radius:10px;background:rgba(255,248,245,.9);border:1px solid var(--line)}
+.dc-lbl{flex:none;width:56px;font-size:10px;letter-spacing:.08em;color:var(--muted);padding-top:2px}
+.dc-val{font-size:14px;font-weight:700;line-height:1.5;color:var(--ink);min-width:0}
+.dc-val.no{color:#b93a64}
+.dc-val.ok{color:var(--gold-2)}
+.dc-trap{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--rose-2)}
+.dc-why{margin:10px 0 0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.dc-why b{color:var(--ink);font-weight:800;margin-right:4px}
+.diag-card .chunks{margin-top:12px}
+.diag-card .sc-flow{margin-top:9px}
+
+.chunks{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:8px;margin-top:14px}
+.chunk{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 10px 9px;border-radius:11px;background:rgba(255,122,158,.07);border:1px solid rgba(232,72,122,.18);min-width:0}
+.chunk-i{position:absolute;top:7px;right:8px;font-family:var(--f-mono);font-size:9px;color:var(--muted);letter-spacing:.05em}
+.chunk b{font-size:15px;font-weight:700;color:var(--ink);padding-right:14px;line-height:1.3}
+.chunk-sound{font-size:11.5px;color:var(--rose-2);letter-spacing:.01em;line-height:1.4}
+.sc-flow{margin:10px 0 0;font-size:11px;letter-spacing:.02em;color:var(--muted)}
+
+.wish-card{margin-top:14px;padding:17px 16px 15px;border-radius:16px;background:linear-gradient(135deg, rgba(185,125,60,.12), rgba(232,72,122,.06));border:1px solid rgba(185,125,60,.30)}
+.kicker{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--gold-2)}
+.wish-quote{margin:9px 0 0;font-family:var(--f-serif);font-weight:700;font-size:17.5px;line-height:1.55;color:var(--ink);letter-spacing:-.01em}
+.wish-sub{margin:9px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.wish-sub b{color:var(--rose-2)}
+
+.sentence-card{margin-top:14px;padding:19px 17px 17px;border-radius:18px;background:linear-gradient(180deg,#ffffff,#fff7f2);border:1px solid rgba(200,115,140,.24);box-shadow:0 6px 20px rgba(100,40,60,.06)}
+.sc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sc-head h2{margin:0;font-family:var(--f-serif);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sc-en{margin:14px 0 0;font-family:var(--f-serif);font-weight:700;font-size:clamp(24px,6.8vw,30px);line-height:1.35;color:var(--ink);letter-spacing:.003em}
+.sc-ko{margin:7px 0 0;font-size:14px;color:var(--ink2)}
+.try-btn{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:54px; margin-top:16px; padding:12px 16px;
+  border-radius:13px; border:1px solid rgba(232,72,122,.50); background:rgba(255,122,158,.10); color:#b93a64;
+  font-family:var(--f-read); font-size:16px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+  transition:transform .12s, background .2s, border-color .2s, color .2s;
+}
+.try-btn:active{transform:scale(.995)}
+.try-ic{flex:none;font-size:13px}
+.try-btn.done{background:linear-gradient(180deg,#ff7a9e,#e8487a);border-color:transparent;color:#fff;animation:stampPop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stampPop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.try-note{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--gold-2)}
+
+/* 3주 로드맵 */
+.roadmap{margin-top:32px}
+.rm-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rm-head h2{margin:0;font-family:var(--f-serif);font-size:21px;font-weight:800;letter-spacing:-.02em}
+.rm-sub{margin:0;font-size:12px;color:var(--muted)}
+.rm-sub b{color:var(--rose-2);font-weight:700}
+.week{margin-top:10px;padding:17px 16px;border-radius:16px;background:rgba(255,255,255,.84);border:1px solid var(--line);box-shadow:0 6px 20px rgba(100,40,60,.06);position:relative;overflow:hidden}
+.wk-open{border-color:rgba(232,72,122,.42);background:linear-gradient(160deg, rgba(255,122,158,.14), rgba(255,255,255,.72))}
+.wk-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wk-top > .mono{font-size:10px;letter-spacing:.18em;color:var(--rose-2)}
+.wk-pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,122,158,.12);border:1px solid rgba(232,72,122,.35);color:#b93a64}
+.week h3{margin:9px 0 0;font-family:var(--f-serif);font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.45}
+.week p{margin:7px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.wk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wk-tags span{font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:8px;background:rgba(255,122,158,.07);border:1px solid var(--line);color:var(--ink2)}
+.week-stack{position:relative;margin-top:10px}
+.week-stack .week{margin-top:0;margin-bottom:10px}
+.wk-blur{filter:blur(6px);opacity:.5;user-select:none;pointer-events:none;transition:filter .5s ease, opacity .5s ease}
+.week-stack.unlocked .wk-blur{filter:none;opacity:1;user-select:auto;pointer-events:auto}
+.unlock-overlay{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg, rgba(255,248,245,.35), rgba(255,248,245,.78));border-radius:16px;cursor:pointer;padding:12px;z-index:2}
+.unlock-chip{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 18px;border-radius:15px;background:rgba(255,255,255,.97);border:1px solid rgba(232,72,122,.45);box-shadow:0 10px 30px rgba(100,40,60,.16)}
+.unlock-chip b{font-size:14px;font-weight:800;color:var(--ink)}
+.unlock-chip small{font-size:11.5px;color:var(--muted)}
+.lock-ic{font-size:15px}
+
+/* 카톡 시퀀스 */
+.kakao-seq{margin-top:32px}
+.seq-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.seq-head h2{margin:0;font-family:var(--f-serif);font-size:21px;font-weight:800;letter-spacing:-.02em}
+.seq-span{font-size:10px;letter-spacing:.16em;color:var(--rose-2);opacity:.85}
+.seq-list{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.seq-card{display:flex;gap:12px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.84);border:1px solid var(--line);box-shadow:0 6px 20px rgba(100,40,60,.05)}
+.seq-day{flex:none;width:44px;font-family:var(--f-mono);font-size:11px;letter-spacing:.02em;color:var(--rose-2);padding-top:2px}
+.seq-body{min-width:0;flex:1}
+.seq-title{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.kk{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--kakao);color:var(--kakao-ink);font-size:10px;font-weight:800;font-family:var(--f-read)}
+.seq-text{margin:4px 0 0;font-size:13px;line-height:1.65;color:var(--ink2)}
+.res-actions{margin-top:32px;display:flex;flex-direction:column;gap:10px}
+.btn-restart{width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-strong);background:rgba(255,255,255,.7);color:var(--ink);font-family:var(--f-read);font-size:16px;font-weight:700;letter-spacing:-.01em;cursor:pointer}
+.btn-restart:active{background:rgba(232,72,122,.08)}
+
+/* 토스트 */
+.toast{
+  position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); z-index:120;
+  max-width:calc(100% - 36px); padding:11px 16px; border-radius:999px; background:#2b1820; border:1px solid rgba(200,115,140,.4);
+  color:#fff3f0; font-size:13px; font-weight:600; box-shadow:0 14px 34px rgba(43,24,32,.30); text-align:center;
+  opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  /* 히어로 영상은 정지 poster 이미지로 대체 */
+  .hero-video{display:none !important}
+}
+</style>
+</head>
+<body data-view="landing">
+
+<div class="side-deco left" aria-hidden="true">BAEGOAT · 30-SEC ENGLISH BLOCKER DIAGNOSIS · 2027</div>
+<div class="side-deco right" aria-hidden="true">ROSE IVORY EDITION · V3.2</div>
+
+<!-- ══════════════ 랜딩 ══════════════ -->
+<main id="view-landing" class="view landing" aria-label="배곳 30초 영어 막힘 유형 진단 소개">
+  <div class="land-col">
+    <div class="ribbon" role="note">
+      <span class="ribbon-pill">정확도 UP</span>
+      <span>2027 신년 실전 진단 리뉴얼!</span>
+    </div>
+
+    <!-- 히어로: Higgsfield 코치 루프 영상(무음 5.04s 루프) + poster 이미지.
+         베이스 <img>(poster와 동일 프레임) 위에 <video>를 겹치고,
+         prefers-reduced-motion: reduce·자동재생 실패·로드 실패 시 .hero-video를 내려 정지 이미지로 폴백한다. -->
+    <section class="hero" aria-label="배곳 영어 코치">
+      <img class="hero-media hero-fallback" src="assets/hero-coach-poster.jpg" width="900" height="1600" alt="AI로 생성한 가상의 배곳 영어 코치 — 밝은 로즈 아이보리 아침 햇살 속에서 부드럽게 미소 짓는 모습">
+      <video class="hero-media hero-video" id="heroVideo" autoplay loop muted playsinline preload="metadata" poster="assets/hero-coach-poster.jpg" width="1080" height="1920" aria-hidden="true" tabindex="-1">
+        <source src="assets/hero-coach-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <button type="button" class="round-back hero-back" id="btnLandingReset" aria-label="처음부터 다시 시작">‹</button>
+      <div class="hero-copy">
+        <p class="hero-sub">원어민이 들으면 표정이 굳는 순간을 짚어주는</p>
+        <h1 class="hero-title">영어막힘진단</h1>
+      </div>
+    </section>
+
+    <section class="teaser" id="revealCard" tabindex="0" role="button" aria-label="예시 진단 결과 3줄 — 탭하면 다시 열립니다">
+      <ol class="teaser-lines" id="revealLines">
+        <li class="tl"><span class="tl-no">01</span><span class="tl-text">가장 자주 튀어나오는 어색한 말버릇은 <span class="nb">‘<span class="tok">직역 명령형</span>’입니다.</span></span></li>
+        <li class="tl"><span class="tl-no">02</span><span class="tl-text">말문이 막히는 이유는 단어가 아니라 <span class="nb">‘<span class="tok">첫 1초 버릇</span>’입니다.</span></span></li>
+        <li class="tl"><span class="tl-no">03</span><span class="tl-text">방금 고른 3문항 중 가장 위험한 한 마디는 <span class="nb">‘<span class="tok tok-num">I want change to window seat.</span>’</span>입니다.</span></li>
+      </ol>
+      <p class="teaser-foot">예시 결과지 · 탭해서 다시 보기</p>
+    </section>
+
+    <section class="how" aria-labelledby="howTitle">
+      <h2 class="how-h" id="howTitle">영어 막힘 진단은 이렇게 봅니다</h2>
+      <div class="how-item">
+        <span class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="7" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="5" cy="17" r="1.5" fill="currentColor"/><path d="M9 7h10M9 12h10M9 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <h3>무례하게 들리는 한 마디를 짚어줍니다</h3>
+        <p>원어민이 듣고 표정이 굳는 표현,<br>3문항이면 30초 만에 잡아냅니다.</p>
+      </div>
+      <div class="how-item">
+        <span class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.2a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2Zm-6.2 14.6c0-3.3 2.8-5.9 6.2-5.9s6.2 2.6 6.2 5.9v1.4H5.8v-1.4Z"/></svg></span>
+        <h3>원어민이 쓰는 대체 표현을 그려줍니다</h3>
+        <p>같은 뜻, 전혀 다른 느낌.<br>카운터에서 바로 나오는 한 줄로 바꿔드려요.</p>
+      </div>
+      <div class="how-item">
+        <span class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5.4h16l-5.8 7.1v4.4l-4.4 2.1v-6.5L4 5.4Z"/></svg></span>
+        <h3>한국인 단골 직역 버릇을 걸러줍니다</h3>
+        <p>문장 시작 · 덩어리 · 첫 1초 버릇까지,<br>3주 동안 입에 붙는 문장으로 고칩니다.</p>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="배곳 실측 참여 현황">
+      <p class="proof-main"><strong>2,286</strong>명이 막힌 지점을 찾아갔어요</p>
+      <p class="proof-sub"><strong>10명 중 7명(71%)</strong> 끝까지 완주 <span class="proof-src">배곳 실측 DB · 12.31</span></p>
+      <div class="proof-bar" role="img" aria-label="완주율 71%"><i></i></div>
+    </section>
+
+    <section class="reviews" aria-labelledby="reviewsTitle">
+      <div class="rev-head">
+        <h2 class="sec-title" id="reviewsTitle">진단을 마친 분들의 한마디</h2>
+        <span class="rev-count mono" id="revCount" aria-live="polite">1 / 4</span>
+      </div>
+      <!-- TODO: 실서비스 후기 확보 후 REVIEWS 배열과 문구 교체 -->
+      <p class="rev-sub">체험 후기 예시입니다 · 닉네임 마스킹</p>
+      <div class="rev-card" id="reviewCard"></div>
+      <div class="rev-nav">
+        <button type="button" class="rev-btn" id="revPrev" aria-label="이전 후기">‹</button>
+        <div class="rev-dots" id="revDots" aria-hidden="true"></div>
+        <button type="button" class="rev-btn" id="revNext" aria-label="다음 후기">›</button>
+      </div>
+    </section>
+
+    <section class="toc">
+      <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocBody">
+        <span class="toc-left">
+          <span class="toc-kicker">REPORT PREVIEW</span>
+          <strong>진단 결과지 목차 미리보기</strong>
+          <span class="toc-sum">실전 3문항 채점 · 막힘 유형 3줄 · 문항별 해설 · 3주 문장 로드맵 · 매일 10분 카톡 미션</span>
+        </span>
+        <span class="toc-chev" aria-hidden="true">⌄</span>
+      </button>
+      <div class="toc-body" id="tocBody" hidden>
+        <ol class="toc-list">
+          <li><span class="mono">01</span><div><strong>실전 진단 3문항 채점</strong><p>3문제 중 몇 개 맞혔는지 · 문항별 내 선택과 정답 표현 · 왜 그 함정에 빠지는지 + 발음 힌트</p></div></li>
+          <li><span class="mono">02</span><div><strong>막힘 유형 3줄</strong><p>내가 끊기는 순간 · 이유 · 3주 뒤 입에 붙는 문장</p></div></li>
+          <li><span class="mono">03</span><div><strong>3주 문장 로드맵</strong><p>Week 1~3, 주마다 문장 1개씩</p></div></li>
+          <li><span class="mono">04</span><div><strong>매일 10분 카톡 미션</strong><p>Day 0~5 알림톡 시퀀스로 이어지는 미션</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="landing-foot">
+      <!-- TODO: 카카오 OAuth 실연동 완료 후 베타 안내 문구 교체/제거 -->
+      <p class="proto-note">체험 버전 화면 · 카카오 로그인과 알림톡 발송은 정식 연동 후 제공됩니다.</p>
+      <p class="brand-foot">배곳 · BAEGOAT</p>
+      <p class="ai-note">※ 첫 화면 인물 이미지·영상은 AI로 생성되었습니다.</p>
+    </footer>
+  </div>
+
+  <!-- 고정 CTA -->
+  <div class="cta-bar" id="ctaBar">
+    <div class="cta-inner">
+      <p class="cta-proof"><span class="pulse-dot" aria-hidden="true"></span>2,286명이 막힌 지점을 찾아갔어요</p>
+      <button type="button" class="btn-cta" id="btnLandingCta">내 영어 막힘 진단받기</button>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════════ 퀴즈 (8스텝 SPA) ══════════════ -->
+<main id="view-quiz" class="view quiz" hidden aria-label="영어 막힘 유형 진단 질문">
+  <header class="quiz-top">
+    <button type="button" class="round-back" id="btnBackChevron" aria-label="이전 단계로">‹</button>
+    <div class="dots" id="dots" role="progressbar" aria-label="진행률" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"></div>
+  </header>
+
+  <div class="quiz-body" id="quizBody" aria-live="polite"></div>
+
+  <footer class="quiz-foot" id="quizFoot">
+    <button type="button" class="btn-primary" id="btnPrimary">다음으로!</button>
+  </footer>
+</main>
+
+<!-- ══════════════ 결과 미리보기 ══════════════ -->
+<main id="view-result" class="view result" hidden aria-label="진단 결과 미리보기"></main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 유틸 ───────────────────────────── */
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var esc = function(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(ch){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  };
+  var pad2 = function(n){ return String(n).padStart(2, '0'); };
+  var fmtDate = function(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); };
+
+  var DRAFT_KEY = 'baegoat-blocker-proto-draft-v32';
+  /* ── 콘텐츠: 순간별 결과 문장 ─────────── */
+  var MOMENTS = {
+    airport:   { label:'해외여행·공항', scene:'공항 체크인',
+      en:'Can I get a window seat, please?', ko:'창가 자리로 주실 수 있어요?',
+      chunks:[['Can I','캐나이'],['get a','게러'],['window seat','윈도우 씻'],['please?','플리즈']] },
+    cafe:      { label:'카페·레스토랑 주문', scene:'카페 카운터',
+      en:'Could I get an iced latte to go?', ko:'아이스 라떼 한 잔 포장돼요?',
+      chunks:[['Could I','쿠다이'],['get an','게런'],['iced latte','아이스 라테'],['to go?','투 고']] },
+    smalltalk: { label:'외국인과 스몰토크', scene:'처음 만난 외국인과의 스몰토크',
+      en:'Where are you visiting from?', ko:'어디에서 오셨어요?',
+      chunks:[['Where are','웨어러'],['you visiting','유 비지팅'],['from?','프럼']] },
+    work:      { label:'직장 이메일·전화', scene:'전화 회의',
+      en:'Could you say that again, please?', ko:'다시 한 번 말씀해 주시겠어요?',
+      chunks:[['Could you','쿠쥬'],['say that','세이댓'],['again, please?','어겐 플리즈']] },
+    shop:      { label:'해외 직구·예약', scene:'해외 호텔 예약 변경',
+      en:'Can I change my booking to next week?', ko:'예약을 다음 주로 바꿀 수 있을까요?',
+      chunks:[['Can I','캐나이'],['change my booking','체인지 마이 부킹'],['to next week?','투 넥스트 윅']] },
+    exam:      { label:'시험·자녀 영어', scene:'영어로 다시 묻는 순간',
+      en:'Could you explain that one more time?', ko:'그거 한 번만 더 설명해 주시겠어요?',
+      chunks:[['Could you','쿠쥬'],['explain that','익스플레인 댓'],['one more time?','원 모어 타임']] }
+  };
+
+  /* ── 콘텐츠: 자기 체감 체크 ───────────── */
+  var SENSES = [
+    { v:'easy', l:'생각보다 바로 나왔어요' },
+    { v:'unsure', l:'뜻은 아는데 헷갈렸어요' },
+    { v:'translated', l:'다 번역해서 풀었어요' },
+    { v:'guessed', l:'솔직히 찍었어요' }
+  ];
+  var SENSE_LABEL = {};
+  SENSES.forEach(function(s){ SENSE_LABEL[s.v] = s.l; });
+
+  /* ── 콘텐츠: 순간별 실전 진단 3문항 (6 × 3 = 18문항) ── */
+  var QUIZ = {
+    airport: {
+      bonus: { en:'Would it be alright if I switched to an aisle seat near the exit?', ko:'출구 쪽 통로 좌석으로 바꿔도 괜찮을까요?',
+        chunks:[['Would it be alright','우릿 잇 비 올라잇'],['if I switched','이프 아이 스위치트'],['to an aisle seat?','투 언 아일 씻']],
+        sound:'우릿 잇 비 올라잇 이프 아이 스위치트 투 언 아일 씻' },
+      q1: {
+        label:'첫마디 고르기', eyebrow:'실전 진단 1/3 · 첫마디 고르기', type:'start',
+        title:'“창가 자리로 바꿀 수 있나요?”',
+        sub:'공항 체크인 카운터 · 가장 먼저 나오는 말은?',
+        opts:[
+          { v:'a', t:'Is it possible to change to a window seat?', trap:'직역·딱딱한 시작', why:'‘가능한가요?’를 Is it possible…로 시작하면 딱딱하게 들려요. 카운터에서 좌석을 바꿀 땐 change보다 switch to가 자연스러워요.' },
+          { v:'b', t:'Could I switch to a window seat?', ok:true },
+          { v:'c', t:'I want change to window seat.', trap:'어순 그대로', why:'want 뒤에는 to change가 와야 하고, window seat 앞에는 a가 필요해요. 한국어 어순을 그대로 옮긴 티가 나요.' },
+          { v:'x', t:'모르겠어요 / 떠오르지 않아요', unsure:true, why:'첫마디가 바로 떠오르지 않았다면, 요청 시작 틀(Could I…)이 아직 입에 안 붙었다는 뜻이에요.' }
+        ],
+        answer:'Could I switch to a window seat?',
+        why:'카운터에서 요청할 땐 Could I…로 가볍게 시작하고, 좌석·자리를 바꿀 땐 switch to를 써요.',
+        chunks:[['Could I','쿠다이'],['switch to','스위치 투'],['a window seat?','어 윈도우 씻']],
+        sound:'쿠다이 스위치 투 어 윈도우 씻'
+      },
+      q2: {
+        label:'문장 조립', eyebrow:'실전 진단 2/3 · 문장 조립', type:'blank',
+        title:'Where should I ___ my luggage?',
+        sub:'“짐은 어디에 맡겨야 하나요?” · 빈칸에 들어갈 말은?',
+        ko:'“짐은 어디에 맡겨야 하나요?”',
+        opts:[
+          { v:'a', t:'throw', why:'throw는 ‘던지다’예요. 짐을 맡기는 상황과 연결되지 않아요.' },
+          { v:'b', t:'put out', why:'put out은 ‘불을 끄다·밖에 내놓다’에 가까워요. 짐을 맡긴다는 뜻이 아니에요.' },
+          { v:'c', t:'drop off', ok:true },
+          { v:'x', t:'모르겠어요', unsure:true, why:'‘맡기다’에 해당하는 덩어리 동사가 바로 안 떠올랐다면, 동사를 단어 단위로 외우고 있다는 신호예요.' }
+        ],
+        answer:'drop off',
+        why:'짐을 카운터에 맡기는 건 drop off(또는 check in)예요. ‘내려놓다’를 put으로 옮기면 put out 같은 함정에 빠져요.',
+        chunks:[['Where should I','웨어 슈드 아이'],['drop off','드롭 오프'],['my luggage?','마이 러기지']],
+        sound:'웨어 슈드 아이 드롭 오프 마이 러기지'
+      },
+      q3: {
+        label:'순간 반응', eyebrow:'실전 진단 3/3 · 순간 반응', type:'respond',
+        said:'Are you checking any bags today?',
+        title:'바로 뭐라고 답하시겠어요?',
+        sub:'공항 체크인 카운터 · 망설이지 말고 바로 답해보세요',
+        opts:[
+          { v:'a', t:'Yes, just this one, thanks.', ok:true },
+          { v:'b', t:'Yes. I have one baggage to check. Please take it.', trap:'직역체·단수 오류', why:'baggage는 셀 수 없는 명사라 one baggage라고 하지 않아요. Please take it도 직역체라 딱딱하게 들려요.' },
+          { v:'c', t:'Sorry, one second…', panic:true, trap:'얼어붙은 반응', why:'알아들었는데도 Sorry, one second…로 버티게 된다면, 순간 반응이 몸에 안 붙은 거예요.' },
+          { v:'x', t:'모르겠어요', unsure:true, why:'상대의 말이 또렷이 안 들어왔다면, 문장이 아니라 리듬(어디를 강조하는지)에서 막힌 거예요.' }
+        ],
+        answer:'Yes, just this one, thanks.',
+        why:'짐 하나면 just this one(또는 just this bag)처럼 짧게 받고 thanks를 붙이면 충분해요.',
+        chunks:[['Yes, just','예스 저스트'],['this one,','디스 원'],['thanks.','땡스']],
+        sound:'예스 저스트 디스 원 땡스'
+      }
+    },
+
+    cafe: {
+      bonus: { en:'Could I get that with oat milk instead of regular milk?', ko:'일반 우유 대신 오트 밀크로 바꿔 주실 수 있나요?',
+        chunks:[['Could I get that','쿠다이 겟 댓'],['with oat milk','위드 오트 밀크'],['instead of regular milk?','인스테드 오브 레귤러 밀크']],
+        sound:'쿠다이 겟 댓 위드 오트 밀크 인스테드 오브 레귤러 밀크' },
+      q1: {
+        label:'첫마디 고르기', eyebrow:'실전 진단 1/3 · 첫마디 고르기', type:'start',
+        title:'“아이스 라떼 한 잔 포장돼요?”',
+        sub:'카페 카운터 · 가장 먼저 나오는 말은?',
+        opts:[
+          { v:'a', t:'Is it possible to package one ice latte?', trap:'직역·단어 오류', why:'‘포장’을 package로 옮기면 통하지 않아요. ice latte도 틀린 표현 — 얼음이 든 라떼는 iced latte예요.' },
+          { v:'b', t:'Could I get an iced latte to go?', ok:true },
+          { v:'c', t:'I want one ice latte, take go.', trap:'어순 그대로', why:'want 뒤에는 to get이 와야 하고, ‘포장’은 take go가 아니라 to go예요. 한국어를 단어 단위로 바꾼 티가 나요.' },
+          { v:'x', t:'모르겠어요 / 떠오르지 않아요', unsure:true, why:'시작 틀이 바로 안 떠올랐다면, 주문할 때 쓰는 Could I get…이 입에 안 붙었다는 뜻이에요.' }
+        ],
+        answer:'Could I get an iced latte to go?',
+        why:'주문은 Could I get…으로 시작하고, 포장은 to go(미국)·take away(영국), 얼음 라떼는 iced latte예요.',
+        chunks:[['Could I get','쿠다이 겟'],['an iced latte','언 아이스드 라테'],['to go?','투 고']],
+        sound:'쿠다이 겟 언 아이스드 라테 투 고'
+      },
+      q2: {
+        label:'문장 조립', eyebrow:'실전 진단 2/3 · 문장 조립', type:'blank',
+        title:'Can I have this ___ go?',
+        sub:'“이거 포장돼요?” · 빈칸에 들어갈 말은?',
+        ko:'“이거 포장돼요?”',
+        opts:[
+          { v:'a', t:'to', ok:true },
+          { v:'b', t:'for', why:'for go라고는 하지 않아요. ‘포장’은 to go 한 덩어리예요.' },
+          { v:'c', t:'with', why:'with go는 쓰지 않아요. with는 ‘~와 함께’라는 뜻이라 포장과 연결되지 않아요.' },
+          { v:'x', t:'모르겠어요', unsure:true, why:'전치사 하나가 안 떠올랐다면, 문장을 통째 덩어리로 외우지 않고 단어별로 조립하고 있다는 신호예요.' }
+        ],
+        answer:'to',
+        why:'‘포장’은 to go 한 덩어리예요. “For here or to go?”에서 to go만 통째로 외워 두면 전치사 함정을 피할 수 있어요.',
+        chunks:[['Can I have','캐나이 해브'],['this','디스'],['to go?','투 고']],
+        sound:'캐나이 해브 디스 투 고'
+      },
+      q3: {
+        label:'순간 반응', eyebrow:'실전 진단 3/3 · 순간 반응', type:'respond',
+        said:'Are you ready to order, or do you need a minute?',
+        title:'바로 뭐라고 답하시겠어요?',
+        sub:'카페 카운터 · 상대가 방금 한 말',
+        opts:[
+          { v:'a', t:'Wait a minute. I will think and tell you.', trap:'직역체', why:'“잠깐 생각하고 말씀드릴게요”를 그대로 옮긴 표현이에요. 시간이 필요하면 Could I have a minute?이라고 물어보는 게 자연스러워요.' },
+          { v:'b', t:'Yes, I\'m ready. I\'ll have an iced latte, please.', ok:true },
+          { v:'c', t:'Sorry, one second…', panic:true, trap:'얼어붙은 반응', why:'알아들었는데도 Sorry, one second…로 버티게 된다면, 순간 반응이 몸에 안 붙은 거예요.' },
+          { v:'x', t:'모르겠어요', unsure:true, why:'상대의 말이 또렷이 안 들어왔다면, 문장이 아니라 리듬(어디를 강조하는지)에서 막힌 거예요.' }
+        ],
+        answer:'Yes, I\'m ready. I\'ll have an iced latte, please.',
+        why:'주문할 땐 I\'ll have…가 가장 자연스러워요. 대답이 준비됐으면 Yes, I\'m ready로 바로 받아요.',
+        chunks:[['Yes, I\'m ready','예스 아임 레디'],['I\'ll have','아일 해브'],['an iced latte, please.','언 아이스드 라테 플리즈']],
+        sound:'예스 아임 레디 아일 해브 언 아이스드 라테 플리즈'
+      }
+    },
+
+    smalltalk: {
+      bonus: { en:'What\'s one place you\'d tell a first-timer not to miss?', ko:'처음 온 사람에게 꼭 가보라고 할 곳 한 곳만 꼽는다면요?',
+        chunks:[['What\'s one place','왓츠 원 플레이스'],['you\'d tell','유드 텔'],['a first-timer?','어 퍼스트타이머']],
+        sound:'왓츠 원 플레이스 유드 텔 어 퍼스트타이머' },
+      q1: {
+        label:'첫마디 고르기', eyebrow:'실전 진단 1/3 · 첫마디 고르기', type:'start',
+        title:'“어디서 오셨어요?”',
+        sub:'처음 만난 외국인과의 스몰토크 · 가장 먼저 나오는 말은?',
+        opts:[
+          { v:'a', t:'Where did you come from?', trap:'직역 함정', why:'문법은 맞지만 “방금 어디서 왔어요?”처럼 들려요. 여행 온 사람에게는 Where are you visiting from?이 자연스러워요.' },
+          { v:'b', t:'Where are you visiting from?', ok:true },
+          { v:'c', t:'You come from where?', trap:'어순 그대로', why:'의문문에서 Where가 맨 앞으로 가야 해요. 한국어 어순 그대로 문장을 만들면 이렇게 돼요.' },
+          { v:'x', t:'모르겠어요 / 떠오르지 않아요', unsure:true, why:'첫마디가 바로 안 떠올랐다면, 스몰토크를 여는 의문문 틀이 아직 입에 안 붙었다는 뜻이에요.' }
+        ],
+        answer:'Where are you visiting from?',
+        why:'여행지에서 처음 만난 사람에겐 Where are you visiting from?이 가장 자연스러워요.',
+        chunks:[['Where are you','웨어 아 유'],['visiting','비지팅'],['from?','프럼']],
+        sound:'웨어 아 유 비지팅 프럼'
+      },
+      q2: {
+        label:'문장 조립', eyebrow:'실전 진단 2/3 · 문장 조립', type:'blank',
+        title:'I\'m here ___ vacation for two weeks.',
+        sub:'“2주 동안 휴가로 왔어요” · 빈칸에 들어갈 말은?',
+        ko:'“2주 동안 휴가로 왔어요”',
+        opts:[
+          { v:'a', t:'in', why:'in vacation이라고는 하지 않아요. ‘휴가 중’은 on vacation이에요.' },
+          { v:'b', t:'at', why:'at vacation은 쓰지 않아요. 장소가 아니라 상태를 말하는 거라 on을 써요.' },
+          { v:'c', t:'on', ok:true },
+          { v:'x', t:'모르겠어요', unsure:true, why:'전치사가 안 떠올랐다면, ‘휴가·출장·여행’을 on으로 묶는 덩어리 감각이 아직 없다는 신호예요.' }
+        ],
+        answer:'on',
+        why:'‘휴가 중’은 on vacation이에요. on a trip, on business처럼 on을 써요.',
+        chunks:[['I\'m here','아임 히어'],['on vacation','온 베이케이션'],['for two weeks.','포 투 윅스']],
+        sound:'아임 히어 온 베이케이션 포 투 윅스'
+      },
+      q3: {
+        label:'순간 반응', eyebrow:'실전 진단 3/3 · 순간 반응', type:'respond',
+        said:'Oh nice! Is this your first time in Seoul?',
+        title:'바로 뭐라고 답하시겠어요?',
+        sub:'처음 만난 외국인 · 상대가 방금 한 말',
+        opts:[
+          { v:'a', t:'Yes, it\'s my first time. What do you recommend?', ok:true },
+          { v:'b', t:'Yes. This is the first time that I visit here. It is very good city.', trap:'직역체', why:'a city가 빠졌고 visit here도 어색해요. 짧게 it\'s my first time이라고 받는 게 자연스러워요.' },
+          { v:'c', t:'Sorry, one second…', panic:true, trap:'얼어붙은 반응', why:'알아들었는데도 Sorry, one second…로 버티게 된다면, 순간 반응이 몸에 안 붙은 거예요.' },
+          { v:'x', t:'모르겠어요', unsure:true, why:'상대의 말이 또렷이 안 들어왔다면, 문장이 아니라 리듬(어디를 강조하는지)에서 막힌 거예요.' }
+        ],
+        answer:'Yes, it\'s my first time. What do you recommend?',
+        why:'it\'s my first time으로 짧게 받고 What do you recommend?로 이어가면 대화가 끊기지 않아요.',
+        chunks:[['it\'s my first time','잇츠 마이 퍼스트 타임'],['What do you','왓 두 유'],['recommend?','레커멘드']],
+        sound:'잇츠 마이 퍼스트 타임 왓 두 유 레커멘드'
+      }
+    },
+
+    work: {
+      bonus: { en:'Just to make sure we\'re on the same page, could you walk me through the timeline?', ko:'이해가 같은지 확인차, 일정을 하나씩 짚어 주시겠어요?',
+        chunks:[['Just to make sure','저스트 투 메이크 슈어'],['we\'re on the same page,','위런 더 세임 페이지'],['could you walk me','쿠쥬 웍 미'],['through the timeline?','스루 더 타임라인']],
+        sound:'저스트 투 메이크 슈어 위런 더 세임 페이지 쿠쥬 웍 미 스루 더 타임라인' },
+      q1: {
+        label:'첫마디 고르기', eyebrow:'실전 진단 1/3 · 첫마디 고르기', type:'start',
+        title:'“다시 한 번 말씀해 주시겠어요?”',
+        sub:'전화 회의 · 가장 먼저 나오는 말은?',
+        opts:[
+          { v:'a', t:'Could you say that again, please?', ok:true },
+          { v:'b', t:'Please say one more time.', trap:'직역·명령조', why:'‘한 번 더’를 one more time으로 옮겨도 Please say…는 명령조로 들려요. 정중한 재요청은 Could you…로 시작해요.' },
+          { v:'c', t:'One more please say.', trap:'어순 그대로', why:'부사구(one more time)가 문장 앞으로 가고 say가 뒤로 밀린 한국어 어순 그대로예요.' },
+          { v:'x', t:'모르겠어요 / 떠오르지 않아요', unsure:true, why:'첫마디가 바로 안 떠올랐다면, 전화에서 쓰는 재요청 틀(Could you…)이 아직 입에 안 붙었다는 뜻이에요.' }
+        ],
+        answer:'Could you say that again, please?',
+        why:'전화가 잘 안 들릴 때 가장 안전한 재요청 틀은 Could you say that again, please?예요.',
+        chunks:[['Could you','쿠쥬'],['say that','세이댓'],['again, please?','어겐 플리즈']],
+        sound:'쿠쥬 세이댓 어겐 플리즈'
+      },
+      q2: {
+        label:'문장 조립', eyebrow:'실전 진단 2/3 · 문장 조립', type:'blank',
+        title:'I\'m calling ___ the invoice we sent last week.',
+        sub:'“지난주에 보낸 인보이스 건으로 전화드렸어요” · 빈칸에 들어갈 말은?',
+        ko:'“지난주에 보낸 인보이스 건으로 전화드렸어요”',
+        opts:[
+          { v:'a', t:'to', why:'call to는 ‘~에게 부르다’에 가까워요. ‘~건으로 전화했다’는 about을 써요.' },
+          { v:'b', t:'about', ok:true },
+          { v:'c', t:'for', why:'call for는 ‘요구하다·데리러 가다’에 가까워요. 용건을 말할 땐 about이에요.' },
+          { v:'x', t:'모르겠어요', unsure:true, why:'전치사가 안 떠올랐다면, call about처럼 동사와 전치사를 한 덩어리로 외우지 않고 있다는 신호예요.' }
+        ],
+        answer:'about',
+        why:'‘~건으로 전화했다’는 call about이에요.',
+        chunks:[['I\'m calling','아임 콜링'],['about the invoice','어바웃 디 인보이스'],['we sent last week.','위 센트 래스트 윅']],
+        sound:'아임 콜링 어바웃 디 인보이스 위 센트 래스트 윅'
+      },
+      q3: {
+        label:'순간 반응', eyebrow:'실전 진단 3/3 · 순간 반응', type:'respond',
+        said:'Thanks for jumping on this so quickly. Can you send me the updated deck by tomorrow?',
+        title:'바로 뭐라고 답하시겠어요?',
+        sub:'전화 회의 · 상대가 방금 한 말',
+        opts:[
+          { v:'a', t:'Sorry, one second…', panic:true, trap:'얼어붙은 반응', why:'알아들었는데도 Sorry, one second…로 버티게 된다면, 순간 반응이 몸에 안 붙은 거예요.' },
+          { v:'b', t:'Yes. I will send the updated deck to you by tomorrow without fail.', trap:'직역·선언체', why:'without fail 같은 표현은 직역체라 업무 대화에서 딱딱해요. I\'ll send it over처럼 짧게 받고 시점만 붙이면 돼요.' },
+          { v:'c', t:'Sure, I\'ll send it over by tomorrow morning.', ok:true },
+          { v:'x', t:'모르겠어요', unsure:true, why:'상대의 말이 또렷이 안 들어왔다면, 문장이 아니라 리듬(어디를 강조하는지)에서 막힌 거예요.' }
+        ],
+        answer:'Sure, I\'ll send it over by tomorrow morning.',
+        why:'업무 요청에는 Sure, I\'ll send it over by…처럼 짧게 수락하고 시점을 붙이는 게 자연스러워요.',
+        chunks:[['Sure, I\'ll send it over','슈어 아일 센드 잇 오버'],['by tomorrow','바이 투모로우'],['morning.','모닝']],
+        sound:'슈어 아일 센드 잇 오버 바이 투모로우 모닝'
+      }
+    },
+
+    shop: {
+      bonus: { en:'Would I be able to get a refund if the item arrives damaged?', ko:'물건이 파손돼서 오면 환불받을 수 있나요?',
+        chunks:[['Would I be able to','우다이 비 에이블 투'],['get a refund','겟 어 리펀드'],['if it arrives damaged?','이프 잇 어라이브즈 대미지드']],
+        sound:'우다이 비 에이블 투 겟 어 리펀드 이프 잇 어라이브즈 대미지드' },
+      q1: {
+        label:'첫마디 고르기', eyebrow:'실전 진단 1/3 · 첫마디 고르기', type:'start',
+        title:'“이거 반품하고 싶어요.”',
+        sub:'해외 직구 고객센터 · 가장 먼저 나오는 말은?',
+        opts:[
+          { v:'a', t:'I want to give back this item.', trap:'직역 함정', why:'give back은 ‘돌려주다’라는 뜻이 강해요. 반품은 return 한 단어로 충분해요.' },
+          { v:'b', t:'I want return this product.', trap:'어순 그대로', why:'want 뒤에는 to return이 와야 해요. want + 동사원형은 한국어 어순 그대로 만든 문장이에요.' },
+          { v:'c', t:'I\'d like to return this, please.', ok:true },
+          { v:'x', t:'모르겠어요 / 떠오르지 않아요', unsure:true, why:'첫마디가 바로 안 떠올랐다면, 정중한 요청 틀(I\'d like to…)이 아직 입에 안 붙었다는 뜻이에요.' }
+        ],
+        answer:'I\'d like to return this, please.',
+        why:'반품 요청은 I\'d like to return this, please.가 가장 정중하고 자연스러워요.',
+        chunks:[['I\'d like to','아이드 라익 투'],['return this,','리턴 디스'],['please.','플리즈']],
+        sound:'아이드 라익 투 리턴 디스 플리즈'
+      },
+      q2: {
+        label:'문장 조립', eyebrow:'실전 진단 2/3 · 문장 조립', type:'blank',
+        title:'Does this come ___ a warranty?',
+        sub:'“이거 보증서가 포함돼 있나요?” · 빈칸에 들어갈 말은?',
+        ko:'“이거 보증서가 포함돼 있나요?”',
+        opts:[
+          { v:'a', t:'with', ok:true },
+          { v:'b', t:'for', why:'come for은 ‘~하러 오다’에 가까워요. ‘딸려 오다’는 come with예요.' },
+          { v:'c', t:'in', why:'come in은 ‘~에 들어 있다·~색이다’에 가까워요. 보증이 딸려 오는 건 with예요.' },
+          { v:'x', t:'모르겠어요', unsure:true, why:'전치사가 안 떠올랐다면, come with처럼 동사와 전치사를 한 덩어리로 외우지 않고 있다는 신호예요.' }
+        ],
+        answer:'with',
+        why:'‘~이 딸려 오다’는 come with예요. Does this come with a warranty?가 보증 포함 여부를 묻는 표준 표현이에요.',
+        chunks:[['Does this come','더스 디스 컴'],['with a warranty?','위드 어 워런티']],
+        sound:'더스 디스 컴 위드 어 워런티'
+      },
+      q3: {
+        label:'순간 반응', eyebrow:'실전 진단 3/3 · 순간 반응', type:'respond',
+        said:'Sure, do you have your order number?',
+        title:'바로 뭐라고 답하시겠어요?',
+        sub:'해외 직구 고객센터 · 상대가 방금 한 말',
+        opts:[
+          { v:'a', t:'Yes, one moment — it\'s in my email.', ok:true },
+          { v:'b', t:'Yes. I have order number. I will read now.', trap:'직역·단어 나열', why:'order number 앞에 a(또는 my)가 빠졌고 I will read now도 직역체예요. 찾는 동안 one moment로 시간을 버는 게 자연스러워요.' },
+          { v:'c', t:'Sorry, one second…', panic:true, trap:'얼어붙은 반응', why:'알아들었는데도 Sorry, one second…로 버티게 된다면, 순간 반응이 몸에 안 붙은 거예요.' },
+          { v:'x', t:'모르겠어요', unsure:true, why:'상대의 말이 또렷이 안 들어왔다면, 문장이 아니라 리듬(어디를 강조하는지)에서 막힌 거예요.' }
+        ],
+        answer:'Yes, one moment — it\'s in my email.',
+        why:'번호를 찾는 동안 one moment(또는 give me a second)로 시간을 벌고, 어디 있는지(it\'s in my email)를 붙이면 자연스러워요.',
+        chunks:[['Yes, one moment','예스 원 모먼트'],['it\'s in my email.','잇츠 인 마이 이메일']],
+        sound:'예스 원 모먼트 잇츠 인 마이 이메일'
+      }
+    },
+
+    exam: {
+      bonus: { en:'What do you think the writer is trying to suggest between the lines?', ko:'글쓴이가 행간에 무슨 말을 하려는 걸까요?',
+        chunks:[['What do you think','왓 두 유 씽크'],['the writer is trying','더 라이터 이즈 트라잉'],['to suggest?','투 서제스트']],
+        sound:'왓 두 유 씽크 더 라이터 이즈 트라잉 투 서제스트' },
+      q1: {
+        label:'첫마디 고르기', eyebrow:'실전 진단 1/3 · 첫마디 고르기', type:'start',
+        title:'“그거 한 번만 더 설명해 주시겠어요?”',
+        sub:'영어로 다시 묻는 순간 · 가장 먼저 나오는 말은?',
+        opts:[
+          { v:'a', t:'Can you explain about that one more time?', trap:'전치사 함정', why:'explain은 타동사라 explain about이라고 하지 않아요. explain that이 맞아요.' },
+          { v:'b', t:'Could you explain that one more time?', ok:true },
+          { v:'c', t:'One more time explain please.', trap:'어순 그대로', why:'one more time이 문장 맨 앞으로 나간 한국어 어순 그대로예요.' },
+          { v:'x', t:'모르겠어요 / 떠오르지 않아요', unsure:true, why:'첫마디가 바로 안 떠올랐다면, 다시 묻는 틀(Could you…)이 아직 입에 안 붙었다는 뜻이에요.' }
+        ],
+        answer:'Could you explain that one more time?',
+        why:'explain은 about 없이 바로 목적어를 받아요. Could you explain that one more time?이 표준 재요청 표현이에요.',
+        chunks:[['Could you','쿠쥬'],['explain that','익스플레인 댓'],['one more time?','원 모어 타임']],
+        sound:'쿠쥬 익스플레인 댓 원 모어 타임'
+      },
+      q2: {
+        label:'문장 조립', eyebrow:'실전 진단 2/3 · 문장 조립', type:'blank',
+        title:'She\'s good ___ explaining difficult grammar.',
+        sub:'“그녀는 어려운 문법 설명을 잘해요” · 빈칸에 들어갈 말은?',
+        ko:'“그녀는 어려운 문법 설명을 잘해요”',
+        opts:[
+          { v:'a', t:'in', why:'good in은 ‘~안에서 착하다’처럼 들려요. ‘~을 잘하다’는 good at이에요.' },
+          { v:'b', t:'for', why:'good for는 ‘~에 좋다·유익하다’라는 뜻이에요. 솜씨를 말할 땐 at을 써요.' },
+          { v:'c', t:'at', ok:true },
+          { v:'x', t:'모르겠어요', unsure:true, why:'전치사가 안 떠올랐다면, be good at + 동사-ing를 한 덩어리로 외우지 않고 있다는 신호예요.' }
+        ],
+        answer:'at',
+        why:'‘~을 잘하다’는 be good at + 동사-ing예요. at 뒤에는 explaining처럼 -ing 형태가 와요.',
+        chunks:[['She\'s good','쉬즈 굿'],['at explaining','앳 익스플레이닝'],['difficult grammar.','디피컬트 그래머']],
+        sound:'쉬즈 굿 앳 익스플레이닝 디피컬트 그래머'
+      },
+      q3: {
+        label:'순간 반응', eyebrow:'실전 진단 3/3 · 순간 반응', type:'respond',
+        said:'Great answer. Why do you think the author wrote this paragraph?',
+        title:'바로 뭐라고 답하시겠어요?',
+        sub:'시험·자녀 영어 · 상대가 방금 한 말',
+        opts:[
+          { v:'a', t:'Because the author wants to say warning message to readers.', trap:'직역체', why:'‘경고 메시지를 전하려고요’를 그대로 옮긴 표현이에요. say a warning message 대신 warn readers처럼 동사로 바꿔요.' },
+          { v:'b', t:'Sorry, one second…', panic:true, trap:'얼어붙은 반응', why:'알아들었는데도 Sorry, one second…로 버티게 된다면, 순간 반응이 몸에 안 붙은 거예요.' },
+          { v:'c', t:'I think the author wrote it to warn readers about the risk.', ok:true },
+          { v:'x', t:'모르겠어요', unsure:true, why:'상대의 말이 또렷이 안 들어왔다면, 문장이 아니라 리듬(어디를 강조하는지)에서 막힌 거예요.' }
+        ],
+        answer:'I think the author wrote it to warn readers about the risk.',
+        why:'이유는 I think the author wrote it to + 동사로 말하면 자연스러워요.',
+        chunks:[['I think the author','아이 씽크 디 오서'],['wrote it to warn','로우트 잇 투 워른'],['readers about the risk.','리더스 어바웃 더 리스크']],
+        sound:'아이 씽크 디 오서 로우트 잇 투 워른 리더스 어바웃 더 리스크'
+      }
+    }
+  };
+
+  /* ── 막힘 유형 ──────────────────────── */
+  var ARCH = {
+    sentence: { name:'문장 시작형', code:'BLOCK TYPE 01 / SENTENCE-START', gate:'01',
+      hint:'문장 첫 단어 · 의문문 시작',
+      lines: function(c){ return [
+        c.who + "이 말이 끊기는 곳은 '" + c.moment + "' 장면, 바로 문장의 첫 단어를 고르는 순간입니다.",
+        "단어를 몰라서가 아니라, 완벽한 문장을 다 만든 뒤 입을 열려다 그 사이 대화가 지나가 버립니다.",
+        "해법은 문법이 아니라 '바로 나가는 시작 틀' 3개 — Can I… / Could you… / I'd like to… 예요."
+      ]; } },
+    translator: { name:'머릿속 번역형', code:'BLOCK TYPE 02 / HEAD TRANSLATOR', gate:'02',
+      hint:'동사 시제 · 전치사 · 덩어리',
+      lines: function(c){ return [
+        c.who + "은 한국어 문장을 먼저 떠올리고, 그걸 영어 단어로 하나씩 바꾸다 멈춥니다.",
+        "그래서 아는 단어도 그 순간 사라지고, '" + c.moment + "' 장면에서 'uh…'가 길어집니다.",
+        "해법은 번역을 끄고, 통째로 입에 붙는 '덩어리 문장'으로 바로 말하는 연습이에요."
+      ]; } },
+    freeze: { name:'순간 정지형', code:'BLOCK TYPE 03 / FREEZE AT START', gate:'03',
+      hint:'첫 음절 · 공백 앞',
+      lines: function(c){ return [
+        c.who + "은 영어로 말을 걸려는 순간 머리가 하얘지고, 첫 음절이 목에서 나오지 않습니다.",
+        "머리로는 아는데 몸이 먼저 굳어서, '" + c.moment + "'에서 늘 같은 자리에서 멈춥니다.",
+        "해법은 완벽한 문장이 아니라, 미리 입에 붙여 둔 '첫 마디' 한 줄로 공백을 깨는 거예요."
+      ]; } },
+    shy: { name:'실전 낯가림형', code:'BLOCK TYPE 04 / STRANGER SHY', gate:'04',
+      hint:'실전 자신감 · 말 걸기',
+      lines: function(c){ return [
+        c.who + "은 아는 표현도 실전에서 바로 꺼내지 못하고, '" + c.moment + "' 장면에서 한 박자 늦어집니다.",
+        "머리로 아는 것과 입으로 나오는 것이 달라서, 모르는 채로 넘기거나 얼버무리게 됩니다.",
+        "해법은 더 많이 외우는 게 아니라, 짧은 문장을 실제 상황처럼 소리 내어 3번씩 말해 보는 거예요."
+      ]; } },
+    tuning: { name:'실전 튜닝형', code:'BLOCK TYPE 05 / REAL-WORLD TUNED', gate:'05',
+      hint:'3/3 정답 · 속도와 뉘앙스',
+      lines: function(c){ return [
+        c.who + "은 '" + c.moment + "' 장면의 실전 3문항을 모두 맞혔습니다. 첫마디도, 문장 조립도, 순간 반응도 막히지 않았어요.",
+        "다만 아는 표현이 '바로 나오는 속도'가 되는 마지막 한 끗 — 강세와 뉘앙스 — 이 남아 있습니다.",
+        "해법은 더 어려운 문장을 외우는 게 아니라, 지금 아는 문장을 상황만 바꿔 더 짧고 자연스럽게 다듬는 실전 튜닝이에요."
+      ]; } },
+    nuance: { name:'뉘앙스 한 끗형', code:'BLOCK TYPE 06 / NUANCE POLISH', gate:'06',
+      hint:'3/3 정답 · 뉘앙스 다듬기',
+      lines: function(c){ return [
+        c.who + "은 '" + c.moment + "' 장면의 실전 3문항을 모두 맞혔습니다." + (c.senseLabel ? " 스스로는 ‘" + c.senseLabel + "’라고 느끼셨죠." : ""),
+        "정답을 알아도 실전 속도에서 그대로 나오려면, 뉘앙스 한 끗을 '내 문장'으로 굳히는 연습이 필요합니다.",
+        "해법은 같은 문장을 상황만 바꿔 3번 말해보며 '바로 나오는 표현'으로 바꾸는 거예요."
+      ]; } }
+  };
+
+  var DIM_ORDER = ['sentence', 'translator', 'freeze', 'shy'];
+  var DIM_OF_Q = { q1:'sentence', q2:'translator', q3:'freeze' };
+
+  /* ── 8스텝 정의 ──────────────────────── */
+  var STEPS = [
+    { key:'moment', kind:'choice', eyebrow:'언제 영어가 가장 필요하세요?', title:'가장 자주 겪는 순간은?', auto:true, delay:280, btn:'이 순간이에요',
+      opts: Object.keys(MOMENTS).map(function(k){ return {v:k, l:MOMENTS[k].label}; }) },
+    { key:'q1', kind:'diag', auto:true, delay:2100, btn:'다음으로!' },
+    { key:'q2', kind:'diag', auto:true, delay:2100, btn:'다음으로!' },
+    { key:'q3', kind:'diag', auto:true, delay:2100, btn:'다음으로!' },
+    { key:'sense', kind:'choice', eyebrow:'자기 체감 체크', title:'방금 3문제, 솔직히 어떠셨어요?', auto:true, delay:320, btn:'다음으로!',
+      opts: SENSES },
+    { key:'name', kind:'text', eyebrow:'거의 다 왔어요 · 이름/닉네임', title:'결과지를 누구 앞으로 보내드릴까요?', sub:'결과지에 이 이름으로 불러드려요.', btn:'내 이름이에요' },
+    { key:'wish', kind:'textarea', eyebrow:'더 궁금한 게 있다면 (선택)', title:'영어로 꼭 해보고 싶은 한 문장은?', sub:'비워 두고 건너뛰어도 괜찮아요.', btn:'다음으로!' },
+    { key:'wall', kind:'wall', eyebrow:'내 진단 리포트를 보내드릴 곳이에요', title:'가장 찌르는 한 줄, 카톡으로 바로 받아볼까요?' }
+  ];
+
+  var COACH_SAY = {
+    moment: '어느 순간에 영어가 가장 막히세요? 고르시면 맞춤 3문항이 나와요.',
+    q1: '첫마디부터 가볼게요. 정답을 몰라도 바로 골라보세요.',
+    q2: '이번엔 빈칸이에요. 어색해도 괜찮아요.',
+    q3: '마지막은 순간 반응이에요. 상대 말에 바로 답한다면?',
+    sense: '솔직하게 골라주세요. 결과가 더 정확해져요.',
+    name: '거의 다 왔어요. 결과지에 이름을 적어드릴게요.',
+    wish: '비워도 괜찮아요. 적어주시면 로드맵에 올려드릴게요.'
+  };
+
+  var REVIEWS = [
+    { init:'김', nick:'김*은 님', tag:'하루 10분', rate:5.0, date:'2026.12.30',
+      text:'3문제 중 첫마디에서 막힌 걸 바로 짚어줘서 좋았어요. 해설 보고 “Can I get a window seat?” 한 마디가 나오니 그다음부터 말이 술술 나왔습니다.' },
+    { init:'이', nick:'이*진 님', tag:'기수제 1주차', rate:5.0, date:'2026.12.29',
+      text:'단어장을 또 펴는 게 제일 지겨웠는데, 매일 카톡으로 오는 3문장만 소리 내어 따라 했더니 입이 풀렸어요.' },
+    { init:'박', nick:'박*호 님', tag:'직장인 · 전화 영어', rate:4.0, date:'2026.12.28',
+      text:'빈칸 문제에서 전치사에 막힌 게 충격이었어요. 미션이 짧아서 좋았지만, 처음엔 소리 내어 따라 말하는 게 낯설었어요.' },
+    { init:'정', nick:'정*아 님', tag:'하루 10분', rate:5.0, date:'2026.12.26',
+      text:'회의 전화에서 “Could you say that again?”을 자연스럽게 말했어요. 막히는 이유를 먼저 알려줘서 좋았어요.' }
+  ];
+
+  /* ── 상태 ───────────────────────────── */
+  var state = {
+    view: 'landing',
+    step: 0,
+    draft: loadDraft(),
+    timer: null,
+    reviewIdx: 0
+  };
+  var revealAutoTimer = null;
+  var revealTimers = [];
+  var toastTimer = null;
+
+  function loadDraft(){
+    try {
+      var raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return {};
+      var d = JSON.parse(raw);
+      return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+    } catch (e) { return {}; }
+  }
+  function saveDraft(){
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(state.draft)); } catch (e) {}
+  }
+  function clearDraft(){
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    state.draft = {};
+  }
+
+  /* ── 순간·문항 접근 ──────────────────── */
+  function momentKey(){
+    var d = state.draft;
+    return (typeof d.moment === 'string' && MOMENTS[d.moment]) ? d.moment : 'airport';
+  }
+  function getQ(key){
+    return QUIZ[momentKey()][key];
+  }
+
+  /* ── 채점·유형 계산 ──────────────────── */
+  function grade(d){
+    var mk = (typeof d.moment === 'string' && MOMENTS[d.moment]) ? d.moment : 'airport';
+    var qz = QUIZ[mk];
+    var dims = { sentence:0, translator:0, freeze:0, shy:0 };
+    var items = [];
+    var correctCount = 0, missCount = 0, firstMissDim = null;
+    var keys = ['q1', 'q2', 'q3'];
+    for (var i = 0; i < keys.length; i++){
+      var qk = keys[i];
+      var q = qz[qk];
+      var picked = typeof d[qk] === 'string' ? d[qk] : '';
+      var opt = null;
+      for (var j = 0; j < q.opts.length; j++){ if (q.opts[j].v === picked){ opt = q.opts[j]; break; } }
+      if (!opt){
+        for (var k = 0; k < q.opts.length; k++){ if (q.opts[k].unsure){ opt = q.opts[k]; break; } }
+      }
+      var ok = !!(opt && opt.ok);
+      var unsure = !!(opt && opt.unsure);
+      if (ok){ correctCount++; } else { missCount++; }
+      if (!ok){
+        var firstDim = unsure ? (qk === 'q2' ? 'translator' : 'freeze') : DIM_OF_Q[qk];
+        if (!firstMissDim) firstMissDim = firstDim;
+        if (qk === 'q1'){
+          if (unsure){ dims.freeze += 3; dims.shy += 1; }
+          else { dims.sentence += 4; dims.translator += 1; }
+        } else if (qk === 'q2'){
+          if (unsure){ dims.translator += 2; dims.shy += 1; }
+          else { dims.translator += 4; }
+        } else {
+          if (unsure){ dims.freeze += 3; dims.shy += 1; }
+          else if (opt && opt.panic){ dims.freeze += 4; dims.shy += 2; }
+          else { dims.freeze += 3; dims.translator += 1; }
+        }
+      }
+      items.push({ key:qk, q:q, picked:opt, ok:ok, unsure:unsure });
+    }
+    var sense = typeof d.sense === 'string' ? d.sense : '';
+    if (sense === 'unsure'){ dims.sentence += 1; dims.translator += 2; }
+    else if (sense === 'translated'){ dims.translator += 5; }
+    else if (sense === 'guessed'){ dims.shy += 5; dims.freeze += 1; }
+
+    var archKey;
+    if (correctCount === 3){
+      archKey = (sense === 'easy') ? 'tuning' : 'nuance';
+    } else {
+      var order = DIM_ORDER.slice();
+      if (firstMissDim){
+        order = [firstMissDim].concat(DIM_ORDER.filter(function(x){ return x !== firstMissDim; }));
+      }
+      var best = order[0];
+      for (var m = 1; m < order.length; m++){
+        if (dims[order[m]] > dims[best]) best = order[m];
+      }
+      archKey = best;
+    }
+    return { mk:mk, items:items, correctCount:correctCount, missCount:missCount,
+      dims:dims, firstMissDim:firstMissDim, sense:sense,
+      senseLabel: SENSE_LABEL[sense] || '', archKey:archKey };
+  }
+
+  /* ── 토스트 ─────────────────────────── */
+  function showToast(msg){
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  /* ── 파형 ───────────────────────────── */
+  function waveBars(count, blockIdx){
+    var preset = [38,62,48,84,56,92,44,70,58,86,50,34,64,90,46,74,54,80,42,88,60,36,68,52];
+    var out = '';
+    for (var i = 0; i < count; i++){
+      var h = preset[i % preset.length];
+      var d = (-(i * 0.09)).toFixed(2);
+      out += '<i class="' + (i === blockIdx ? 'block' : '') + '" style="--h:' + h + '%;--d:' + d + 's"></i>';
+    }
+    return out;
+  }
+
+  /* ── 뷰 전환 ────────────────────────── */
+  function setView(name){
+    ['landing', 'quiz', 'result'].forEach(function(v){
+      var el = document.getElementById('view-' + v);
+      if (el) el.hidden = (v !== name);
+    });
+    document.body.dataset.view = name;
+  }
+
+  /* ── 랜딩: 블러→리빌 ────────────────── */
+  function playReveal(){
+    revealTimers.forEach(clearTimeout);
+    revealTimers = [];
+    var lines = $$('#revealLines .tl');
+    lines.forEach(function(l){ l.classList.remove('on'); l.classList.remove('reblur'); });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce){
+      lines.forEach(function(l){ l.classList.add('on'); });
+      return;
+    }
+    var card = $('#revealCard');
+    if (card) void card.offsetWidth;
+    lines.forEach(function(l, i){
+      revealTimers.push(setTimeout(function(){ l.classList.add('on'); }, 800 + i * 240));
+    });
+    revealTimers.push(setTimeout(function(){
+      lines.forEach(function(l){ l.classList.add('reblur'); });
+    }, 3800));
+  }
+
+  function enterLanding(){
+    clearTimeout(state.timer);
+    clearTimeout(revealAutoTimer);
+    state.view = 'landing';
+    setView('landing');
+    window.scrollTo(0, 0);
+    revealAutoTimer = setTimeout(playReveal, 60);
+  }
+
+  /* ── 랜딩: 후기 캐러셀 ──────────────── */
+  function renderReview(i){
+    state.reviewIdx = (i + REVIEWS.length) % REVIEWS.length;
+    var r = REVIEWS[state.reviewIdx];
+    var stars = '';
+    for (var k = 0; k < 5; k++){
+      stars += '<span class="star' + (k < Math.round(r.rate) ? '' : ' off') + '" aria-hidden="true">★</span>';
+    }
+    var card = $('#reviewCard');
+    card.innerHTML =
+      '<div class="rev-top">' +
+        '<span class="avatar" aria-hidden="true">' + esc(r.init) + '</span>' +
+        '<div class="rev-who"><strong>' + esc(r.nick) + '</strong><span class="rev-tag">' + esc(r.tag) + '</span></div>' +
+        '<div class="rev-rate" role="img" aria-label="별점 ' + r.rate.toFixed(1) + '점">' +
+          '<span class="stars">' + stars + '</span><span class="mono">' + r.rate.toFixed(1) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<p class="rev-text">“' + esc(r.text) + '”</p>' +
+      '<div class="rev-date mono">' + esc(r.date) + '</div>';
+    card.classList.remove('slide');
+    void card.offsetWidth;
+    card.classList.add('slide');
+    $('#revCount').textContent = (state.reviewIdx + 1) + ' / ' + REVIEWS.length;
+    var dots = '';
+    for (var j = 0; j < REVIEWS.length; j++){
+      dots += '<span class="rd' + (j === state.reviewIdx ? ' on' : '') + '"></span>';
+    }
+    $('#revDots').innerHTML = dots;
+  }
+
+  /* ── 퀴즈: 답변 확인 ────────────────── */
+  function isStepAnswered(idx){
+    var step = STEPS[idx];
+    if (step.kind === 'wall') return false;
+    if (step.kind === 'textarea') return true; /* 비워도 건너뛰기 가능 */
+    if (step.kind === 'text') return String(state.draft.name || '').trim().length > 0;
+    var v = state.draft[step.key];
+    return typeof v === 'string' && v.length > 0;
+  }
+
+  function resumeIndex(){
+    for (var i = 0; i < STEPS.length; i++){
+      if (i === STEPS.length - 1) return i;
+      var step = STEPS[i];
+      if (step.kind === 'textarea'){
+        /* textarea 단계는 문자열이 저장돼 있어야(입력 또는 건너뛰기) 지나온 것으로 본다 */
+        if (typeof state.draft.wish !== 'string') return i;
+        continue;
+      }
+      if (!isStepAnswered(i)) return i;
+    }
+    return STEPS.length - 1;
+  }
+
+  /* ── 퀴즈: 렌더 ─────────────────────── */
+  function renderDots(){
+    var el = $('#dots');
+    var h = '';
+    for (var i = 0; i < STEPS.length; i++){
+      h += '<span class="dot' + (i <= state.step ? ' on' : '') + (i === state.step ? ' cur' : '') + '"></span>';
+    }
+    el.innerHTML = h;
+    el.setAttribute('aria-valuenow', String(state.step + 1));
+    el.setAttribute('aria-valuemax', String(STEPS.length));
+  }
+
+  function optionHTML(o, val){
+    var on = val === o.v;
+    return '<button type="button" class="opt center' + (on ? ' sel' : '') + '" role="radio" aria-checked="' + on + '" data-v="' + esc(o.v) + '">' +
+      '<span class="opt-text">' + esc(o.l) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</span>' +
+    '</button>';
+  }
+
+  function diagOptHTML(o, val){
+    var on = val === o.v;
+    return '<button type="button" class="opt diag' + (o.unsure ? ' opt-unsure' : '') + (on ? ' sel' : '') + '" role="radio" aria-checked="' + on + '" data-v="' + esc(o.v) + '">' +
+      '<span class="opt-text">' + esc(o.t) + '</span>' +
+    '</button>';
+  }
+
+  var ART = { situation:'assets/art-situation-v32.webp', quiz:'assets/art-quiz-v32.webp', wall:'assets/art-wall-v32.webp' };
+  function artStage(kind){
+    return '<div class="art-stage art-' + kind + '" aria-hidden="true">' +
+      '<img src="' + ART[kind] + '" alt="" width="900" height="900" draggable="false">' +
+    '</div>';
+  }
+
+  function diagFeedbackHTML(q, opt){
+    if (!opt) return '';
+    if (opt.ok){
+      return '<div class="diag-tip ok"><p class="dt-verdict">정답이에요</p><p class="dt-text">' + esc(q.why) + '</p></div>';
+    }
+    return '<div class="diag-tip no"><p class="dt-verdict">정답은 “' + esc(q.answer) + '”</p><p class="dt-text">' + esc(opt.why || q.why) + '</p></div>';
+  }
+
+  function diagStepHTML(step){
+    var q = getQ(step.key);
+    var val = state.draft[step.key];
+    var titleHTML = q.type === 'blank'
+      ? esc(q.title).replace(/___/g, '<span class="blank">___</span>')
+      : esc(q.title);
+    var saidHTML = (q.type === 'respond' && q.said)
+      ? '<div class="said-bubble"><span class="said-k">상대가 방금 한 말</span><p class="said-en">“' + esc(q.said) + '”</p></div>'
+      : '';
+    return '<div class="q-inner">' +
+      artStage('quiz') +
+      '<div class="q-copy">' +
+        '<p class="q-eyebrow">' + esc(q.eyebrow) + '</p>' +
+        saidHTML +
+        '<h2 class="q-title' + (q.type === 'blank' ? ' en' : '') + '" id="qTitle">' + titleHTML + '</h2>' +
+        (q.sub ? '<p class="q-sub">' + esc(q.sub) + '</p>' : '') +
+        '<div class="options" role="radiogroup" aria-labelledby="qTitle">' +
+          q.opts.map(function(o){ return diagOptHTML(o, val); }).join('') +
+        '</div>' +
+        '<div class="diag-tip-holder" id="diagTip" aria-live="polite"></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function stepHTML(step){
+    if (step.kind === 'diag') return diagStepHTML(step);
+    var val = state.draft[step.key];
+    var inner = '';
+    if (step.kind === 'choice'){
+      inner = '<div class="options" role="radiogroup" aria-labelledby="qTitle">' +
+        step.opts.map(function(o){ return optionHTML(o, val); }).join('') + '</div>';
+    } else if (step.kind === 'text'){
+      inner = '<div class="field">' +
+        '<input id="nameInput" class="text-in" type="text" maxlength="12" autocomplete="off" enterkeyhint="next" ' +
+          'placeholder="이름 또는 닉네임 (예: 민지)" value="' + esc(val || '') + '" aria-labelledby="qTitle">' +
+      '</div>';
+    } else if (step.kind === 'textarea'){
+      var w = val || '';
+      inner = '<div class="field">' +
+        '<textarea id="wishInput" class="area-in" maxlength="200" rows="4" ' +
+          'placeholder=\'예) 공항에서 "어디로 가야 해요?"라고 묻고 싶어요\' aria-labelledby="qTitle">' + esc(w) + '</textarea>' +
+        '<div class="area-foot"><span class="hint">최대 200자 · 선택 항목이에요</span><span class="counter mono" id="wishCount">' + w.length + '/200</span></div>' +
+      '</div>';
+    }
+    return '<div class="q-inner">' +
+      artStage('situation') +
+      '<div class="q-copy">' +
+        '<p class="q-eyebrow">' + esc(step.eyebrow) + '</p>' +
+        '<h2 class="q-title" id="qTitle">' + esc(step.title) + '</h2>' +
+        (step.sub ? '<p class="q-sub">' + esc(step.sub) + '</p>' : '') +
+        inner +
+      '</div>' +
+    '</div>';
+  }
+
+  /* v3.1 — 유형별 '말버릇 TOP 1' 한 줄 (DB 벽 블러 티저용) */
+  function habitTopOf(archKey){
+    var map = {
+      sentence: '직역 명령형',
+      translator: '번역 투 문장',
+      freeze: '얼어붙는 첫 음절',
+      shy: '한 박자 늦는 말 걸기',
+      tuning: '강세와 억양 한 끗',
+      nuance: '뉘앙스 한 끗'
+    };
+    return map[archKey] || map.sentence;
+  }
+
+  function wallHTML(){
+    var d = state.draft;
+    var g = grade(d);
+    var name = String(d.name || '').trim() || '여행자';
+    var top1 = habitTopOf(g.archKey);
+    var lead = g.missCount > 0
+      ? '원어민이 들었을 때 가장 어색한 당신의 말버릇 TOP 1 → '
+      : '원어민도 고개 끄덕이는 당신의 한 끗 포인트 → ';
+    var teaser = lead + '<span class="gate-blur" aria-hidden="true">' + top1 + '</span><span class="sr-only">' + top1 + '</span>';
+    return '<div class="q-inner wall">' +
+      artStage('wall') +
+      '<div class="q-copy">' +
+        '<p class="wall-teaser">' + teaser + '</p>' +
+        '<p class="q-eyebrow">내 진단 리포트를 보내드릴 곳이에요</p>' +
+        '<h2 class="q-title" id="qTitle">가장 찌르는 한 줄, 카톡으로 바로 받아볼까요?</h2>' +
+        '<p class="q-sub">' + esc(name) + ' 님의 막힘 유형과 3문항 해설을 한 장에 담아 보내드려요.</p>' +
+
+        '<div class="consents">' +
+          '<label class="chk">' +
+            '<input type="checkbox" id="agreeTerms">' +
+            '<span class="chk-box" aria-hidden="true"></span>' +
+            '<span class="chk-text"><b>[필수]</b> 서비스 이용약관 동의</span>' +
+          '</label>' +
+          '<label class="chk">' +
+            '<input type="checkbox" id="agreeMarketing">' +
+            '<span class="chk-box" aria-hidden="true"></span>' +
+            '<span class="chk-text"><b class="optional">[선택]</b> 마케팅·카카오톡 채널 수신 동의</span>' +
+          '</label>' +
+          '<p class="consent-help">[필수]에 동의하면 카카오로 결과를 받을 수 있어요. [선택]에 동의하지 않아도 결과는 그대로 보내드려요.</p>' +
+        '</div>' +
+
+        '<button type="button" class="btn-kakao" id="btnKakao" disabled>' +
+          '<svg class="kk-ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 2.8 6.1 2.8 10c0 2.5 1.7 4.6 4.2 5.9l-1 3.4c-.1.3.2.6.5.4l3.8-2.5c.6.1 1.1.1 1.7.1 5.1 0 9.2-3.1 9.2-7.3S17.1 3 12 3z"/></svg>' +
+          '<span id="btnKakaoLabel">카카오로 1초 만에 리포트 받기</span>' +
+        '</button>' +
+
+        '<!-- TODO: 카카오 OAuth 실연동 완료 후 아래 베타 안내 제거 -->' +
+        '<p class="proto-note center">베타 체험 · 카카오 로그인 연동 후 저장·발송됩니다.</p>' +
+
+        '<!-- TODO: 이메일 발송 백엔드 연동(현재는 결과 화면만 표시) -->' +
+        '<button type="button" class="link-btn" id="btnEmailDemo" aria-expanded="false" aria-controls="emailBox">이메일로 받기</button>' +
+        '<form class="email-box" id="emailBox" hidden novalidate>' +
+          '<input type="email" id="emailInput" class="text-in sm" placeholder="you@example.com" autocomplete="off" inputmode="email" aria-label="이메일 주소">' +
+          '<button type="submit" class="btn-mail">받기</button>' +
+        '</form>' +
+
+        '<details class="fine">' +
+          '<summary>수집 항목·이용 목적 보기</summary>' +
+          '<p>닉네임·고른 순간·실전 진단 3문항 응답·자기 체감을 진단 결과지 발송에만 이용합니다(선택 항목 제외). 베타 체험 기간에는 결과지가 화면에만 표시됩니다.</p>' +
+        '</details>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function configureFooter(step){
+    var prim = $('#btnPrimary');
+    var foot = $('#quizFoot');
+    if (!prim || !step) return;
+    if (step.kind === 'wall'){
+      prim.hidden = true;
+      if (foot) foot.hidden = true;
+      return;
+    }
+    if (foot) foot.hidden = false;
+    prim.hidden = false;
+    if (step.kind === 'textarea'){
+      var has = String(state.draft.wish || '').trim().length > 0;
+      prim.disabled = false;
+      prim.textContent = has ? '다음으로!' : '건너뛰기';
+      prim.classList.toggle('btn-skip', !has);
+    } else {
+      prim.textContent = step.btn;
+      prim.classList.remove('btn-skip');
+      prim.disabled = !isStepAnswered(state.step);
+    }
+  }
+
+  function updatePrimaryState(){
+    if (state.view !== 'quiz') return;
+    var step = STEPS[state.step];
+    if (step && step.kind !== 'wall') configureFooter(step);
+  }
+
+  function renderStep(){
+    var step = STEPS[state.step];
+    var body = $('#quizBody');
+    renderDots();
+    body.dataset.step = step.key;
+
+    if (step.kind === 'wall'){
+      body.innerHTML = wallHTML();
+      bindWall();
+    } else {
+      body.innerHTML = stepHTML(step);
+      bindStep(step);
+    }
+    body.classList.remove('enter');
+    void body.offsetWidth;
+    body.classList.add('enter');
+    configureFooter(step);
+  }
+
+  function pickOption(step, value){
+    if (state.view !== 'quiz') return;
+    if (step.key === 'moment' && state.draft.moment && state.draft.moment !== value){
+      /* 순간이 바뀌면 맞춤 3문항이 달라지므로 이전 응답을 지운다 */
+      delete state.draft.q1; delete state.draft.q2; delete state.draft.q3;
+    }
+    state.draft[step.key] = value;
+    saveDraft();
+    var body = $('#quizBody');
+
+    if (step.kind === 'diag'){
+      var q = getQ(step.key);
+      var picked = null;
+      q.opts.forEach(function(o){ if (o.v === value) picked = o; });
+      $$('.opt', body).forEach(function(b){
+        var o = null;
+        q.opts.forEach(function(x){ if (x.v === b.dataset.v) o = x; });
+        b.classList.toggle('sel', b.dataset.v === value);
+        b.classList.toggle('correct', !!(o && o.ok));
+        b.classList.toggle('wrong', b.dataset.v === value && !(o && o.ok));
+        b.classList.toggle('dim', !!o && !o.ok && b.dataset.v !== value);
+        b.setAttribute('aria-checked', b.dataset.v === value ? 'true' : 'false');
+      });
+      var tip = $('#diagTip');
+      if (tip){
+        tip.innerHTML = diagFeedbackHTML(q, picked);
+        tip.classList.remove('show');
+        void tip.offsetWidth;
+        tip.classList.add('show');
+      }
+    } else {
+      $$('.opt, .reg', body).forEach(function(b){
+        var on = b.dataset.v === value;
+        b.classList.toggle('sel', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    updatePrimaryState();
+    if (step.auto){
+      clearTimeout(state.timer);
+      var stepAtPick = state.step;
+      var ms = step.delay || 280;
+      state.timer = setTimeout(function(){
+        if (state.view === 'quiz' && state.step === stepAtPick) goStep(stepAtPick + 1);
+      }, ms);
+    }
+  }
+
+  function bindStep(step){
+    if (step.kind === 'choice' || step.kind === 'diag'){
+      $$('.opt, .reg', $('#quizBody')).forEach(function(btn){
+        btn.addEventListener('click', function(){ pickOption(step, btn.dataset.v); });
+      });
+    } else if (step.kind === 'text'){
+      var inp = $('#nameInput');
+      inp.addEventListener('input', function(){
+        state.draft.name = inp.value;
+        saveDraft();
+        updatePrimaryState();
+      });
+      inp.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){
+          e.preventDefault();
+          if (String(state.draft.name || '').trim().length > 0) goStep(state.step + 1);
+        }
+      });
+    } else if (step.kind === 'textarea'){
+      var ta = $('#wishInput');
+      var cnt = $('#wishCount');
+      ta.addEventListener('input', function(){
+        state.draft.wish = ta.value;
+        saveDraft();
+        cnt.textContent = ta.value.length + '/200';
+        updatePrimaryState();
+      });
+    }
+  }
+
+  function bindWall(){
+    var terms = $('#agreeTerms');
+    var btn = $('#btnKakao');
+    terms.addEventListener('change', function(){
+      btn.disabled = !terms.checked;
+      btn.classList.toggle('ready', terms.checked);
+    });
+    btn.addEventListener('click', function(){
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.classList.remove('ready');
+      btn.classList.add('connecting');
+      $('#btnKakaoLabel').textContent = '카카오 연결 중…';
+      clearTimeout(state.timer);
+      state.timer = setTimeout(function(){ showResult(); }, 520);
+    });
+
+    var mailBtn = $('#btnEmailDemo');
+    var box = $('#emailBox');
+    mailBtn.addEventListener('click', function(){
+      box.hidden = !box.hidden;
+      mailBtn.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) $('#emailInput').focus();
+    });
+    box.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = String($('#emailInput').value || '').trim();
+      if (!v || v.indexOf('@') < 1){ showToast('이메일 주소를 확인해 주세요.'); $('#emailInput').focus(); return; }
+      showToast('이메일 발송은 정식 연동 후 제공돼요. 결과지를 화면에 바로 보여드릴게요.');
+      showResult();
+    });
+  }
+
+  function goStep(i){
+    clearTimeout(state.timer);
+    if (i < 0){ enterLanding(); return; }
+    if (i > STEPS.length - 1) i = STEPS.length - 1;
+    state.step = i;
+    state.view = 'quiz';
+    setView('quiz');
+    renderStep();
+    window.scrollTo(0, 0);
+  }
+
+  function goBack(){
+    if (state.view !== 'quiz') return;
+    clearTimeout(state.timer);
+    if (state.step <= 0){ enterLanding(); }
+    else goStep(state.step - 1);
+  }
+
+  function onPrimary(){
+    if (state.view !== 'quiz') return;
+    var step = STEPS[state.step];
+    if (!step || step.kind === 'wall') return;
+    if (step.kind === 'textarea'){
+      if (typeof state.draft.wish !== 'string') state.draft.wish = '';
+      saveDraft();
+      goStep(state.step + 1);
+      return;
+    }
+    if (!isStepAnswered(state.step)) return;
+    goStep(state.step + 1);
+  }
+
+  /* ── 결과 문맥 ──────────────────────── */
+  function ctxFromDraft(){
+    var d = state.draft;
+    var g = grade(d);
+    var mk = g.mk;
+    var moment = MOMENTS[mk];
+    var name = String(d.name || '').trim() || '여행자';
+    var arch = ARCH[g.archKey];
+    var c = {
+      name: name, who: name + ' 님',
+      momentKey: mk, moment: moment.label, momentObj: moment,
+      sense: g.sense, senseLabel: g.senseLabel,
+      wish: String(d.wish || '').trim(),
+      grade: g, archKey: g.archKey, arch: arch,
+      quiz: QUIZ[mk], bonus: QUIZ[mk].bonus
+    };
+    c.lines = arch.lines(c);
+    return c;
+  }
+
+  function buildBasis(c){
+    var g = c.grade;
+    var labels = { q1:'첫마디(1번)', q2:'문장 조립(2번)', q3:'순간 반응(3번)' };
+    var missed = [];
+    g.items.forEach(function(it){
+      if (!it.ok) missed.push(labels[it.key] + (it.unsure ? ' 모르겠어요' : ' 오답'));
+    });
+    var s = g.correctCount === 3
+      ? '실전 진단 3문항 모두 정답'
+      : '막힌 자리 — ' + missed.join(', ');
+    if (g.senseLabel) s += ' · 자기 체감: ' + g.senseLabel;
+    return s;
+  }
+
+  /* v3.1 — 결과 상단 훅: 무의식중 위험 문장 → 이렇게만 바꾸세요 */
+  function pickHook(c){
+    var g = c.grade, qz = c.quiz;
+    /* 1) 실제로 고른 함정 선택지가 있으면 그것을 그대로 보여준다 */
+    for (var i = 0; i < g.items.length; i++){
+      var it = g.items[i];
+      if (!it.ok && it.picked && it.picked.trap){
+        return { bad: it.picked.t, good: it.q.answer };
+      }
+    }
+    /* 2) 만점·모르겠어요만 고른 경우 — 유형별 대표 함정 한 줄 */
+    var pickQ = { sentence:'q1', translator:'q2', freeze:'q3', shy:'q3', tuning:'q1', nuance:'q1' }[c.archKey] || 'q1';
+    var q = qz[pickQ];
+    var trapFirst = null, trapPanic = null;
+    q.opts.forEach(function(o){
+      if (o.trap){
+        if (!trapFirst) trapFirst = o;
+        if (o.panic && !trapPanic) trapPanic = o;
+      }
+    });
+    var chosen = (c.archKey === 'freeze' || c.archKey === 'shy') ? (trapPanic || trapFirst) : trapFirst;
+    if (!chosen) chosen = trapFirst || q.opts[0];
+    return { bad: chosen.t, good: q.answer };
+  }
+
+  function buildRoadmap(c){
+    var s = c.momentObj;
+    if (c.grade.correctCount === 3){
+      return {
+        w1: {
+          title: "뉘앙스 한 끗 다듬기 — '" + c.moment + "' 심화 문장",
+          desc: '보너스 문장 “' + c.bonus.en + '”를 강세와 억양까지 흉내 내어 하루 3번 말합니다.',
+          tags: ['Day 0–1 · 보너스 문장 따라 말하기', 'Day 2–4 · 상황 바꿔 말하기', 'Day 5–7 · 자연스러운 속도']
+        },
+        w2: {
+          title: '장면 이어 말하기',
+          desc: '실전 3문항에서 맞힌 표현을 공항·카페·전화 3장면에 바꿔 끼워 2문장 연속으로 말합니다.'
+        },
+        w3: {
+          title: '내 한 문장 입에 붙이기',
+          desc: c.wish
+            ? '님이 적은 “' + c.wish + '”를 실제 상황처럼 3번 말하고, 기수제 첫 주 미션으로 이어집니다.'
+            : '오늘의 문장을 실제 상황처럼 3번 말하고, 기수제 첫 주 미션으로 이어집니다.'
+        }
+      };
+    }
+    return {
+      w1: {
+        title: "시작 틀 3개로 '" + c.moment + "' 문장 떼기",
+        desc: 'Can I… / Could you… / I\'d like to… 세 시작 틀에 “' + s.en + '”을 얹어 소리 내어 3번 말합니다.',
+        tags: ['Day 0–1 · 첫 마디 3개', 'Day 2–4 · 이어 붙이기', 'Day 5–7 · 내 문장 완성']
+      },
+      w2: {
+        title: '장면 이어 말하기',
+        desc: '공항·카페·전화 3장면에서 같은 틀을 바꿔 끼워 2문장 연속으로 말합니다.'
+      },
+      w3: {
+        title: '내 한 문장 입에 붙이기',
+        desc: c.wish
+          ? '님이 적은 “' + c.wish + '”를 실제 상황처럼 3번 말하고, 기수제 첫 주 미션으로 이어집니다.'
+          : '오늘의 문장을 실제 상황처럼 3번 말하고, 기수제 첫 주 미션으로 이어집니다.'
+      }
+    };
+  }
+
+  function buildSeq(c){
+    var s = c.momentObj;
+    return [
+      { day:'Day 0', title:'진단 결과지 + 2분 첫 미션',
+        body: c.who + "의 막힘 유형은 '" + c.arch.name + "', 실전 3문항은 " + c.grade.correctCount + "개 맞힘. 오늘의 한 문장 “" + s.en + "” 한 줄만 따라 해보세요." },
+      { day:'Day 1', title:'1분 숏클립',
+        body: c.moment + '에서 바로 쓰는 15초 영상 한 편을 보내드려요.' },
+      { day:'Day 3', title:'완주 71% 사례',
+        body: '10명 중 7명이 끝까지 완주한 이유 — 하루 10분, 3문장씩.' },
+      { day:'Day 5', title:'기수제 사전알림 마감',
+        body: '이번 기수 사전알림이 오늘 밤 닫혀요. 마지막 한 줄만 남겨두세요.' }
+    ];
+  }
+
+  /* ── 결과: 진단 3문항 해설 ───────────── */
+  function diagSectionHTML(c){
+    var cards = c.grade.items.map(function(it, i){
+      var q = it.q;
+      var badge = it.ok
+        ? '<span class="dc-badge ok">정답 ✓</span>'
+        : (it.unsure ? '<span class="dc-badge unsure">모르겠어요</span>' : '<span class="dc-badge no">오답 ✗</span>');
+      var promptHTML;
+      if (q.type === 'blank'){
+        promptHTML = '<p class="dc-prompt en">' + esc(q.title).replace(/___/g, '<span class="blank">___</span>') + '</p>' +
+          (q.ko ? '<p class="dc-ko">' + esc(q.ko) + '</p>' : '');
+      } else if (q.type === 'respond'){
+        promptHTML = '<p class="dc-said">상대: <b>“' + esc(q.said) + '”</b></p>' +
+          '<p class="dc-prompt">' + esc(q.title) + '</p>';
+      } else {
+        promptHTML = '<p class="dc-prompt">' + esc(q.title) + '</p>' +
+          (q.sub ? '<p class="dc-ko">' + esc(q.sub) + '</p>' : '');
+      }
+      var chosen = it.picked ? it.picked.t : '';
+      var choiceRow = '<div class="dc-row"><span class="mono dc-lbl">내 선택</span><span class="dc-val' + (it.ok ? ' ok' : ' no') + '">' + esc(chosen) +
+        (it.picked && it.picked.trap ? '<span class="dc-trap">' + esc(it.picked.trap) + '</span>' : '') + '</span></div>';
+      var answerRow = !it.ok
+        ? '<div class="dc-row"><span class="mono dc-lbl">정답 표현</span><span class="dc-val ok">' + esc(q.answer) + '</span></div>'
+        : '';
+      var whys = '';
+      if (!it.ok && it.picked && it.picked.why){
+        whys += '<p class="dc-why"><b>왜 이 함정에 빠질까</b> ' + esc(it.picked.why) + '</p>';
+      }
+      whys += '<p class="dc-why"><b>정답 포인트</b> ' + esc(q.why) + '</p>';
+      var chunksHTML = q.chunks.map(function(ch, k){
+        return '<div class="chunk" role="listitem">' +
+          '<span class="chunk-i mono">' + (k + 1) + '</span>' +
+          '<b>' + esc(ch[0]) + '</b>' +
+          '<span class="chunk-sound">' + esc(ch[1]) + '</span>' +
+        '</div>';
+      }).join('');
+      return '<article class="diag-card' + (it.ok ? '' : ' wrong') + '">' +
+        '<div class="dc-head"><span class="mono dc-tag">Q' + (i + 1) + ' · ' + esc(q.label) + '</span>' + badge + '</div>' +
+        promptHTML + choiceRow + answerRow + whys +
+        '<div class="chunks" role="list">' + chunksHTML + '</div>' +
+        '<p class="sc-flow mono">이어 붙여 읽기 · ' + esc(q.sound) + '</p>' +
+      '</article>';
+    }).join('');
+    return '<section class="diag-sec" aria-labelledby="diagTitle">' +
+      '<h2 id="diagTitle">실전 진단 3문항, 이렇게 나왔어요</h2>' +
+      '<p class="diag-lead">' + esc(c.grade.correctCount === 3
+        ? '3문제 모두 정답 — 아래 보너스 문장으로 한 끗 더 가볼까요?'
+        : '틀린 문제의 함정과 정답 표현을 하나씩 짚어드려요. 소리 내어 한 번 따라 읽어보세요.') + '</p>' +
+      '<div class="diag-list">' + cards + '</div>' +
+    '</section>';
+  }
+
+  function bonusHTML(c){
+    var b = c.bonus;
+    var chunksHTML = b.chunks.map(function(ch, i){
+      return '<div class="chunk" role="listitem">' +
+        '<span class="chunk-i mono">' + (i + 1) + '</span>' +
+        '<b>' + esc(ch[0]) + '</b>' +
+        '<span class="chunk-sound">' + esc(ch[1]) + '</span>' +
+      '</div>';
+    }).join('');
+    return '<section class="bonus-card" aria-labelledby="bonusTitle">' +
+      '<div class="sc-head"><h2 id="bonusTitle">보너스 한 문장 — 한 끗 더 어려운 표현</h2><span class="chip chip-soft">3/3 정답 기념</span></div>' +
+      '<p class="sc-en">“' + esc(b.en) + '”</p>' +
+      '<p class="sc-ko">' + esc(b.ko) + '</p>' +
+      '<div class="chunks" role="list">' + chunksHTML + '</div>' +
+      '<p class="sc-flow mono">이어 붙여 읽기 · ' + esc(b.sound) + '</p>' +
+    '</section>';
+  }
+
+  /* ── 결과 렌더 ──────────────────────── */
+  function renderResult(){
+    var c = ctxFromDraft();
+    var s = c.momentObj;
+    var tried = !!state.draft.tried;
+    var rm = buildRoadmap(c);
+    var seq = buildSeq(c);
+    var dateStr = fmtDate(new Date());
+    var linear = s.chunks.map(function(ch){ return ch[1]; }).join(' ');
+    var g = c.grade;
+    var hook = pickHook(c);
+
+    var chips = '<span class="chip chip-soft">실전 3문항 · ' + g.correctCount + '/3 정답</span>' +
+      '<span class="chip">' + esc(c.moment) + '</span>' +
+      (c.senseLabel ? '<span class="chip">체감 · ' + esc(c.senseLabel) + '</span>' : '');
+
+    var sdHTML = g.items.map(function(it, i){
+      var cls = it.ok ? 'ok' : (it.unsure ? 'mid' : 'no');
+      var mark = it.ok ? '✓' : (it.unsure ? '?' : '✗');
+      var nm = it.key === 'q1' ? '첫마디' : (it.key === 'q2' ? '문장 조립' : '순간 반응');
+      return '<span class="sd ' + cls + '">Q' + (i + 1) + ' ' + esc(nm) + ' ' + mark + '</span>';
+    }).join('');
+
+    var linesHTML = c.lines.map(function(t, i){
+      return '<li><span class="mono">0' + (i + 1) + '</span><p>' + esc(t) + '</p></li>';
+    }).join('');
+
+    var wishHTML = c.wish ? (
+      '<section class="wish-card">' +
+        '<span class="mono kicker">님이 적어주신 한 문장</span>' +
+        '<p class="wish-quote">“' + esc(c.wish) + '”</p>' +
+        '<p class="wish-sub">이 문장을 ' + esc(c.who) + '의 3주 로드맵 <b>Week 3 마지막 미션</b>에 올려두었어요.</p>' +
+      '</section>'
+    ) : '';
+
+    var chunksHTML = s.chunks.map(function(ch, i){
+      return '<div class="chunk" role="listitem">' +
+        '<span class="chunk-i mono">' + (i + 1) + '</span>' +
+        '<b>' + esc(ch[0]) + '</b>' +
+        '<span class="chunk-sound">' + esc(ch[1]) + '</span>' +
+      '</div>';
+    }).join('');
+
+    var seqHTML = seq.map(function(it){
+      return '<li class="seq-card">' +
+        '<span class="seq-day mono">' + esc(it.day) + '</span>' +
+        '<div class="seq-body">' +
+          '<p class="seq-title"><span class="kk" aria-hidden="true">톡</span>' + esc(it.title) + '</p>' +
+          '<p class="seq-text">' + esc(it.body) + '</p>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+
+    var html =
+      '<div class="res-wrap">' +
+        '<header class="res-top">' +
+          '<span class="brand">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10h-4v-6a4 4 0 0 0-8 0v6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+            '배곳' +
+          '</span>' +
+          '<span class="res-badge mono">DIAGNOSIS REPORT</span>' +
+        '</header>' +
+
+        '<section class="pass res-hero" aria-labelledby="resType">' +
+          '<div class="res-hero-top mono"><span>ENGLISH BLOCKER · BLOCK TYPE</span><span>' + dateStr + '</span></div>' +
+          '<p class="res-for">' + esc(c.who) + '의 영어 막힘 유형</p>' +
+          '<h1 class="res-type" id="resType">' + esc(c.arch.name) + '</h1>' +
+          '<p class="res-code mono">' + esc(c.arch.code) + '</p>' +
+          '<div class="res-hook">' +
+            '<p class="rh-k"><span class="rh-x" aria-hidden="true">✗</span>당신이 무의식중에 쓰는 대표 위험 문장</p>' +
+            '<p class="rh-bad">“' + esc(hook.bad) + '”</p>' +
+            '<p class="rh-arrow"><span aria-hidden="true">→</span> 이렇게만 바꾸세요</p>' +
+            '<p class="rh-good">“' + esc(hook.good) + '”</p>' +
+          '</div>' +
+          '<div class="score-box">' +
+            '<span class="mono score-k">SCORE · 실전 진단 3문항</span>' +
+            '<strong class="score-main">3문제 중 ' + g.correctCount + '문제 맞힘</strong>' +
+            '<div class="score-dots">' + sdHTML + '</div>' +
+          '</div>' +
+          '<div class="chips">' + chips + '</div>' +
+          '<div class="tear"></div>' +
+          '<ol class="res-lines">' + linesHTML + '</ol>' +
+          '<p class="res-grammar"><span class="mono">자주 끊는 자리</span>' + esc(c.arch.hint) + '</p>' +
+          '<p class="res-grammar"><span class="mono">판정 근거</span>' + esc(buildBasis(c)) + '</p>' +
+          '<div class="res-bar"><span class="mono">' + esc(c.name) + ' · 3문항 중 ' + g.correctCount + '문제 맞힘 · GATE ' + esc(c.arch.gate) + '</span><i class="barcode" aria-hidden="true"></i></div>' +
+        '</section>' +
+
+        (g.correctCount === 3 ? bonusHTML(c) : '') +
+
+        diagSectionHTML(c) +
+
+        wishHTML +
+
+        '<section class="sentence-card" aria-labelledby="scTitle">' +
+          '<div class="sc-head">' +
+            '<h2 id="scTitle">오늘 바로 말해볼 1문장</h2>' +
+            '<span class="chip chip-soft">' + esc(c.moment) + '</span>' +
+          '</div>' +
+          '<p class="sc-en">“' + esc(s.en) + '”</p>' +
+          '<p class="sc-ko">' + esc(s.ko) + '</p>' +
+          '<div class="chunks" role="list">' + chunksHTML + '</div>' +
+          '<p class="sc-flow mono">이어 붙여 읽기 · ' + esc(linear) + '</p>' +
+          '<button type="button" class="try-btn' + (tried ? ' done' : '') + '" id="btnTry" aria-pressed="' + tried + '">' +
+            '<span class="try-ic" aria-hidden="true">' + (tried ? '✓' : '▶') + '</span>' +
+            '<span id="btnTryLabel">' + (tried ? '따라 말해봄!' : '따라 말해봤어요') + '</span>' +
+          '</button>' +
+          '<p class="try-note" id="tryNote"' + (tried ? '' : ' hidden') + '>좋아요 — 이 한 문장이 3주 로드맵의 Day 0 문장이에요.</p>' +
+        '</section>' +
+
+        '<section class="roadmap" id="roadmap" aria-labelledby="rmTitle">' +
+          '<div class="rm-head">' +
+            '<h2 id="rmTitle">3주 문장 로드맵</h2>' +
+            '<p class="rm-sub">2·3주차는 <b>사전알림 등록 시 전체 공개</b></p>' +
+          '</div>' +
+          '<article class="week wk-open">' +
+            '<div class="wk-top"><span class="mono">WEEK 1</span><span class="wk-pill">지금 공개</span></div>' +
+            '<h3>' + esc(rm.w1.title) + '</h3>' +
+            '<p>' + esc(rm.w1.desc) + '</p>' +
+            '<div class="wk-tags">' + rm.w1.tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
+          '</article>' +
+          '<div class="week-stack" id="weekStack">' +
+            '<article class="week wk-locked" aria-hidden="true">' +
+              '<div class="wk-blur">' +
+                '<div class="wk-top"><span class="mono">WEEK 2</span><span class="wk-pill">사전알림</span></div>' +
+                '<h3>' + esc(rm.w2.title) + '</h3>' +
+                '<p>' + esc(rm.w2.desc) + '</p>' +
+              '</div>' +
+            '</article>' +
+            '<article class="week wk-locked" aria-hidden="true">' +
+              '<div class="wk-blur">' +
+                '<div class="wk-top"><span class="mono">WEEK 3</span><span class="wk-pill">사전알림</span></div>' +
+                '<h3>' + esc(rm.w3.title) + '</h3>' +
+                '<p>' + esc(rm.w3.desc) + '</p>' +
+              '</div>' +
+            '</article>' +
+            '<button type="button" class="unlock-overlay" id="btnUnlock" aria-label="사전알림 등록 시 전체 공개 — 눌러서 2·3주차 미리 보기">' +
+              '<span class="unlock-chip">' +
+                '<span class="lock-ic" aria-hidden="true">🔒</span>' +
+                '<b>사전알림 등록 시 전체 공개</b>' +
+                '<small>눌러서 2·3주차 미리 보기</small>' +
+              '</span>' +
+            '</button>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="kakao-seq" aria-labelledby="seqTitle">' +
+          '<div class="seq-head"><h2 id="seqTitle">카톡으로 이렇게 이어져요</h2><span class="mono seq-span">DAY 0–5</span></div>' +
+          '<ol class="seq-list">' + seqHTML + '</ol>' +
+        '</section>' +
+
+        '<div class="res-actions">' +
+          '<button type="button" class="btn-restart" id="btnRestart">처음부터 다시 체험하기</button>' +
+        '</div>' +
+
+        '<footer class="landing-foot">' +
+          '<!-- TODO: 카카오 OAuth 실연동 완료 후 베타 안내 제거 -->' +
+          '<p class="proto-note">베타 체험 결과지 · 카카오 로그인·알림톡 발송은 정식 연동 후 제공됩니다.</p>' +
+        '</footer>' +
+      '</div>';
+
+    $('#view-result').innerHTML = html;
+    bindResult(c);
+  }
+
+  function bindResult(c){
+    var tryBtn = $('#btnTry');
+    if (tryBtn){
+      tryBtn.addEventListener('click', function(){
+        var next = !state.draft.tried;
+        state.draft.tried = next;
+        saveDraft();
+        tryBtn.classList.toggle('done', next);
+        tryBtn.setAttribute('aria-pressed', String(next));
+        tryBtn.querySelector('.try-ic').textContent = next ? '✓' : '▶';
+        $('#btnTryLabel').textContent = next ? '따라 말해봄!' : '따라 말해봤어요';
+        $('#tryNote').hidden = !next;
+        if (next) showToast('좋아요 — Day 0 문장으로 기억해 둘게요.');
+      });
+    }
+
+    var stack = $('#weekStack');
+    var unlock = $('#btnUnlock');
+    if (unlock && stack){
+      unlock.addEventListener('click', function(){
+        stack.classList.add('unlocked');
+        $$('.wk-locked', stack).forEach(function(el){ el.removeAttribute('aria-hidden'); });
+        unlock.hidden = true;
+        showToast('2·3주차를 미리 열었어요 — 사전알림 등록은 정식 연동 후 제공돼요.');
+      });
+    }
+
+    $('#btnRestart').addEventListener('click', function(){
+      clearDraft();
+      state.step = 0;
+      enterLanding();
+      showToast('처음부터 다시 시작합니다.');
+    });
+  }
+
+  function showResult(){
+    clearTimeout(state.timer);
+    state.view = 'result';
+    setView('result');
+    renderResult();
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 히어로 영상: reduced-motion / 자동재생 실패 시 poster(img)로 폴백 ── */
+  function heroVideoFallback(){
+    var v = $('#heroVideo');
+    if (!v) return;
+    var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function off(){ try { v.pause(); } catch(e){} v.classList.add('is-off'); }
+    function on(){
+      v.classList.remove('is-off');
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function(){ off(); });
+    }
+    v.addEventListener('error', off, true);
+    var src = v.querySelector('source');
+    if (src) src.addEventListener('error', off);
+    if (rm && rm.matches) off(); else on();
+    if (rm && rm.addEventListener){
+      rm.addEventListener('change', function(){ if (rm.matches) off(); else on(); });
+    }
+    document.addEventListener('visibilitychange', function(){
+      if (v.classList.contains('is-off')) return;
+      if (document.hidden){ try { v.pause(); } catch(e){} } else on();
+    });
+  }
+
+  /* ── 초기화 ─────────────────────────── */
+  function init(){
+    var w = $('#wave');
+    if (w) w.innerHTML = waveBars(30, 18);
+
+    renderReview(0);
+
+    /* 랜딩 이벤트 */
+    var resetBtn = $('#btnLandingReset');
+    if (resetBtn) resetBtn.addEventListener('click', function(){
+      clearDraft();
+      state.step = 0;
+      playReveal();
+      showToast('처음 화면이에요 — 다시 진단을 시작할 수 있어요.');
+    });
+    $('#btnLandingCta').addEventListener('click', function(){
+      clearTimeout(revealAutoTimer);
+      goStep(resumeIndex());
+    });
+    var rc = $('#revealCard');
+    rc.addEventListener('click', playReveal);
+    rc.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); playReveal(); }
+    });
+    $('#revPrev').addEventListener('click', function(){ renderReview(state.reviewIdx - 1); });
+    $('#revNext').addEventListener('click', function(){ renderReview(state.reviewIdx + 1); });
+    $('#tocToggle').addEventListener('click', function(){
+      var btn = $('#tocToggle');
+      var body = $('#tocBody');
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      body.hidden = expanded;
+    });
+
+    /* 퀴즈 이벤트 */
+    $('#btnBackChevron').addEventListener('click', goBack);
+    $('#btnPrimary').addEventListener('click', onPrimary);
+
+    /* 시작 화면 — 항상 랜딩 */
+    state.view = 'landing';
+    setView('landing');
+    revealAutoTimer = setTimeout(playReveal, 60);
+    heroVideoFallback();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
