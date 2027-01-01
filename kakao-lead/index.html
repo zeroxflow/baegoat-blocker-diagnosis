@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff8f5">
+<title>배곳 · 무료 영어 자료 받기</title>
+<meta name="description" content="배곳 카카오톡 채널을 추가하고 무료 영어 자료(원어민 1초 표현 30선 · 하루 10분 초등 표현집 · 해외여행 필수 50문장)를 받아보세요.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="배곳">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배곳 · 무료 영어 자료 받기">
+<meta property="og:description" content="카카오톡 채널 추가하고 무료 영어 자료를 카톡으로 받아보세요.">
+<link rel="preload" href="../assets/serif-kr.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Baegoat Serif";src:url("../assets/serif-kr.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --bg0:#fff8f5; --bg2:#fdf2ec; --bg3:#fceee8;
+  --ink:#2b1820; --ink2:#4a2e39; --muted:#755661;
+  --line:rgba(200,115,140,.22); --line-strong:rgba(200,115,140,.38);
+  --rose:#e8487a; --rose-2:#c74b76; --rose-deep:#d6366b;
+  --kakao:#FEE500; --kakao-ink:#191919;
+  --f-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --f-serif:"Baegoat Serif","Noto Serif KR",AppleMyungjo,Batang,Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{background:#fff8f5;-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh; color:var(--ink); font-family:var(--f-sans); font-size:15px; line-height:1.5;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(95% 44% at 50% -6%, rgba(255,122,158,.16), transparent 62%),
+    radial-gradient(70% 42% at 100% 30%, rgba(217,164,115,.10), transparent 70%),
+    radial-gradient(80% 50% at 0% 82%, rgba(255,122,158,.09), transparent 70%),
+    linear-gradient(180deg,#fff8f5 0%,#fdf2ec 48%,#fceee8 100%);
+  background-attachment:fixed;
+}
+.wrap{
+  max-width:480px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column;
+  padding:calc(12px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom));
+}
+.top{display:flex; align-items:center; justify-content:space-between; height:42px; flex:none}
+.brand{font-family:var(--f-serif); font-weight:800; font-size:25px; letter-spacing:-.03em; color:var(--ink); line-height:1; text-decoration:none}
+.brand .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--rose); margin-left:3px; vertical-align:baseline}
+.chip{font-size:12px; font-weight:800; color:var(--rose-2); border:1px solid var(--line-strong); background:rgba(255,255,255,.72); border-radius:999px; padding:6px 12px; line-height:1; white-space:nowrap}
+
+main{flex:1; display:flex; flex-direction:column; padding-top:12px; min-height:0}
+.eyebrow{display:flex; align-items:center; gap:7px; margin:0; font-size:13.5px; font-weight:800; color:var(--rose-deep); letter-spacing:-.01em; line-height:1.2}
+.eyebrow::before{content:""; width:18px; height:3px; border-radius:99px; background:var(--rose); flex:none}
+h1{
+  margin:8px 0 0; font-size:clamp(31px, 8.7vw, 40px); line-height:1.15; letter-spacing:-.035em; font-weight:800; color:var(--ink);
+}
+h1 .hl{
+  background:linear-gradient(180deg,#ff6b94 0%,#e8487a 46%,#d6366b 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+}
+.sub{margin:9px 0 0; font-size:14px; line-height:1.55; font-weight:500; color:var(--muted); letter-spacing:-.012em}
+.sub b{color:var(--ink2); font-weight:700}
+
+/* 무료 자료 미리보기 — 종이 한 장이 살짝 겹친 모양 */
+.preview{margin-top:auto; margin-bottom:auto; position:relative; padding-top:8px; padding-bottom:2px}
+main > .eyebrow, main > h1, main > .sub{flex:none}
+main > .sub{margin-bottom:14px}
+.sheet-back{position:absolute; left:14px; right:14px; top:0; height:36px; border-radius:18px 18px 6px 6px;
+  background:rgba(255,255,255,.62); border:1px solid rgba(232,72,122,.14); z-index:0}
+.sheet{
+  position:relative; z-index:1; background:rgba(255,255,255,.95); border:1px solid rgba(232,72,122,.20);
+  border-radius:20px; padding:14px 16px 12px; box-shadow:0 16px 34px rgba(180,90,115,.14), 0 2px 6px rgba(100,40,60,.05);
+}
+.sheet-head{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--rose-deep); letter-spacing:-.01em; line-height:1.2}
+.sheet-head .bar{width:14px; height:3px; border-radius:99px; background:var(--rose); flex:none}
+.sheet-tag{margin-left:auto; background:#fff0f4; border:1px solid rgba(232,72,122,.22); border-radius:999px; padding:3px 9px; font-size:11.5px; font-weight:800; color:var(--rose-deep); white-space:nowrap}
+.sample-list{list-style:none; margin:8px 0 0; padding:0}
+.sample{display:flex; align-items:baseline; gap:10px; padding:9px 0; border-top:1px dashed rgba(200,115,140,.24)}
+.sample:first-child{border-top:0}
+.sample .num{flex:none; width:22px; height:22px; border-radius:7px; background:#fff0f4; color:var(--rose-deep); font-size:11.5px; font-weight:800; display:grid; place-items:center; transform:translateY(-1px)}
+.sample .txt{min-width:0}
+.sample .en{font-size:19px; font-weight:800; letter-spacing:-.022em; line-height:1.25; color:var(--ink)}
+.sample .kr{margin-top:2px; font-size:12.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em; line-height:1.35}
+/* 시니어: 한국어 큰 글씨 먼저, 영어 작게 */
+body[data-type="senior"] .sample .en{font-size:21px; letter-spacing:-.03em}
+body[data-type="senior"] .sample .kr{font-size:12.5px; font-weight:600; letter-spacing:0}
+.sheet-foot{margin:9px 0 0; padding-top:9px; border-top:1px solid rgba(232,72,122,.14); font-size:11.5px; font-weight:700; color:var(--rose-2); text-align:center; letter-spacing:-.005em}
+
+footer.cta{flex:none; margin-top:auto; padding-top:16px; display:flex; flex-direction:column; align-items:center; gap:8px}
+.kakao-btn{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:58px; padding:0 14px;
+  background:var(--kakao); color:var(--kakao-ink); border-radius:999px; border:1px solid rgba(25,25,25,.08);
+  font-family:var(--f-sans); font-size:17px; font-weight:800; letter-spacing:-.025em; text-decoration:none; line-height:1.15;
+  box-shadow:0 10px 24px rgba(160,120,0,.20), 0 2px 0 rgba(190,150,0,.32);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.kakao-btn svg{flex:none; display:block}
+.kakao-btn:active{transform:translateY(1px); box-shadow:0 5px 12px rgba(160,120,0,.2), 0 1px 0 rgba(190,150,0,.32)}
+.kakao-btn:focus-visible{outline:2px solid var(--rose-2); outline-offset:3px}
+.cta-note{margin:0; font-size:12px; font-weight:600; color:var(--muted); text-align:center; letter-spacing:-.01em; line-height:1.4}
+.cta-note b{color:var(--rose-deep); font-weight:800}
+.ai-note{margin:0; font-size:10.5px; font-weight:500; color:rgba(117,86,97,.7); text-align:center; line-height:1.3}
+
+@media (max-height:700px){
+  .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
+  main{padding-top:8px}
+  h1{font-size:clamp(28px, 8vw, 34px)}
+  .sub{margin-bottom:8px}
+  .sample{padding:7px 0}
+  .sample .en{font-size:17.5px}
+  footer.cta{padding-top:10px}
+  .kakao-btn{min-height:54px; font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){ .kakao-btn{transition:none} }
+</style>
+</head>
+<body data-type="adult">
+<div class="wrap">
+  <header class="top">
+    <span class="brand" aria-label="배곳">배곳<span class="dot"></span></span>
+    <span class="chip" id="chip">무료 자료</span>
+  </header>
+
+  <main>
+    <p class="eyebrow" id="eyebrow">성인 영어회화 · 무료 PDF</p>
+    <h1 id="title">원어민 <span class="hl">1초 표현 30선</span></h1>
+    <p class="sub" id="sub">카톡 채널 추가만 하면, 원어민이 실제로 쓰는 1초 표현 30선을 PDF로 무료로 보내드려요.</p>
+
+    <section class="preview" aria-label="무료 자료 미리보기">
+      <div class="sheet-back" aria-hidden="true"></div>
+      <div class="sheet">
+        <div class="sheet-head"><span class="bar" aria-hidden="true"></span><span id="sheetLabel">미리보기 · 원어민 1초 표현 30선</span><span class="sheet-tag" id="sheetTag">PDF · 30문장</span></div>
+        <ul class="sample-list" id="samples"></ul>
+        <p class="sheet-foot" id="sheetFoot">30문장 전체가 담긴 PDF를 카톡으로 보내드려요</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cta">
+    <a class="kakao-btn" id="kakaoCta" href="https://pf.kakao.com/_xeyxjWX" rel="noopener">
+      <svg viewBox="0 0 64 64" width="23" height="23" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
+      <span>카카오톡 채널 추가하고 무료로 받기</span>
+    </a>
+    <p class="cta-note">버튼을 누르면 카카오톡 채널 <b>&lsquo;배곳&rsquo;</b>으로 이동해요</p>
+    <p class="ai-note">배곳 &middot; 좋아하는 콘텐츠, 선생님과 함께 배우고 성장하는 곳</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CHANNEL_URL = 'https://pf.kakao.com/_xeyxjWX';
+  var UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','baegoat','fbclid','gclid'];
+
+  var DATA = {
+    adult: {
+      docTitle: '배곳 · 원어민 1초 표현 30선 무료 PDF',
+      eyebrow: '성인 영어회화 · 무료 PDF',
+      title: '원어민 <span class="hl">1초 표현 30선</span>',
+      sub: "카톡 채널 추가만 하면, 원어민이 실제로 쓰는 1초 표현 30선을 <b>PDF로 무료 발송</b>해 드려요.",
+      sheetLabel: '미리보기 · 원어민 1초 표현 30선',
+      sheetTag: 'PDF · 30문장',
+      samples: [
+        ['That works for me.', '그거 좋네요, 그렇게 해요'],
+        ["I'm down.", '좋아요, 저도 할게요'],
+        ['No worries.', '괜찮아요, 신경 쓰지 마세요']
+      ],
+      sheetFoot: '30문장 전체가 담긴 PDF를 카톡으로 보내드려요'
+    },
+    kids: {
+      docTitle: '배곳 · 하루 10분 초등 영어 표현집 무료 PDF',
+      eyebrow: '초등 영어 · 무료 PDF',
+      title: '하루 10분<br><span class="hl">영어 표현집 PDF</span>',
+      sub: "우리 아이가 매일 10분씩 따라 읽는 초등 영어 표현집을 <b>PDF로 무료 발송</b>해 드려요.",
+      sheetLabel: '미리보기 · DAY 1 하루 10분',
+      sheetTag: 'PDF · 10일',
+      samples: [
+        ['Good morning!', '좋은 아침!'],
+        ["I'm ready!", '준비됐어요!'],
+        ['Can I try?', '해봐도 돼요?']
+      ],
+      sheetFoot: '하루 3문장 × 10일, 표현집 PDF 전체를 보내드려요'
+    },
+    senior: {
+      docTitle: '배곳 · 해외여행 필수 50문장 큰 글씨 카드 무료',
+      eyebrow: '시니어 여행영어 · 무료',
+      title: '해외여행 필수<br><span class="hl">50문장</span> 큰 글씨 카드',
+      sub: "눈에 잘 들어오는 <b>큰 글씨</b>로 만든 해외여행 필수 50문장 카드를 <b>무료로 발송</b>해 드려요.",
+      sheetLabel: '미리보기 · 큰 글씨 여행 카드',
+      sheetTag: 'PDF · 50문장',
+      samples: [
+        ['화장실이 어디예요?', 'Where is the restroom?'],
+        ['이거 얼마예요?', 'How much is this?'],
+        ['도와주실 수 있어요?', 'Can you help me?']
+      ],
+      sheetFoot: '50문장 큰 글씨 카드 전체를 보내드려요'
+    }
+  };
+
+  var qs = new URLSearchParams(location.search);
+  var type = (qs.get('type') || 'adult').toLowerCase();
+  if (!DATA[type]) type = 'adult';
+  var d = DATA[type];
+
+  document.body.setAttribute('data-type', type);
+  document.title = d.docTitle;
+  document.getElementById('eyebrow').textContent = d.eyebrow;
+  document.getElementById('title').innerHTML = d.title;
+  document.getElementById('sub').innerHTML = d.sub;
+  document.getElementById('sheetLabel').textContent = d.sheetLabel;
+  document.getElementById('sheetTag').textContent = d.sheetTag;
+  document.getElementById('sheetFoot').textContent = d.sheetFoot;
+
+  var ul = document.getElementById('samples');
+  d.samples.forEach(function(pair, i){
+    var li = document.createElement('li');
+    li.className = 'sample';
+    var num = document.createElement('span');
+    num.className = 'num'; num.textContent = ('0' + (i + 1)).slice(-2);
+    var txt = document.createElement('div');
+    txt.className = 'txt';
+    var a = document.createElement('div'); a.className = 'en'; a.textContent = pair[0];
+    var b = document.createElement('div'); b.className = 'kr'; b.textContent = pair[1];
+    txt.appendChild(a); txt.appendChild(b);
+    li.appendChild(num); li.appendChild(txt);
+    ul.appendChild(li);
+  });
+
+  /* UTM·캠페인 파라미터를 카카오 채널 링크로 그대로 넘긴다(주소창의 파라미터도 유지). */
+  var out = new URL(CHANNEL_URL);
+  UTM_KEYS.forEach(function(k){
+    var v = qs.get(k);
+    if (v) out.searchParams.set(k, v);
+  });
+  document.getElementById('kakaoCta').href = out.toString();
+})();
+</script>
+</body>
+</html>
