@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff8f5">
 <title>30초 만에 나에게 딱 맞는 영어 선생님 찾기 · 배곳</title>
-<meta name="description" content="질문 몇 개면 돼요. 배곳에서 만날 수 있는 13명의 선생님·브랜드 중 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
+<meta name="description" content="질문 몇 개면 돼요. 배곳에서 만날 수 있는 14명의 선생님·브랜드 중 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <link rel="icon" type="image/png" href="assets/baegoat-favicon.png">
 <link rel="apple-touch-icon" href="assets/baegoat-apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/">
 <meta property="og:title" content="30초 만에 나에게 딱 맞는 영어 선생님 찾기">
-<meta property="og:description" content="성인 10명 + 키즈 3개, 배곳의 13명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
+<meta property="og:description" content="성인 11명 + 키즈 3개, 배곳의 14명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/assets/og-find-teacher.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="나에게 딱 맞는 영어 선생님 찾기 — 배곳">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="30초 만에 나에게 딱 맞는 영어 선생님 찾기">
-<meta name="twitter:description" content="성인 10명 + 키즈 3개, 배곳의 13명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
+<meta name="twitter:description" content="성인 11명 + 키즈 3개, 배곳의 14명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/assets/og-find-teacher.jpg">
 <link rel="preload" href="assets/baegoat-logo.png" as="image">
 <link rel="preload" href="assets/serif-kr-v2.woff" as="font" type="font/woff" crossorigin>
@@ -84,19 +84,21 @@ a{color:inherit}
 .hero-sub{margin:13px 0 0; font-size:14px; line-height:1.6; font-weight:500; color:var(--ink-2); letter-spacing:-.018em; flex:none}
 .hero-sub b{color:var(--ink); font-weight:800}
 
-/* 선생님·브랜드 13 아바타 스트립 */
+/* 선생님·브랜드 14 아바타 스트립 */
 .strip{margin-top:16px; flex:none; background:linear-gradient(180deg,#fffdfb 0%,#fff6f1 100%); border:1px solid var(--hair); border-radius:22px; padding:15px 13px 14px; box-shadow:var(--shadow)}
 .strip-cap{display:flex; align-items:center; gap:7px; margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.04em}
 .strip-cap i{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--coral); flex:none}
 .av-groups{margin-top:11px; display:flex; flex-direction:column; gap:11px}
 .av-group-h{display:flex; align-items:center; gap:5px; margin:0 0 6px 1px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.01em}
 .av-group-h b{color:var(--coral-ink); font-weight:800}
-.av-grid{display:grid; grid-template-columns:repeat(5, 1fr); gap:8px 2px; justify-items:center}
-.av-grid.kids{grid-template-columns:repeat(3, 1fr)}
+.av-grid{display:flex; flex-wrap:wrap; justify-content:center; row-gap:8px}
+.av-grid .av{flex:0 0 calc(100% / 6); padding:0 1px}
+.av-grid.kids .av{flex-basis:calc(100% / 3)}
 .av{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
 .av img{width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 5px 12px -4px rgba(80,30,20,.28); display:block}
 .av span{max-width:100%; font-size:10px; font-weight:700; color:var(--ink-2); letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .av-grid.kids .av img{width:44px; height:44px}
+@media (max-width:380px){.av-grid .av span{font-size:9px; letter-spacing:-.04em}}
 .intro-facts{display:flex; gap:7px; margin-top:14px; flex:none}
 .fact{flex:1; background:rgba(255,253,251,.78); border:1px solid var(--hair); border-radius:14px; padding:9px 4px 8px; text-align:center}
 .fact b{display:block; font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.03em}
@@ -251,13 +253,13 @@ a{color:inherit}
 
     <p class="eyebrow rise" style="--d:50ms">배곳 · 선생님·브랜드 궁합 테스트</p>
     <h1 class="hero-h1 rise" style="--d:90ms">30초 만에<br><span class="em">나에게 딱</span> 맞는<br>영어 선생님 찾기</h1>
-    <p class="hero-sub rise" style="--d:140ms">질문 몇 개면 돼요. 배곳에서 만날 수 있는 <b>13명의 선생님·브랜드</b> 중, 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 찾아 드려요.</p>
+    <p class="hero-sub rise" style="--d:140ms">질문 몇 개면 돼요. 배곳에서 만날 수 있는 <b>14명의 선생님·브랜드</b> 중, 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 찾아 드려요.</p>
 
     <div class="strip rise" style="--d:190ms">
-      <p class="strip-cap"><i></i>배곳에서 만날 수 있는 13명의 선생님·브랜드</p>
+      <p class="strip-cap"><i></i>배곳에서 만날 수 있는 14명의 선생님·브랜드</p>
       <div class="av-groups">
         <div>
-          <p class="av-group-h"><b>성인 10</b> · 내 영어</p>
+          <p class="av-group-h"><b>성인 11</b> · 내 영어</p>
           <div class="av-grid" aria-hidden="true">
             <div class="av"><img src="assets/p_estelle.jpg" alt="" width="42" height="42"><span>에스텔</span></div>
             <div class="av"><img src="assets/p_heesu.jpg" alt="" width="42" height="42"><span>희수</span></div>
@@ -269,6 +271,7 @@ a{color:inherit}
             <div class="av"><img src="assets/p_spencer.jpg" alt="" width="42" height="42"><span>스펜서</span></div>
             <div class="av"><img src="assets/p_leeboyoung.jpg" alt="" width="42" height="42"><span>이보영</span></div>
             <div class="av"><img src="assets/p_edutv.jpg" alt="" width="42" height="42"><span>에듀TV</span></div>
+            <div class="av"><img src="assets/p_haley.jpg" alt="" width="42" height="42"><span>헤일리</span></div>
           </div>
         </div>
         <div>
@@ -471,9 +474,9 @@ a{color:inherit}
     q.opts.forEach(function(o){ OPT_TEXT[q.key][o.v] = o.t; });
   });
 
-  /* ───────────── 배곳 13명 선생님·브랜드 (2027-01-02 baegoat.com 실측, 전부 판매 중) ───────────── */
+  /* ───────────── 배곳 14명 선생님·브랜드 (2027-01-02 baegoat.com 실측, 전부 판매 중) ───────────── */
   var CREATORS = [
-    /* ── 성인 10 ── */
+    /* ── 성인 11 ── */
     {
       slug:'estelle', group:'adult', name:'에스텔 쌤', creator:'에스텔잉글리쉬',
       tagline:'70만 영어멘토 · 1초 만에 입뚫리는 2덩어리 영어',
@@ -779,6 +782,37 @@ a{color:inherit}
         routine:'부담 없는 루틴이 딱 — 하루 1강 10~14분, 한 번 결제로 12개월이에요.'
       },
       sig:{q1:'travel', q2:'words', q3:'routine', q4:'10min'}
+    },
+    {
+      slug:'haley', group:'adult', name:'헤일리 쌤', creator:'헤일리 영어',
+      tagline:'EBS 영어 방송 진행 · 소리 고리로 듣고 말하는 영어',
+      course:'영어 듣고말해 365', courseFull:'영어 듣고말해 365',
+      lecture:1194, rating:'5.0', reviews:47, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'12개월 497,000원 · 3개월 147,000원 · 월간 구독 69,000원',
+      img:'assets/t_haley.jpg', avatar:'assets/p_haley.jpg',
+      features:[
+        '놓친 소리는 헤일리의 소리 강의로 — 연음·약화·탈락',
+        '내가 말한 소리는 AI 음성 피드백으로 — 정확성·유창성·완성도·억양',
+        '매일의 연습은 알림과 학습 기록으로 · 하루 10문장 약 40분',
+        '오픈 기념 2만원 쿠폰 — 1월 31일까지 받을 수 있어요'
+      ],
+      lead:'소리 고리 10문장 맛보기 키트', leadSub:'하루 10문장을 소리 강의 → 직접 말하기 → AI 피드백까지, 카톡으로 먼저 체험해 보세요',
+      cta:'헤일리 쌤 맛보기 키트 카톡으로 받기',
+      q1:{travel:3, work:3, basics:2, nuance:5}, q2:{words:3, mouth:4, listen:5, stiff:2},
+      q3:{tension:2, frame:3, real:5, routine:3}, q4:{'10min':0, '20plus':5},
+      whyBlock:{
+        words:'단어만 맴돌고 문장이 안 들린다면 — 단어 경계와 소리 경계가 달라서예요. 소리 고리로 그 자리를 먼저 짚어 줘요.',
+        mouth:'입이 안 떨어진다면 — 듣고 → 헤일리 소리 강의 → 다시 듣고 직접 말하기 → AI 분석 후 다시 연습, 하루 10문장이에요.',
+        listen:'들려도 못 따라간다면 — as an artist가 [애서널뤼ㅅㅌ]로 들리는 소리 고리를 눈으로 먼저 보고, 다시 듣고 직접 말해요.',
+        stiff:'교과서 말투가 어색하다면 — 미드·인터뷰의 실제 대화로 연음·약화·탈락을 익혀 원어민 리듬 그대로 말해요.'
+      },
+      whyStyle:{
+        tension:'텐션 있는 코칭도 — 매일 알림톡과 주간 리포트, 나무 키우기로 학습 기록을 함께 쌓아요.',
+        frame:'뼈대·논리 정리가 딱 — 먼저 듣기 → 소리 강의 → 다시 듣고 말하기 → AI 분석, 4단계 순서로 매일 배워요.',
+        real:'원어민 뉘앙스가 딱 — 미드·인터뷰 실제 대화의 소리 고리를 짚고, AI가 정확성·유창성·완성도·억양을 분석해요.',
+        routine:'부담 없는 루틴도 — 오전 6시 알림톡, 하루 10문장 약 40분, 매주 일요일 리포트로 이어가요.'
+      },
+      sig:{q1:'nuance', q2:'listen', q3:'real', q4:'20plus'}
     },
 
     /* ── 키즈 3 ── */
