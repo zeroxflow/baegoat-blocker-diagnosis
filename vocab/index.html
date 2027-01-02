@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf8f4">
+<title>30초 단어 시험 · 아는 줄 알았는데 입에서 안 나오는 단어 | 배곳</title>
+<meta name="description" content="실제 말하기에서 헷갈리는 핵심 표현 5개. 고르면 바로 O/X와 자연스러운 예문 해설이 나와요. 30초 단어 시험.">
+<link rel="icon" type="image/png" href="assets/baegoat-favicon.png">
+<link rel="apple-touch-icon" href="assets/baegoat-apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="배곳">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/vocab/">
+<meta property="og:title" content="아는 줄 알았는데 입에서 안 나오는 단어, 30초 퀴즈">
+<meta property="og:description" content="실제 말하기에서 헷갈리는 핵심 표현 5개. 고르면 바로 O/X와 예문 해설이 나와요.">
+<meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/vocab/assets/baegoat-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="배곳 — 좋아하는 배움이 나의 실력으로">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아는 줄 알았는데 입에서 안 나오는 단어, 30초 퀴즈">
+<meta name="twitter:description" content="실제 말하기에서 헷갈리는 핵심 표현 5개. 고르면 바로 O/X와 예문 해설이 나와요.">
+<meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/vocab/assets/baegoat-og.png">
+<link rel="preload" href="assets/baegoat-logo.png" as="image">
+<link rel="preload" href="assets/serif-kr.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Baegoat Serif";src:url("assets/serif-kr.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --bg:#fbf8f4; --paper:#fffdfa; --paper-2:#f6f1e9;
+  --ink:#1c1614; --ink-2:#403733; --ink-3:#5f554e; --muted:#877d73; --faint:#aa9f94;
+  --accent:#7a2a8c; --accent-ink:#5c1e6e; --accent-2:#9a45b0;
+  --sage:#f4e9f9; --sage-2:#faf4fd;
+  --clay:#b4552d; --clay-bg:#fbf2ea; --clay-line:rgba(180,85,45,.22);
+  --grade:#0e9f6a; --grade-ink:#0a7a50; --grade-bg:#effaf5; --grade-line:rgba(14,159,106,.2);
+  --bad:#c9412f; --bad-bg:#fdf0ed; --bad-line:rgba(201,65,47,.22);
+  --kakao:#fee500; --kakao-ink:#191600;
+  --hair:rgba(30,24,20,.08); --hair-2:rgba(30,24,20,.14); --hair-3:rgba(30,24,20,.22);
+  --shadow:0 1px 2px rgba(30,20,12,.04), 0 16px 36px -20px rgba(48,30,16,.26);
+  --f-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --f-serif:"Baegoat Serif","Noto Serif KR","Noto Serif CJK KR","AppleMyungjo",Batang,Georgia,serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh; color:var(--ink); font-family:var(--f-sans); font-size:15px; line-height:1.5;
+  letter-spacing:-.02em; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(120% 46% at 50% -12%, #fffefc 0%, rgba(255,254,252,0) 62%),
+    linear-gradient(180deg,#fbf8f4 0%,#f8f4ee 100%);
+  background-attachment:fixed;
+}
+button{font-family:var(--f-sans);color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.wrap{
+  max-width:430px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column;
+  padding:calc(16px + env(safe-area-inset-top)) 22px calc(14px + env(safe-area-inset-bottom));
+}
+.view{display:flex; flex-direction:column; flex:1; min-height:0; animation:viewIn .4s cubic-bezier(.2,.75,.25,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:riseIn .62s cubic-bezier(.2,.8,.25,1) both; animation-delay:var(--d,0ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hintIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ── 공통 헤더 ── */
+.top{display:flex; align-items:center; justify-content:space-between; height:34px; flex:none}
+.brand{display:flex; align-items:center; flex:none; height:34px}
+.brand-logo{display:block; height:27px; width:auto}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; color:var(--ink-3);
+  background:rgba(255,253,250,.6); border:1px solid var(--hair-2); padding:5px 10px; border-radius:999px;
+  letter-spacing:.02em; white-space:nowrap;
+}
+.badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px rgba(122,42,140,.12)}
+
+/* ── 공통 요소 ── */
+.eyebrow{margin:22px 0 0; font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--accent); flex:none}
+.hero-h1{margin:10px 0 0; font-family:var(--f-serif); font-weight:800; font-size:28px; line-height:1.26; letter-spacing:-.038em; color:var(--ink); flex:none}
+.hero-h1 .em{color:var(--accent); display:inline-block}
+.sub{margin:9px 0 0; font-size:13px; line-height:1.58; font-weight:500; color:var(--ink-3); letter-spacing:-.018em; flex:none}
+.sub b{color:var(--ink); font-weight:800}
+.mini-pill{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:800; color:var(--accent-ink); letter-spacing:.08em}
+.mini-pill::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+.dur{font-size:10.5px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.01em}
+
+/* ── INTRO ── */
+.teaser{margin-top:16px; background:var(--paper); border:1px solid var(--hair); border-radius:20px; padding:14px 14px 15px; box-shadow:var(--shadow); flex:none}
+.teaser-cap{display:flex; align-items:center; justify-content:space-between}
+.teaser-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+.tchip{display:inline-flex; align-items:center; gap:5px; height:38px; padding:0 12px; border-radius:11px; border:1.5px solid rgba(122,42,140,.22); background:var(--sage-2); font-family:var(--f-serif); font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; white-space:nowrap}
+.tchip i{font-style:normal; font-family:var(--f-mono); font-size:11px; font-weight:700; color:var(--accent); letter-spacing:.02em; border-bottom:2px dashed rgba(122,42,140,.35); padding:0 1px 1px; line-height:1.15}
+.teaser-note{margin:10px 0 0; font-size:10.5px; font-weight:600; color:var(--faint); letter-spacing:-.005em}
+.intro-facts{display:flex; gap:7px; margin-top:14px; flex:none}
+.fact{flex:1; background:rgba(255,253,250,.78); border:1px solid var(--hair); border-radius:14px; padding:9px 6px 8px; text-align:center}
+.fact b{display:block; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.03em}
+.fact span{display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:.01em}
+
+/* ── 공통 CTA ── */
+.foot{margin-top:auto; padding-top:14px; flex:none}
+.cta{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:58px; padding:0 16px;
+  border:0; border-radius:18px; cursor:pointer; font-size:16.5px; font-weight:800; letter-spacing:-.025em; color:#fffdf8; line-height:1.15;
+  background:linear-gradient(180deg,#9a45b0 0%,#7a2a8c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 28px -16px rgba(90,30,107,.7);
+  transition:transform .14s ease, box-shadow .14s ease, background .2s ease;
+  -webkit-appearance:none; appearance:none; touch-action:manipulation;
+}
+.cta:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 16px -12px rgba(90,30,107,.6)}
+.cta .arr{font-size:18px; font-weight:600; transform:translateY(-1px)}
+.cta-note{margin:9px 0 0; text-align:center; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
+.ghost-link{border:0; background:none; padding:3px 8px; border-radius:8px; cursor:pointer; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em; text-decoration:underline; text-decoration-color:rgba(135,125,115,.42); text-underline-offset:3px; -webkit-appearance:none; appearance:none}
+
+/* ── QUIZ ── */
+.pq{display:flex; align-items:center; gap:10px; height:24px; margin-top:12px; flex:none}
+.pbar{flex:1; height:6px; border-radius:99px; background:rgba(122,42,140,.12); overflow:hidden}
+.pbar i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#9a45b0 0%,#7a2a8c 100%); transition:width .35s cubic-bezier(.2,.75,.25,1)}
+.qcount{flex:none; font-size:11.5px; font-weight:800; color:var(--accent-ink); font-variant-numeric:tabular-nums; letter-spacing:.02em; min-width:30px; text-align:right}
+
+.q-card{margin-top:11px; background:var(--paper); border:1px solid var(--hair); border-radius:18px; padding:14px 16px 14px; box-shadow:var(--shadow); flex:none}
+.q-head{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.q-tag{font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:-.005em; white-space:nowrap}
+.q-situ{margin:9px 0 0; font-family:var(--f-serif); font-weight:800; font-size:19px; line-height:1.42; letter-spacing:-.03em; color:var(--ink)}
+.q-ask{margin:9px 0 0; padding-top:9px; border-top:1px dashed var(--hair); font-size:12px; font-weight:700; color:var(--ink-3); letter-spacing:-.015em; line-height:1.4}
+
+.opts{display:flex; flex-direction:column; gap:9px; margin-top:12px; flex:none}
+.vopt{
+  display:flex; align-items:center; gap:11px; width:100%; text-align:left; cursor:pointer;
+  background:var(--paper); border:1.5px solid var(--hair-2); border-radius:16px; padding:12px 13px 12px 12px; min-height:54px;
+  box-shadow:0 1px 2px rgba(30,20,12,.03), 0 8px 18px -16px rgba(48,30,16,.3);
+  transition:transform .12s ease, border-color .16s ease, background .16s ease, opacity .16s ease;
+  -webkit-appearance:none; appearance:none; touch-action:manipulation;
+}
+.vopt:active{transform:scale(.985)}
+.vopt:disabled{cursor:default}
+.vlex{flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:11.5px; font-weight:800; color:var(--accent-ink); background:var(--sage); letter-spacing:0}
+.vtxt{flex:1; min-width:0; font-family:var(--f-serif); font-size:16.5px; font-weight:800; color:var(--ink); letter-spacing:-.022em; line-height:1.32}
+.vico{flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:800; color:#fffdf8; opacity:0}
+.vopt.is-correct{border-color:rgba(14,159,106,.55); background:var(--grade-bg); box-shadow:0 0 0 3px rgba(14,159,106,.1), 0 10px 22px -18px rgba(10,122,80,.45)}
+.vopt.is-correct .vlex{background:var(--grade); color:#fffdf8}
+.vopt.is-correct .vico{opacity:1; background:var(--grade)}
+.vopt.is-wrong{border-color:rgba(201,65,47,.55); background:var(--bad-bg); box-shadow:0 0 0 3px rgba(201,65,47,.1)}
+.vopt.is-wrong .vlex{background:var(--bad); color:#fffdf8}
+.vopt.is-wrong .vico{opacity:1; background:var(--bad)}
+.vopt.is-dim{opacity:.45}
+
+.vfb{margin-top:12px; border-radius:16px; padding:12px 14px 12px; border:1px solid transparent; flex:none; animation:hintIn .28s ease both}
+.vfb.is-ok{background:var(--grade-bg); border-color:var(--grade-line)}
+.vfb.is-bad{background:var(--clay-bg); border-color:var(--clay-line)}
+.vfb-top{display:flex; align-items:center; gap:9px}
+.vfb-mark{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:12.5px; font-weight:800; color:#fffdf8}
+.vfb.is-ok .vfb-mark{background:var(--grade)}
+.vfb.is-bad .vfb-mark{background:var(--clay)}
+.vfb-title{flex:1; min-width:0}
+.vfb-title b{display:block; font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.32}
+.vfb-title span{display:block; margin-top:1px; font-size:11px; font-weight:700; color:var(--accent-ink); letter-spacing:-.01em}
+.vfb.is-bad .vfb-title span{color:#8a4a28}
+.vfb-next{flex:none; height:28px; padding:0 10px; border-radius:999px; border:1px solid var(--hair-2); background:rgba(255,253,250,.82); font-size:10.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em; cursor:pointer; white-space:nowrap; -webkit-appearance:none; appearance:none}
+.vfb-ex{margin:8px 0 0; font-size:12px; font-weight:700; color:var(--ink); letter-spacing:-.015em; line-height:1.45}
+.vfb-ex em{font-style:normal; display:inline-block; margin-right:5px; padding:1px 6px; border-radius:6px; background:rgba(255,255,255,.72); border:1px solid var(--hair); font-size:9.5px; font-weight:800; color:var(--muted); vertical-align:1px}
+.vfb-ex b{font-family:var(--f-serif); font-size:13px; font-weight:800; letter-spacing:-.02em}
+.vfb-ex span{display:block; font-weight:500; color:var(--muted); font-size:11px; margin-top:1px}
+.vfb-note{margin:7px 0 0; font-size:11.5px; font-weight:500; color:var(--ink-2); letter-spacing:-.015em; line-height:1.5}
+
+/* ── RESULT ── */
+.res-head{margin-top:14px; flex:none}
+.r-eyebrow{margin:0; font-size:11.5px; font-weight:800; letter-spacing:.12em; color:var(--accent)}
+.score-line{display:flex; align-items:center; gap:12px; margin-top:7px; flex-wrap:wrap}
+.score-num{display:flex; align-items:baseline; gap:3px; flex:none; line-height:1}
+.score-num .big{font-family:var(--f-serif); font-size:50px; font-weight:800; color:var(--accent); letter-spacing:-.05em; font-variant-numeric:tabular-nums}
+.score-num small{font-family:var(--f-serif); font-size:19px; font-weight:800; color:var(--muted); letter-spacing:-.02em}
+.score-info{flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:6px}
+.res-count{font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.025em; line-height:1.2}
+.level-pill{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:999px; background:var(--accent); color:#fffdf8; font-size:11.5px; font-weight:800; letter-spacing:-.015em; box-shadow:0 8px 16px -9px rgba(90,30,107,.7); white-space:nowrap}
+.res-sub{margin:8px 0 0; font-size:12px; font-weight:500; color:var(--ink-3); letter-spacing:-.012em; line-height:1.5}
+
+.wrong-card{margin-top:12px; border-radius:18px; border:1px solid var(--hair); background:var(--paper); padding:12px 13px 13px; box-shadow:var(--shadow); flex:none}
+.wc-head{display:flex; align-items:center; justify-content:space-between; padding:0 1px}
+.wr-list{margin-top:9px; display:flex; flex-direction:column; gap:8px}
+.wr-row{padding:10px 12px 10px; border-radius:13px; background:var(--paper-2); border:1px solid var(--hair)}
+.wr-top{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.wr-top b{font-family:var(--f-serif); font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.wr-mean{font-size:11px; font-weight:700; color:var(--accent-ink); letter-spacing:-.01em}
+.wr-ex{margin:5px 0 0; font-size:11.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.01em; line-height:1.45}
+.wr-ex em{font-style:normal; font-weight:500; color:var(--muted)}
+.wr-pick{margin:4px 0 0; font-size:10.5px; font-weight:600; color:var(--bad); letter-spacing:-.005em}
+.wr-perfect{display:flex; align-items:center; gap:10px; margin-top:9px; padding:11px 12px; border-radius:13px; background:var(--grade-bg); border:1px solid var(--grade-line)}
+.wr-ok{flex:none; width:26px; height:26px; border-radius:50%; background:var(--grade); color:#fffdf8; display:grid; place-items:center; font-size:12px; font-weight:800}
+.wr-perfect b{display:block; font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.wr-perfect div span{display:block; margin-top:1px; font-size:11px; font-weight:500; color:var(--ink-2)}
+
+/* 블러 잠금 1개 */
+.lock-card{margin-top:12px; flex:none; border-radius:18px; border:1px solid var(--hair); background:var(--paper); box-shadow:var(--shadow); overflow:hidden}
+.lock-head{display:flex; align-items:center; gap:6px; padding:11px 13px; border-bottom:1px solid rgba(122,42,140,.1); background:linear-gradient(180deg, rgba(250,244,253,.72) 0%, rgba(255,253,250,0) 100%)}
+.lock-tag{display:inline-flex; align-items:flex-start; gap:5px; font-size:11px; font-weight:800; color:var(--accent-ink); letter-spacing:-.015em; line-height:1.35}
+.lock-tag svg{flex:none; display:block; margin-top:2px; color:var(--accent)}
+.lock-tag em{font-style:normal; font-weight:700; color:var(--muted)}
+.lock-body{position:relative; padding:12px 13px 14px}
+.lock-blur{filter:blur(3.6px); opacity:.62; pointer-events:none; user-select:none; -webkit-user-select:none}
+.lk-block + .lk-block{margin-top:12px; padding-top:11px; border-top:1px dashed rgba(30,24,20,.12)}
+.lk-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.lk-t{font-size:12.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
+.lk-badge{font-size:10.5px; font-weight:800; color:var(--accent-ink); background:var(--sage-2); border:1px solid rgba(122,42,140,.16); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.lk-sub{margin:5px 0 0; font-size:11px; font-weight:500; color:var(--muted); line-height:1.5}
+.lk-sub b{color:var(--ink-2); font-weight:800}
+.lk-list{margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
+.lk-list li{display:flex; align-items:baseline; gap:7px; line-height:1.4}
+.lk-num{flex:none; font-family:var(--f-mono); font-size:9.5px; font-weight:700; color:var(--accent); opacity:.85}
+.lk-en{font-family:var(--f-serif); font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.lk-kr{font-size:10.5px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
+.lk-more{margin:8px 0 0; font-size:10px; font-weight:700; color:var(--accent-ink); letter-spacing:.01em; text-align:right}
+.lock-frost{position:absolute; inset:0; pointer-events:none; background:radial-gradient(120% 88% at 50% 48%, rgba(255,253,250,0) 28%, rgba(255,253,250,.8) 100%)}
+.lock-cover{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:0 14px; pointer-events:none}
+.lock-msg{display:flex; flex-direction:column; align-items:center; text-align:center; padding:12px 15px 11px; border-radius:16px; background:rgba(255,255,255,.92); border:1px solid #e9dff0; -webkit-backdrop-filter:blur(12px) saturate(1.12); backdrop-filter:blur(12px) saturate(1.12); box-shadow:0 18px 34px -22px rgba(72,36,96,.42), inset 0 1px 0 rgba(255,255,255,.92); max-width:282px}
+.lock-msg b{display:flex; align-items:flex-start; gap:7px; text-align:left; font-family:var(--f-serif); font-size:14.5px; font-weight:800; line-height:1.38; letter-spacing:-.03em; color:var(--ink)}
+.lock-round{flex:none; width:21px; height:21px; margin-top:1px; border-radius:50%; display:grid; place-items:center; color:#fffdf8; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); box-shadow:0 4px 10px -5px rgba(122,42,140,.65)}
+.lock-round svg{display:block}
+.lock-msg > span{display:block; margin-top:5px; font-size:11px; font-weight:500; color:var(--ink-3); letter-spacing:-.012em; line-height:1.45}
+
+.tools-row{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:13px; flex:none}
+.tool-btn{display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 13px; border-radius:999px; border:1px solid var(--hair-2); background:rgba(255,253,250,.82); font-size:11.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.015em; cursor:pointer; -webkit-appearance:none; appearance:none; white-space:nowrap}
+.tool-btn:active{transform:scale(.97)}
+
+/* 결과 하단 CTA */
+.kakao-btn{
+  display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:58px; padding:0 16px;
+  background:linear-gradient(180deg,#ffe933 0%,#fee500 100%); color:#191600; border-radius:18px; border:1px solid rgba(0,0,0,.06);
+  font-size:16.5px; font-weight:800; letter-spacing:-.028em; text-decoration:none; line-height:1.15;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 12px 22px -14px rgba(150,112,0,.42), 0 2px 4px rgba(30,24,12,.05);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.kakao-btn svg{flex:none; display:block}
+.kakao-btn:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 12px -10px rgba(150,112,0,.4), 0 1px 2px rgba(30,24,12,.05)}
+.kakao-btn .cta-arr{display:none}
+.kakao-btn.is-baegoat{
+  background:linear-gradient(180deg,#9640aa 0%,#7a2a8c 58%,#581a68 100%); color:#fffdf8; border-color:rgba(70,22,84,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 24px -14px rgba(90,30,107,.62), 0 2px 4px rgba(40,16,52,.1);
+}
+.kakao-btn.is-baegoat .kakao-ic{display:none}
+.kakao-btn.is-baegoat .cta-arr{display:inline-block}
+.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 7px 14px -10px rgba(90,30,107,.55), 0 1px 2px rgba(40,16,52,.1)}
+.result-foot{position:sticky; bottom:0; z-index:20; margin-top:12px; padding:12px 0 calc(8px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(248,244,238,0) 0%, rgba(248,244,238,.95) 26%, #f8f4ee 100%)}
+.direct-row{display:flex; align-items:center; justify-content:center; gap:5px; margin:8px 0 0; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em; white-space:nowrap}
+.direct-row a{display:inline-flex; align-items:center; gap:2px; padding:3px 0; font-size:10.5px; font-weight:700; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(135,125,115,.4); text-underline-offset:2.5px; letter-spacing:-.005em}
+.direct-row .sep{color:var(--hair-3); font-weight:800}
+
+/* 토스트 */
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%,14px); max-width:calc(100vw - 40px); background:rgba(28,22,20,.94); color:#fffdf8; font-size:12.5px; font-weight:700; padding:11px 16px; border-radius:99px; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; z-index:60; text-align:center; letter-spacing:-.015em}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+@media (max-height:740px){
+  .wrap{padding-top:calc(12px + env(safe-area-inset-top)); padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .eyebrow{margin-top:16px}
+  .hero-h1{font-size:26px; margin-top:8px}
+  .sub{font-size:12.5px; margin-top:7px}
+  .teaser{margin-top:12px; padding:12px 13px 13px}
+  .intro-facts{margin-top:11px}
+  .q-situ{font-size:18px}
+  .vopt{min-height:50px; padding:10px 12px}
+  .kakao-btn{min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ VIEW 1 · INTRO ══════════ -->
+  <section class="view" id="v-intro" aria-label="30초 단어 시험">
+    <header class="top rise" style="--d:0ms">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">30초 단어 시험</span>
+    </header>
+
+    <p class="eyebrow rise" style="--d:50ms">배곳 · 스피킹 단어 퀴즈</p>
+    <h1 class="hero-h1 rise" style="--d:90ms">아는 줄 알았는데<br><span class="em">입에서 안 나오는 단어,</span><br>30초 퀴즈</h1>
+    <p class="sub rise" style="--d:140ms">교과서 뜻 말고, <b>실제 말할 때 헷갈리는 표현 5개</b>만 모았어요. 고르면 바로 O/X와 예문 해설이 나와요.</p>
+
+    <div class="teaser rise" style="--d:180ms" aria-hidden="true">
+      <div class="teaser-cap">
+        <span class="mini-pill">오늘 나오는 표현 5개</span>
+        <span class="dur">탭 즉시 O/X</span>
+      </div>
+      <div class="teaser-chips">
+        <span class="tchip">make <i>____</i></span>
+        <span class="tchip">I'm <i>____</i></span>
+        <span class="tchip">figure <i>____</i></span>
+        <span class="tchip">grab <i>a ____</i></span>
+        <span class="tchip">no <i>____</i></span>
+      </div>
+      <p class="teaser-note">빈칸에 들어갈 말, 입에서 바로 나오나요?</p>
+    </div>
+
+    <div class="intro-facts rise" style="--d:220ms">
+      <div class="fact"><b>5문항</b><span>짧은 상황 퀴즈</span></div>
+      <div class="fact"><b>30초</b><span>탭으로 쓱쓱</span></div>
+      <div class="fact"><b>즉시 해설</b><span>O/X + 예문 한 줄</span></div>
+    </div>
+
+    <div class="foot rise" style="--d:260ms">
+      <button class="cta" id="startBtn" type="button">30초 단어 퀴즈 시작하기 <span class="arr" aria-hidden="true">→</span></button>
+      <p class="cta-note">가입 없이 바로 · 틀린 표현은 결과에서 복습</p>
+    </div>
+  </section>
+
+  <!-- ══════════ VIEW 2 · QUIZ ══════════ -->
+  <section class="view" id="v-quiz" aria-label="단어 퀴즈" hidden>
+    <header class="top">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">30초 단어 시험</span>
+    </header>
+
+    <div class="pq">
+      <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
+      <span class="qcount" id="qcount">1 / 5</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head">
+        <span class="mini-pill" id="qCat">Q1</span>
+        <span class="q-tag">상황으로 고르기</span>
+      </div>
+      <p class="q-situ" id="qSitu"></p>
+      <p class="q-ask" id="qAsk">이때 가장 자연스러운 말은?</p>
+    </div>
+
+    <div class="opts" id="opts" role="group" aria-labelledby="qSitu"></div>
+
+    <div class="vfb" id="vfb" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <!-- ══════════ VIEW 3 · RESULT ══════════ -->
+  <section class="view" id="v-result" aria-label="단어 시험 결과" hidden>
+    <header class="top">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">단어 시험 결과</span>
+    </header>
+
+    <div class="res-head">
+      <p class="r-eyebrow">30초 단어 시험 · 결과</p>
+      <div class="score-line">
+        <div class="score-num" aria-hidden="true"><span class="big" id="vScore">0</span><small>/ 5</small></div>
+        <div class="score-info">
+          <span class="res-count" id="vScoreLine">5개 중 0개 정답</span>
+          <span class="level-pill" id="vLevel">기초부터 가볍게!</span>
+        </div>
+      </div>
+      <p class="res-sub" id="vLevelSub"></p>
+    </div>
+
+    <div class="wrong-card">
+      <div class="wc-head">
+        <span class="mini-pill">틀린 표현 복습</span>
+        <span class="dur" id="wCount">0개</span>
+      </div>
+      <div class="wr-list" id="wrongList"></div>
+    </div>
+
+    <!-- 블러 잠금 1개: 취약 어휘 유형 + 핵심 표현 50선 -->
+    <div class="lock-card" aria-label="취약 어휘 유형과 핵심 표현 50선 잠금">
+      <div class="lock-head">
+        <span class="lock-tag">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <span>내 취약 어휘 유형 + 꼭 외워야 할 핵심 표현 50선 <em>(잠금)</em></span>
+        </span>
+      </div>
+      <div class="lock-body">
+        <div class="lock-blur" aria-hidden="true">
+          <div class="lk-block">
+            <div class="lk-row"><span class="lk-t">내 취약 어휘 유형</span><span class="lk-badge" id="lkWeak">구동사 (2문항 중 1개 틀림)</span></div>
+            <p class="lk-sub"><b>처방:</b> <span id="lkPresc">동사와 전치사를 한 덩어리로 묶어 소리 내어 익혀요. figure out · grab · pick up.</span></p>
+          </div>
+          <div class="lk-block">
+            <div class="lk-row"><span class="lk-t">꼭 외워야 할 핵심 표현 50선</span><span class="lk-badge">50선</span></div>
+            <ol class="lk-list">
+              <li><span class="lk-num">01</span><span class="lk-en">I'm on it.</span><span class="lk-kr">바로 할게요.</span></li>
+              <li><span class="lk-num">02</span><span class="lk-en">That rings a bell.</span><span class="lk-kr">들어본 것 같아요.</span></li>
+              <li><span class="lk-num">03</span><span class="lk-en">Hang in there.</span><span class="lk-kr">조금만 힘내요.</span></li>
+              <li><span class="lk-num">04</span><span class="lk-en">It's up to you.</span><span class="lk-kr">네가 정해.</span></li>
+            </ol>
+            <p class="lk-more">…외 46개</p>
+          </div>
+        </div>
+        <div class="lock-frost" aria-hidden="true"></div>
+        <div class="lock-cover">
+          <div class="lock-msg">
+            <b>
+              <span class="lock-round" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+              <span id="lockHook">내 취약 어휘 유형 + 핵심 표현 50선, 카톡으로 무료 받기</span>
+            </b>
+            <span id="lockSub">카톡 첫 미션에서 50선 전체를 열어 드려요</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <button class="tool-btn" id="copyBtn" type="button">결과 링크 복사</button>
+      <button class="tool-btn" id="retryBtn" type="button">↺ 다시 해보기</button>
+    </div>
+
+    <div class="foot result-foot" id="resultFoot">
+      <a class="kakao-btn is-kakao" id="primaryCta" href="https://pf.kakao.com/_xeyxjWX/friend" target="_blank" rel="noopener">
+        <svg class="kakao-ic" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
+        <span class="cta-label">카톡으로 핵심 표현 50선 무료 받기</span>
+        <span class="cta-arr" aria-hidden="true">→</span>
+      </a>
+      <p class="direct-row">
+        <a id="secondaryCta" href="https://baegoat.com/kr" target="_blank" rel="noopener"><span class="cta-label">배곳 강의 둘러보기</span> <span aria-hidden="true">→</span></a>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>점수는 이 기기에서만 계산돼요</span>
+      </p>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function setHidden(el, h){ if(!el) return; if(h) el.setAttribute('hidden', ''); else el.removeAttribute('hidden'); }
+  function escapeHTML(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function escapeAttr(s){ return escapeHTML(s).replace(/'/g, '&#39;'); }
+
+  /* ── 토스트 ── */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2100);
+  }
+
+  /* ── 도착지 A/B 스위치 (?cta=kakao 기본 | ?cta=join) + UTM 8종 패스스루 ── */
+  var KAKAO_URL = 'https://pf.kakao.com/_xeyxjWX/friend';
+  var BAEGOAT_URL = 'https://baegoat.com/kr';
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'baegoat', 'fbclid', 'gclid'];
+  var pageParams = new URLSearchParams(location.search);
+  function withTracking(base){
+    try{
+      var out = new URL(base);
+      TRACK_KEYS.forEach(function(k){ var v = pageParams.get(k); if(v) out.searchParams.set(k, v); });
+      return out.toString();
+    }catch(e){ return base; }
+  }
+  var CTA_VARIANT = pageParams.get('cta') === 'join' ? {
+    /* B안 — 배곳 직행 */
+    key: 'join', primaryClass: 'is-baegoat',
+    primaryUrl: BAEGOAT_URL, secondaryUrl: KAKAO_URL,
+    primary: '배곳에서 회화 강의 보기',
+    secondary: '카톡으로 50선 받기',
+    lockHook: '내 취약 어휘 유형 + 핵심 표현 50선, 배곳에서 이어서 보기',
+    lockSub: '배곳 강의에서 실제 말하기 표현을 이어서 배워요'
+  } : {
+    /* A안(기본) — 카카오톡 채널 직행 */
+    key: 'kakao', primaryClass: 'is-kakao',
+    primaryUrl: KAKAO_URL, secondaryUrl: BAEGOAT_URL,
+    primary: '카톡으로 핵심 표현 50선 무료 받기',
+    secondary: '배곳 강의 둘러보기',
+    lockHook: '내 취약 어휘 유형 + 핵심 표현 50선, 카톡으로 무료 받기',
+    lockSub: '카톡 첫 미션에서 50선 전체를 열어 드려요'
+  };
+  (function initCtaVariant(){
+    document.documentElement.setAttribute('data-cta', CTA_VARIANT.key);
+    var p = $('#primaryCta'), s = $('#secondaryCta');
+    if(p){
+      p.href = withTracking(CTA_VARIANT.primaryUrl);
+      p.classList.remove('is-kakao', 'is-baegoat');
+      p.classList.add(CTA_VARIANT.primaryClass);
+      var lp = $('.cta-label', p); if(lp) lp.textContent = CTA_VARIANT.primary;
+    }
+    if(s){
+      s.href = withTracking(CTA_VARIANT.secondaryUrl);
+      var ls2 = $('.cta-label', s); if(ls2) ls2.textContent = CTA_VARIANT.secondary;
+    }
+    var lh = $('#lockHook'); if(lh) lh.textContent = CTA_VARIANT.lockHook;
+    var ls = $('#lockSub'); if(ls) ls.textContent = CTA_VARIANT.lockSub;
+  })();
+
+  /* ── 문제 데이터 (실제 말하기에서 헷갈리는 표현 5개) ── */
+  var VQ = [
+    {
+      cat: '관용 표현',
+      situ: '회의에서 동료 설명을 다 듣고, “아, 그거 말이 되네요!”라고 맞장구칠 때',
+      ask: '이때 가장 자연스러운 말은?',
+      options: ['That makes sense.', "That's so sensible.", 'That makes meaning.', "I'm sensing that."],
+      answer: 0,
+      word: 'make sense',
+      meaning: '말이 되다 · 이해된다',
+      example: 'Oh, that makes sense now.',
+      exampleKr: '아, 이제 말이 되네요.',
+      explain: 'make sense가 ‘말이 되다·이해된다’는 뜻이에요. sensible은 ‘분별 있는’이라는 다른 단어예요.'
+    },
+    {
+      cat: '사양·형용사 표현',
+      situ: '친구가 “한 조각 더 먹을래?”라고 묻는데, 배가 불러 사양할 때',
+      ask: '이때 가장 자연스러운 말은?',
+      options: ["I'm fine, thank you.", "I'm good, thanks.", "I'm enough, thanks.", "I've had good."],
+      answer: 1,
+      word: "I'm good",
+      meaning: '됐어요 · 괜찮아요 (가벼운 사양)',
+      example: "I'm good, thanks. Maybe later.",
+      exampleKr: '아냐, 괜찮아. 나중에 먹을게.',
+      explain: '가벼운 사양은 I’m good, thanks.가 자연스러워요. I’m fine, thank you.는 안부 인사처럼 들려요.'
+    },
+    {
+      cat: '구동사',
+      situ: '복잡했던 문제를 드디어 해결하고 “알아냈어!”라고 외칠 때',
+      ask: '이때 가장 자연스러운 말은?',
+      options: ['I found it out.', 'I looked it out.', 'I turned it out.', 'I figured it out.'],
+      answer: 3,
+      word: 'figure out',
+      meaning: '알아내다 · 해결하다',
+      example: 'I finally figured it out.',
+      exampleKr: '드디어 알아냈어.',
+      explain: 'figure out은 머리를 써서 ‘알아내다·해결하다’. find out은 사실을 ‘알게 되다’에 가까워요.'
+    },
+    {
+      cat: '구동사',
+      situ: '친구에게 가볍게 “커피 한 잔 하자”라고 제안할 때',
+      ask: '이때 가장 자연스러운 말은?',
+      options: ["Let's catch a coffee.", "Let's take a coffee.", "Let's grab a coffee.", "Let's eat a coffee."],
+      answer: 2,
+      word: 'grab a coffee',
+      meaning: '커피 한 잔 하자 (가벼운 초대)',
+      example: "Let's grab a coffee after work.",
+      exampleKr: '퇴근하고 커피 한 잔 하자.',
+      explain: 'grab a coffee는 ‘커피 한 잔 뽑아 마시자’라는 가벼운 초대예요. take a coffee는 커피를 ‘가져가다’에 가까워요.'
+    },
+    {
+      cat: '상황·배려 표현',
+      situ: '거래처에 자료를 보내며 “천천히 하셔도 돼요”라고 배려할 때',
+      ask: '이때 가장 자연스러운 말은?',
+      options: ['No hurry up.', 'No time to rush.', "Don't hurry me.", 'No rush.'],
+      answer: 3,
+      word: 'no rush',
+      meaning: '서두르지 않으셔도 돼요',
+      example: 'No rush — just send it by Friday.',
+      exampleKr: '천천히 하세요, 금요일까지 보내 주시면 돼요.',
+      explain: 'No rush.는 ‘서두르지 않으셔도 돼요’라는 배려 표현이에요. 메일·카톡에서 정말 자주 써요.'
+    }
+  ];
+  var TOTAL = VQ.length;
+
+  var PRESC = {
+    '관용 표현': 'make sense처럼 직역이 안 되는 표현은 통째로 외워요. 머리로 뜻을 조립하지 말고 덩어리로!',
+    '사양·형용사 표현': 'I’m good처럼 짧게 사양하는 표현은 상황째로 익혀요. 교과서 문장 말고 짧게!',
+    '구동사': 'figure out · grab처럼 동사와 전치사를 한 덩어리로 묶어 소리 내어 익혀요.',
+    '상황·배려 표현': 'No rush처럼 상대를 배려하는 한마디는 메일·카톡에서 통째로 써 봐요.',
+    'default': '오늘 나온 5개 표현을 소리 내어 세 번씩 말해 보면 감각이 유지돼요.'
+  };
+
+  var vi = 0, vLocked = false, vTimer = null, vAnswers = [];
+
+  function showView(name){
+    setHidden($('#v-intro'), name !== 'intro');
+    setHidden($('#v-quiz'), name !== 'quiz');
+    setHidden($('#v-result'), name !== 'result');
+    window.scrollTo(0, 0);
+  }
+
+  function levelOf(score){
+    if(score === 5) return { label: '원어민 감각', sub: '실제 말하기 표현을 정확히 짚었어요. 이 감각 그대로 가요!' };
+    if(score >= 3) return { label: '조금만 다듬으면 술술', sub: '거의 다 왔어요. 틀린 표현만 잡으면 바로 술술 나와요.' };
+    return { label: '기초부터 가볍게!', sub: '자주 쓰는 표현부터 하나씩 입에 붙여 봐요.' };
+  }
+
+  function startVocab(){
+    vi = 0; vAnswers = [];
+    showView('quiz');
+    loadVocab();
+  }
+
+  function loadVocab(){
+    clearTimeout(vTimer); vTimer = null; vLocked = false;
+    var q = VQ[vi];
+    $('#qcount').textContent = (vi + 1) + ' / ' + TOTAL;
+    $('#pbarFill').style.width = Math.round(((vi + 1) / TOTAL) * 100) + '%';
+    $('#qCat').textContent = 'Q' + (vi + 1) + ' · ' + q.cat;
+    $('#qSitu').textContent = q.situ;
+    $('#qAsk').textContent = q.ask;
+    var fb = $('#vfb'); fb.hidden = true; fb.className = 'vfb'; fb.innerHTML = '';
+    var letters = ['A', 'B', 'C', 'D'];
+    $('#opts').innerHTML = q.options.map(function(o, i){
+      return '<button type="button" class="vopt" data-i="' + i + '" aria-label="' + letters[i] + '. ' + escapeAttr(o) + '">' +
+        '<span class="vlex" aria-hidden="true">' + letters[i] + '</span>' +
+        '<span class="vtxt">' + escapeHTML(o) + '</span>' +
+        '<span class="vico" aria-hidden="true"></span></button>';
+    }).join('');
+  }
+
+  function showVfb(q, ok){
+    var fb = $('#vfb');
+    fb.className = 'vfb ' + (ok ? 'is-ok' : 'is-bad');
+    var title = ok ? '정답!' : '아쉬워요! 정답은 ' + escapeHTML(q.options[q.answer]);
+    fb.innerHTML =
+      '<div class="vfb-top">' +
+        '<span class="vfb-mark" aria-hidden="true">' + (ok ? 'O' : 'X') + '</span>' +
+        '<div class="vfb-title"><b>' + title + '</b><span>' + escapeHTML(q.word) + ' · ' + escapeHTML(q.meaning) + '</span></div>' +
+        '<button type="button" class="vfb-next" id="vNext">' + (vi === TOTAL - 1 ? '결과 보기 →' : '다음 →') + '</button>' +
+      '</div>' +
+      '<p class="vfb-ex"><em>예문</em> <b>' + escapeHTML(q.example) + '</b><span>' + escapeHTML(q.exampleKr) + '</span></p>' +
+      '<p class="vfb-note">' + escapeHTML(q.explain) + '</p>';
+    fb.hidden = false;
+    var nb = $('#vNext');
+    if(nb) nb.addEventListener('click', function(){ clearTimeout(vTimer); vTimer = null; nextVocab(); });
+  }
+
+  function nextVocab(){
+    clearTimeout(vTimer); vTimer = null;
+    vi++;
+    if(vi >= TOTAL){ showVResult(); return; }
+    loadVocab();
+  }
+
+  function showVResult(){
+    var score = 0;
+    vAnswers.forEach(function(a){ if(a && a.correct) score++; });
+    $('#vScore').textContent = score;
+    $('#vScoreLine').textContent = TOTAL + '개 중 ' + score + '개 정답';
+    var lv = levelOf(score);
+    $('#vLevel').textContent = lv.label;
+    $('#vLevelSub').textContent = lv.sub;
+
+    var wrong = [];
+    vAnswers.forEach(function(a, i){ if(a && !a.correct) wrong.push(i); });
+    if(wrong.length === 0){
+      $('#wCount').textContent = '0개';
+      $('#wrongList').innerHTML = '<div class="wr-perfect"><span class="wr-ok" aria-hidden="true">✓</span><div><b>틀린 표현이 없어요!</b><span>' + TOTAL + '개 모두 첫 선택에 맞혔어요.</span></div></div>';
+    } else {
+      $('#wCount').textContent = wrong.length + '개';
+      $('#wrongList').innerHTML = wrong.map(function(i){
+        var q = VQ[i];
+        var pick = q.options[vAnswers[i].pick];
+        return '<div class="wr-row">' +
+          '<div class="wr-top"><b>' + escapeHTML(q.word) + '</b><span class="wr-mean">' + escapeHTML(q.meaning) + '</span></div>' +
+          '<p class="wr-ex">' + escapeHTML(q.example) + ' <em>' + escapeHTML(q.exampleKr) + '</em></p>' +
+          '<p class="wr-pick">내가 고른 답: ' + escapeHTML(pick) + '</p>' +
+        '</div>';
+      }).join('');
+    }
+
+    var catCount = {}, catWrong = {};
+    VQ.forEach(function(q){ catCount[q.cat] = (catCount[q.cat] || 0) + 1; });
+    wrong.forEach(function(i){ var c = VQ[i].cat; catWrong[c] = (catWrong[c] || 0) + 1; });
+    var weakCat = null, max = 0;
+    Object.keys(catWrong).forEach(function(c){ if(catWrong[c] > max){ max = catWrong[c]; weakCat = c; } });
+    $('#lkWeak').textContent = weakCat ? (weakCat + ' (' + catCount[weakCat] + '문항 중 ' + catWrong[weakCat] + '개 틀림)') : '취약 유형 없음 · 전 유형 안정';
+    $('#lkPresc').textContent = weakCat ? PRESC[weakCat] : PRESC['default'];
+
+    showView('result');
+  }
+
+  /* ── 이벤트 ── */
+  $('#startBtn').addEventListener('click', startVocab);
+  $('#retryBtn').addEventListener('click', startVocab);
+
+  $('#opts').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.vopt') : null;
+    if(!btn || vLocked) return;
+    var q = VQ[vi];
+    var pick = parseInt(btn.getAttribute('data-i'), 10);
+    if(isNaN(pick)) return;
+    vLocked = true;
+    var ok = pick === q.answer;
+    vAnswers[vi] = { pick: pick, correct: ok };
+    $$('.vopt', $('#opts')).forEach(function(b){
+      var i = parseInt(b.getAttribute('data-i'), 10);
+      b.disabled = true;
+      var ic = b.querySelector('.vico');
+      if(i === q.answer){ b.classList.add('is-correct'); if(ic) ic.textContent = '✓'; }
+      else if(i === pick){ b.classList.add('is-wrong'); if(ic) ic.textContent = '✗'; }
+      else { b.classList.add('is-dim'); }
+    });
+    showVfb(q, ok);
+    clearTimeout(vTimer);
+    vTimer = setTimeout(nextVocab, 2300);
+  });
+
+  /* ── 결과 링크 복사 ── */
+  function copyText(t){
+    function fallback(){
+      return new Promise(function(res, rej){
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          ok ? res() : rej(new Error('copy failed'));
+        }catch(e){ rej(e); }
+      });
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t).catch(fallback);
+    }
+    return fallback();
+  }
+  $('#copyBtn').addEventListener('click', function(){
+    var score = 0;
+    vAnswers.forEach(function(a){ if(a && a.correct) score++; });
+    var url;
+    try{
+      var u = new URL(location.href);
+      u.hash = '';
+      u.searchParams.set('r', 'vocab');
+      u.searchParams.set('s', score + '-' + TOTAL);
+      url = u.toString();
+    }catch(e){ url = location.href; }
+    copyText(url).then(function(){ toast('결과 링크를 복사했어요'); }, function(){ toast('주소창의 링크를 복사해 주세요'); });
+  });
+
+  showView('intro');
+})();
+</script>
+</body>
+</html>

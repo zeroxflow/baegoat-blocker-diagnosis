@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf8f4">
+<title>10초 어순 조립 · 머리엔 있는데 입에서 꼬이는 영어 | 배곳</title>
+<meta name="description" content="단어 칩을 순서대로 탭해서 영어 문장을 조립해 보세요. 3문항, 10초면 내 어순 약점 패턴을 알려드려요. 틀리면 바로 쉬운 어순 해설.">
+<link rel="icon" type="image/png" href="assets/baegoat-favicon.png">
+<link rel="apple-touch-icon" href="assets/baegoat-apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="배곳">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/order/">
+<meta property="og:title" content="머리엔 있는데 입에서 꼬이는 영어, 10초 어순 조립">
+<meta property="og:description" content="단어 칩을 탭해서 영어 어순을 맞춰 보세요. 3문항, 10초면 내 어순 약점 패턴이 보여요.">
+<meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/order/assets/baegoat-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="배곳 — 좋아하는 배움이 나의 실력으로">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="머리엔 있는데 입에서 꼬이는 영어, 10초 어순 조립">
+<meta name="twitter:description" content="단어 칩을 탭해서 영어 어순을 맞춰 보세요. 3문항, 10초면 내 어순 약점 패턴이 보여요.">
+<meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/order/assets/baegoat-og.png">
+<link rel="preload" href="assets/baegoat-logo.png" as="image">
+<link rel="preload" href="assets/serif-kr.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Baegoat Serif";src:url("assets/serif-kr.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --bg:#fbf8f4; --paper:#fffdfa; --paper-2:#f6f1e9;
+  --ink:#1c1614; --ink-2:#403733; --ink-3:#5f554e; --muted:#877d73; --faint:#aa9f94;
+  --accent:#7a2a8c; --accent-ink:#5c1e6e; --accent-2:#9a45b0;
+  --sage:#f4e9f9; --sage-2:#faf4fd;
+  --clay:#b4552d; --clay-bg:#fbf2ea; --clay-line:rgba(180,85,45,.22);
+  --grade:#0e9f6a; --grade-ink:#0a7a50; --grade-bg:#effaf5; --grade-line:rgba(14,159,106,.2);
+  --bad:#c9412f; --bad-bg:#fdf0ed; --bad-line:rgba(201,65,47,.22);
+  --kakao:#fee500; --kakao-ink:#191600;
+  --hair:rgba(30,24,20,.08); --hair-2:rgba(30,24,20,.14); --hair-3:rgba(30,24,20,.22);
+  --shadow:0 1px 2px rgba(30,20,12,.04), 0 16px 36px -20px rgba(48,30,16,.26);
+  --f-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --f-serif:"Baegoat Serif","Noto Serif KR","Noto Serif CJK KR","AppleMyungjo",Batang,Georgia,serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh; color:var(--ink); font-family:var(--f-sans); font-size:15px; line-height:1.5;
+  letter-spacing:-.02em; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(120% 46% at 50% -12%, #fffefc 0%, rgba(255,254,252,0) 62%),
+    linear-gradient(180deg,#fbf8f4 0%,#f8f4ee 100%);
+  background-attachment:fixed;
+}
+button{font-family:var(--f-sans);color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+.wrap{
+  max-width:430px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column;
+  padding:calc(16px + env(safe-area-inset-top)) 22px calc(14px + env(safe-area-inset-bottom));
+}
+.view{display:flex; flex-direction:column; flex:1; min-height:0; animation:viewIn .4s cubic-bezier(.2,.75,.25,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:riseIn .62s cubic-bezier(.2,.8,.25,1) both; animation-delay:var(--d,0ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes hintIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ── 공통 헤더 ── */
+.top{display:flex; align-items:center; justify-content:space-between; height:34px; flex:none}
+.brand{display:flex; align-items:center; flex:none; height:34px}
+.brand-logo{display:block; height:27px; width:auto}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; color:var(--ink-3);
+  background:rgba(255,253,250,.6); border:1px solid var(--hair-2); padding:5px 10px; border-radius:999px;
+  letter-spacing:.02em; white-space:nowrap;
+}
+.badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px rgba(122,42,140,.12)}
+
+/* ── 공통 요소 ── */
+.eyebrow{margin:22px 0 0; font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--accent); flex:none}
+.hero-h1{margin:10px 0 0; font-family:var(--f-serif); font-weight:800; font-size:28px; line-height:1.26; letter-spacing:-.038em; color:var(--ink); flex:none}
+.hero-h1 .em{color:var(--accent); display:inline-block}
+.sub{margin:9px 0 0; font-size:13px; line-height:1.58; font-weight:500; color:var(--ink-3); letter-spacing:-.018em; flex:none}
+.sub b{color:var(--ink); font-weight:800}
+.mini-pill{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:800; color:var(--accent-ink); letter-spacing:.08em}
+.mini-pill::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+.dur{font-size:10.5px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.01em}
+
+/* ── INTRO ── */
+.demo{margin-top:16px; background:var(--paper); border:1px solid var(--hair); border-radius:20px; padding:14px 14px 15px; box-shadow:var(--shadow); flex:none}
+.demo-cap{display:flex; align-items:center; justify-content:space-between}
+.demo-kr{margin:9px 0 0; font-family:var(--f-serif); font-size:15.5px; font-weight:800; color:var(--ink); letter-spacing:-.025em; line-height:1.4}
+.demo-tray{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; padding:10px; min-height:54px; border-radius:13px; border:1.5px dashed rgba(122,42,140,.3); background:var(--sage-2)}
+.demo-bank{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+.dchip{display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 11px; border-radius:10px; border:1.5px solid var(--hair-2); background:var(--paper); font-family:var(--f-serif); font-size:14px; font-weight:800; color:var(--ink); white-space:nowrap; letter-spacing:-.02em}
+.dchip.on{border-color:rgba(122,42,140,.42); background:#fff; color:var(--accent-ink); box-shadow:0 4px 10px -8px rgba(90,30,107,.5)}
+.dchip.ghost{border-style:dashed; border-color:rgba(122,42,140,.34); background:transparent; color:var(--accent-ink); opacity:.72; font-family:var(--f-sans); font-size:10.5px; font-weight:800; padding:0 9px; animation:ghostPulse 1.8s ease-in-out infinite}
+@keyframes ghostPulse{50%{opacity:.4}}
+.intro-facts{display:flex; gap:7px; margin-top:14px; flex:none}
+.fact{flex:1; background:rgba(255,253,250,.78); border:1px solid var(--hair); border-radius:14px; padding:9px 6px 8px; text-align:center}
+.fact b{display:block; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.03em}
+.fact span{display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:.01em}
+
+/* ── 공통 CTA ── */
+.foot{margin-top:auto; padding-top:14px; flex:none}
+.cta{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:58px; padding:0 16px;
+  border:0; border-radius:18px; cursor:pointer; font-size:16.5px; font-weight:800; letter-spacing:-.025em; color:#fffdf8; line-height:1.15;
+  background:linear-gradient(180deg,#9a45b0 0%,#7a2a8c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 16px 28px -16px rgba(90,30,107,.7);
+  transition:transform .14s ease, box-shadow .14s ease, background .2s ease;
+  -webkit-appearance:none; appearance:none; touch-action:manipulation;
+}
+.cta:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 16px -12px rgba(90,30,107,.6)}
+.cta .arr{font-size:18px; font-weight:600; transform:translateY(-1px)}
+.cta:disabled{background:linear-gradient(180deg,#d3cad5 0%,#bfb4c3 100%); box-shadow:none; color:#fff; opacity:.72; cursor:default; transform:none}
+.cta-note{margin:9px 0 0; text-align:center; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
+.ghost-link{border:0; background:none; padding:3px 8px; border-radius:8px; cursor:pointer; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:-.01em; text-decoration:underline; text-decoration-color:rgba(135,125,115,.42); text-underline-offset:3px; -webkit-appearance:none; appearance:none}
+.ghost-link:active{color:var(--ink-2)}
+
+/* ── QUIZ ── */
+.quiz-top{display:flex; align-items:center; gap:10px; height:24px; margin-top:12px; flex:none}
+.pbar{flex:1; height:6px; border-radius:99px; background:rgba(122,42,140,.12); overflow:hidden}
+.pbar i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#9a45b0 0%,#7a2a8c 100%); transition:width .35s cubic-bezier(.2,.75,.25,1)}
+.qcount{flex:none; font-size:11.5px; font-weight:800; color:var(--accent-ink); font-variant-numeric:tabular-nums; letter-spacing:.02em; min-width:30px; text-align:right}
+
+.q-card{margin-top:11px; background:var(--paper); border:1px solid var(--hair); border-radius:18px; padding:13px 16px 13px; box-shadow:var(--shadow); flex:none}
+.q-head{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.q-tries{font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:-.005em; white-space:nowrap}
+.q-kr{margin:8px 0 0; font-family:var(--f-serif); font-weight:800; font-size:20.5px; line-height:1.36; letter-spacing:-.032em; color:var(--ink)}
+.q-ask{margin:6px 0 0; font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:-.012em; line-height:1.45}
+
+.tray-wrap{margin-top:12px; flex:none}
+.tray-top{display:flex; align-items:center; justify-content:space-between; padding:0 2px 6px; min-height:23px}
+.tray-reset{border:0; background:none; padding:2px 4px; font-size:11px; font-weight:700; color:var(--muted); letter-spacing:-.01em; text-decoration:underline; text-decoration-color:rgba(135,125,115,.4); text-underline-offset:2.5px; cursor:pointer; -webkit-appearance:none; appearance:none}
+.tray{display:flex; flex-wrap:wrap; align-content:center; align-items:center; gap:7px; min-height:106px; padding:11px 12px; border-radius:18px; border:1.5px dashed rgba(122,42,140,.3); background:linear-gradient(180deg,#fffdfa 0%,#faf4fd 100%); box-shadow:inset 0 1px 3px rgba(48,30,16,.04); transition:border-color .2s ease, background .2s ease}
+.tray.is-wrong{border-style:solid; border-color:rgba(201,65,47,.38); background:linear-gradient(180deg,#fffdfa 0%,#fdf0ed 100%)}
+.tray.is-ok{border-style:solid; border-color:rgba(14,159,106,.42); background:linear-gradient(180deg,#fffdfa 0%,#effaf5 100%)}
+.tray.shake{animation:trayShake .42s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes trayShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+.tray-ph{width:100%; text-align:center; font-size:12.5px; font-weight:600; color:var(--faint); letter-spacing:-.015em; padding:28px 0}
+
+.bank{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; min-height:44px; padding:0 1px; flex:none}
+.bank:empty{display:none}
+.chip{
+  display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 14px; border-radius:12px;
+  border:1.5px solid var(--hair-2); background:var(--paper);
+  font-family:var(--f-serif); font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap;
+  box-shadow:0 1px 2px rgba(30,20,12,.05), 0 6px 12px -10px rgba(48,30,16,.3);
+  cursor:pointer; -webkit-appearance:none; appearance:none; touch-action:manipulation;
+  transition:border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+  will-change:transform;
+}
+.chip:active{box-shadow:0 1px 1px rgba(30,20,12,.05)}
+.chip.in-tray{border-color:rgba(122,42,140,.42); background:var(--sage-2); color:var(--accent-ink)}
+.chip.is-ok{border-color:rgba(14,159,106,.48); background:var(--grade-bg); color:var(--grade-ink); cursor:default}
+.chip.is-bad{border-color:rgba(201,65,47,.42); background:var(--bad-bg); color:var(--bad)}
+
+.fb{margin-top:12px; border-radius:16px; padding:12px 14px 12px; border:1px solid transparent; flex:none; animation:hintIn .28s ease both}
+.fb.is-wrong{background:var(--clay-bg); border-color:var(--clay-line)}
+.fb.is-ok{background:var(--grade-bg); border-color:var(--grade-line)}
+.fb-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.fb-ic{flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:800; color:#fffdf8}
+.fb.is-wrong .fb-ic{background:var(--clay)}
+.fb.is-ok .fb-ic{background:var(--grade)}
+.fb-b{font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3}
+.fb-tag{margin-left:auto; display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; background:var(--grade-bg); border:1px solid var(--grade-line); color:var(--grade-ink)}
+.fb-tag.is-first{background:#fffdfa; border-color:var(--grade-line)}
+.fb-note{margin:7px 0 0; font-size:12.5px; font-weight:600; line-height:1.5; letter-spacing:-.015em; color:var(--ink-2)}
+.fb.is-wrong .fb-note em{font-style:normal; font-weight:800; color:#8a3d1c}
+.fb.is-ok .fb-note em{font-style:normal; font-weight:800; color:var(--accent-ink)}
+.fb-en{margin:8px 0 0; font-family:var(--f-serif); font-size:18px; font-weight:800; line-height:1.34; letter-spacing:-.028em; color:var(--accent-ink)}
+.fb-kr2{margin:4px 0 0; font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:-.012em; line-height:1.45}
+.fb-actions{display:flex; align-items:center; gap:8px; margin-top:9px}
+.fb-tip{margin:7px 0 0; font-size:10.5px; font-weight:600; color:#8a6a55; letter-spacing:-.01em}
+.fb-more{padding-top:7px; border-top:1px dashed rgba(180,85,45,.22)}
+.listen{
+  display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px 0 9px; border-radius:999px;
+  border:1px solid rgba(122,42,140,.3); background:rgba(255,253,250,.85); color:var(--accent-ink);
+  font-size:11px; font-weight:800; letter-spacing:-.015em; cursor:pointer; white-space:nowrap; -webkit-appearance:none; appearance:none;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.listen:active{transform:scale(.97)}
+.listen.playing{background:var(--accent); border-color:var(--accent); color:#fffdf8}
+.listen.sm{height:28px; padding:0 10px 0 8px; font-size:10.5px}
+.listen svg{flex:none; display:block}
+
+.quiz-foot{padding-top:12px}
+.quiz-extra{position:relative; margin-top:7px; min-height:22px; display:flex; align-items:center; justify-content:center; flex:none}
+
+/* ── RESULT ── */
+.res-head{margin-top:14px; flex:none}
+.r-eyebrow{margin:0; font-size:11.5px; font-weight:800; letter-spacing:.12em; color:var(--accent)}
+.res-h1{margin:8px 0 0; font-family:var(--f-serif); font-weight:800; font-size:27px; line-height:1.28; letter-spacing:-.035em; color:var(--ink)}
+.res-h1 .em{color:var(--accent); font-variant-numeric:tabular-nums}
+.res-sub{margin:5px 0 0; font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em; min-height:1px}
+
+.sum-card{margin-top:11px; border-radius:16px; padding:12px 14px 13px; background:var(--paper); border:1px solid var(--hair); box-shadow:var(--shadow); flex:none}
+.sum-lab{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--accent-ink)}
+.sum-line{margin:5px 0 0; font-size:14px; font-weight:800; line-height:1.46; letter-spacing:-.025em; color:var(--ink)}
+
+/* 블러 잠금 1개 */
+.lock-card{margin-top:12px; flex:none; border-radius:18px; border:1px solid var(--hair); background:var(--paper); box-shadow:var(--shadow); overflow:hidden}
+.lock-head{display:flex; align-items:center; gap:6px; padding:11px 13px; border-bottom:1px solid rgba(122,42,140,.1); background:linear-gradient(180deg, rgba(250,244,253,.72) 0%, rgba(255,253,250,0) 100%)}
+.lock-tag{display:inline-flex; align-items:flex-start; gap:5px; font-size:11px; font-weight:800; color:var(--accent-ink); letter-spacing:-.015em; line-height:1.35}
+.lock-tag svg{flex:none; display:block; margin-top:2px; color:var(--accent)}
+.lock-tag em{font-style:normal; font-weight:700; color:var(--muted)}
+.lock-body{position:relative; padding:12px 13px 14px}
+.lock-blur{filter:blur(3.6px); opacity:.62; pointer-events:none; user-select:none; -webkit-user-select:none}
+.lk-block + .lk-block{margin-top:12px; padding-top:11px; border-top:1px dashed rgba(30,24,20,.12)}
+.lk-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.lk-t{font-size:12.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em}
+.lk-badge{font-size:10.5px; font-weight:800; color:var(--accent-ink); background:var(--sage-2); border:1px solid rgba(122,42,140,.16); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.lk-sub{margin:5px 0 0; font-size:11px; font-weight:500; color:var(--muted); line-height:1.5}
+.lk-sub b{color:var(--ink-2); font-weight:800}
+.lk-list{margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
+.lk-list li{display:flex; align-items:baseline; gap:7px; line-height:1.4}
+.lk-num{flex:none; font-family:var(--f-mono); font-size:9.5px; font-weight:700; color:var(--accent); opacity:.85}
+.lk-en{font-family:var(--f-serif); font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.lk-kr{display:block; margin-top:1px; font-size:10.5px; font-weight:500; color:var(--muted); letter-spacing:-.01em}
+.lk-more{margin:8px 0 0; font-size:10px; font-weight:700; color:var(--accent-ink); letter-spacing:.01em; text-align:right}
+.lock-frost{position:absolute; inset:0; pointer-events:none; background:radial-gradient(120% 88% at 50% 48%, rgba(255,253,250,0) 28%, rgba(255,253,250,.8) 100%)}
+.lock-cover{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:0 14px; pointer-events:none}
+.lock-msg{display:flex; flex-direction:column; align-items:center; text-align:center; padding:12px 15px 11px; border-radius:16px; background:rgba(255,255,255,.92); border:1px solid #e9dff0; -webkit-backdrop-filter:blur(12px) saturate(1.12); backdrop-filter:blur(12px) saturate(1.12); box-shadow:0 18px 34px -22px rgba(72,36,96,.42), inset 0 1px 0 rgba(255,255,255,.92); max-width:282px}
+.lock-msg b{display:flex; align-items:flex-start; gap:7px; text-align:left; font-family:var(--f-serif); font-size:14.5px; font-weight:800; line-height:1.38; letter-spacing:-.03em; color:var(--ink)}
+.lock-round{flex:none; width:21px; height:21px; margin-top:1px; border-radius:50%; display:grid; place-items:center; color:#fffdf8; background:linear-gradient(180deg,#8f37a3 0%,#7a2a8c 100%); box-shadow:0 4px 10px -5px rgba(122,42,140,.65)}
+.lock-round svg{display:block}
+.lock-msg > span{display:block; margin-top:5px; font-size:11px; font-weight:500; color:var(--ink-3); letter-spacing:-.012em; line-height:1.45}
+
+/* 문항별 결과 */
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; padding:0 2px; margin-top:14px; flex:none}
+.sec-head span{font-size:11px; font-weight:800; color:var(--ink-3); letter-spacing:.01em}
+.sec-head em{font-style:normal; font-size:10.5px; font-weight:600; color:var(--faint)}
+.rv-list{margin-top:7px; display:flex; flex-direction:column; gap:8px; flex:none}
+.rv-row{background:var(--paper); border:1px solid var(--hair); border-radius:15px; padding:11px 13px 11px; box-shadow:0 1px 2px rgba(30,20,12,.03)}
+.rv-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.rv-st{display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.rv-st.is-first{background:var(--grade-bg); border:1px solid var(--grade-line); color:var(--grade-ink)}
+.rv-st.is-retry{background:var(--clay-bg); border:1px solid var(--clay-line); color:#8a4a28}
+.rv-st.is-skip{background:var(--paper-2); border:1px solid var(--hair); color:var(--muted)}
+.rv-en{margin:6px 0 0; font-family:var(--f-serif); font-size:15.5px; font-weight:800; line-height:1.36; letter-spacing:-.022em; color:var(--ink)}
+.rv-kr{margin:3px 0 0; font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:-.01em; line-height:1.45}
+.rv-my{margin:5px 0 0; font-size:10.5px; font-weight:600; color:var(--faint); letter-spacing:-.01em; line-height:1.4}
+
+.tools-row{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:13px; flex:none}
+.tool-btn{display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 13px; border-radius:999px; border:1px solid var(--hair-2); background:rgba(255,253,250,.82); font-size:11.5px; font-weight:800; color:var(--ink-2); letter-spacing:-.015em; cursor:pointer; -webkit-appearance:none; appearance:none; white-space:nowrap}
+.tool-btn:active{transform:scale(.97)}
+
+/* 결과 하단 CTA */
+.kakao-btn{
+  display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:58px; padding:0 16px;
+  background:linear-gradient(180deg,#ffe933 0%,#fee500 100%); color:#191600; border-radius:18px; border:1px solid rgba(0,0,0,.06);
+  font-size:15.5px; font-weight:800; letter-spacing:-.03em; text-decoration:none; line-height:1.18; padding:0 12px; gap:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 12px 22px -14px rgba(150,112,0,.42), 0 2px 4px rgba(30,24,12,.05);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.kakao-btn svg{flex:none; display:block}
+.kakao-btn:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 12px -10px rgba(150,112,0,.4), 0 1px 2px rgba(30,24,12,.05)}
+.kakao-btn .cta-arr{display:none}
+.kakao-btn.is-baegoat{
+  background:linear-gradient(180deg,#9640aa 0%,#7a2a8c 58%,#581a68 100%); color:#fffdf8; border-color:rgba(70,22,84,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 14px 24px -14px rgba(90,30,107,.62), 0 2px 4px rgba(40,16,52,.1);
+}
+.kakao-btn.is-baegoat .kakao-ic{display:none}
+.kakao-btn.is-baegoat .cta-arr{display:inline-block}
+.kakao-btn.is-baegoat:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 7px 14px -10px rgba(90,30,107,.55), 0 1px 2px rgba(40,16,52,.1)}
+.result-foot{position:sticky; bottom:0; z-index:20; margin-top:12px; padding:12px 0 calc(8px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(248,244,238,0) 0%, rgba(248,244,238,.95) 26%, #f8f4ee 100%)}
+.direct-row{display:flex; align-items:center; justify-content:center; gap:5px; margin:8px 0 0; font-size:10.5px; font-weight:500; color:var(--faint); letter-spacing:-.005em; white-space:nowrap}
+.direct-row a{display:inline-flex; align-items:center; gap:2px; padding:3px 0; font-size:10.5px; font-weight:700; color:var(--muted); text-decoration:underline; text-decoration-color:rgba(135,125,115,.4); text-underline-offset:2.5px; letter-spacing:-.005em}
+.direct-row .sep{color:var(--hair-3); font-weight:800}
+
+/* 토스트 */
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%,14px); max-width:calc(100vw - 40px); background:rgba(28,22,20,.94); color:#fffdf8; font-size:12.5px; font-weight:700; padding:11px 16px; border-radius:99px; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; z-index:60; text-align:center; letter-spacing:-.015em}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+@media (max-height:740px){
+  .wrap{padding-top:calc(12px + env(safe-area-inset-top)); padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .eyebrow{margin-top:16px}
+  .hero-h1{font-size:26px; margin-top:8px}
+  .sub{font-size:12.5px; margin-top:7px}
+  .demo{margin-top:12px; padding:12px 13px 13px}
+  .intro-facts{margin-top:11px}
+  .fb-note{font-size:12px}
+  .kakao-btn{min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ VIEW 1 · INTRO ══════════ -->
+  <section class="view" id="v-intro" aria-label="10초 어순 조립">
+    <header class="top rise" style="--d:0ms">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">10초 어순 조립</span>
+    </header>
+
+    <p class="eyebrow rise" style="--d:50ms">배곳 · 어순 조립 체험</p>
+    <h1 class="hero-h1 rise" style="--d:90ms">머리엔 있는데<br><span class="em">입에서 꼬이는 영어,</span><br>10초 어순 조립</h1>
+    <p class="sub rise" style="--d:140ms">단어 칩을 순서대로 탭해 <b>문장 하나</b>를 조립해 보세요. 3문항이면 내 어순 버릇이 보여요.</p>
+
+    <div class="demo rise" style="--d:180ms" aria-hidden="true">
+      <div class="demo-cap">
+        <span class="mini-pill">이렇게 조립해요</span>
+        <span class="dur">탭 → 쏙</span>
+      </div>
+      <p class="demo-kr">“그 영화는 정말 재미있었어요.”</p>
+      <div class="demo-tray">
+        <span class="dchip on">The</span>
+        <span class="dchip on">movie</span>
+        <span class="dchip on">was</span>
+        <span class="dchip ghost">다음 칩은?</span>
+      </div>
+      <div class="demo-bank">
+        <span class="dchip">really</span>
+        <span class="dchip">fun</span>
+      </div>
+    </div>
+
+    <div class="intro-facts rise" style="--d:220ms">
+      <div class="fact"><b>3문항</b><span>짧은 실전 문장</span></div>
+      <div class="fact"><b>10초</b><span>탭으로 조립</span></div>
+      <div class="fact"><b>즉시 해설</b><span>틀리면 바로 힌트</span></div>
+    </div>
+
+    <div class="foot rise" style="--d:260ms">
+      <button class="cta" id="startBtn" type="button">10초 어순 조립 시작하기 <span class="arr" aria-hidden="true">→</span></button>
+      <p class="cta-note">가입 없이 바로 · 결과는 화면에 바로</p>
+    </div>
+  </section>
+
+  <!-- ══════════ VIEW 2 · QUIZ ══════════ -->
+  <section class="view" id="v-quiz" aria-label="어순 조립" hidden>
+    <header class="top">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">10초 어순 조립</span>
+    </header>
+
+    <div class="quiz-top">
+      <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
+      <span class="qcount" id="qcount">1 / 3</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head">
+        <span class="mini-pill" id="qPattern">Q1</span>
+        <span class="q-tries" id="qTries"></span>
+      </div>
+      <p class="q-kr" id="qKr"></p>
+      <p class="q-ask">단어 칩을 순서대로 탭해 영어 문장을 완성해 보세요</p>
+    </div>
+
+    <div class="tray-wrap">
+      <div class="tray-top">
+        <span class="tray-lab">내 답</span>
+        <button class="tray-reset" id="resetBtn" type="button" hidden>↺ 다시 놓기</button>
+      </div>
+      <div class="tray" id="tray" aria-live="polite"></div>
+    </div>
+
+    <div class="bank" id="bank" role="group" aria-label="단어 칩"></div>
+
+    <div class="fb" id="fb" role="status" aria-live="polite" hidden></div>
+
+    <div class="foot quiz-foot">
+      <button class="cta" id="checkBtn" type="button" disabled>확인하기</button>
+      <button class="cta" id="nextBtn" type="button" hidden>다음 문항 <span class="arr" aria-hidden="true">→</span></button>
+      <div class="quiz-extra" id="quizExtra">
+        <button class="ghost-link" id="skipBtn" type="button">건너뛰기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ VIEW 3 · RESULT ══════════ -->
+  <section class="view" id="v-result" aria-label="어순 조립 결과" hidden>
+    <header class="top">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="assets/baegoat-logo.png" width="82" height="27" alt="배곳"></div>
+      <span class="badge">어순 조립 결과</span>
+    </header>
+
+    <div class="res-head">
+      <p class="r-eyebrow">10초 어순 조립 · 결과</p>
+      <h1 class="res-h1">3문항 중 <span class="em"><span id="rFirst">0</span>개</span><br>한 번에 성공</h1>
+      <p class="res-sub" id="rSub"></p>
+    </div>
+
+    <div class="sum-card">
+      <span class="sum-lab">내 어순 실수 패턴 한 줄</span>
+      <p class="sum-line" id="rSummary"></p>
+    </div>
+
+    <!-- 블러 잠금 1개: 약한 어순 패턴 처방 + 오늘의 실전 10문장 -->
+    <div class="lock-card" aria-label="내 어순 처방 잠금">
+      <div class="lock-head">
+        <span class="lock-tag">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <span>나에게 약한 어순 패턴 처방 + 오늘의 실전 10문장 <em>(잠금)</em></span>
+        </span>
+      </div>
+      <div class="lock-body">
+        <div class="lock-blur" aria-hidden="true">
+          <div class="lk-block">
+            <div class="lk-row"><span class="lk-t">내 약한 어순 패턴</span><span class="lk-badge" id="lkWeak">to부정사 어순</span></div>
+            <p class="lk-sub"><b>처방:</b> 영어는 「누가 → 한다 → 무엇을 → 어디서 → 언제」 순서. 시간·장소 표현은 문장 끝으로 보내요.</p>
+          </div>
+          <div class="lk-block">
+            <div class="lk-row"><span class="lk-t">오늘의 실전 10문장</span><span class="lk-badge">10문장</span></div>
+            <ol class="lk-list">
+              <li><span class="lk-num">01</span><div><span class="lk-en">All I need is a little more time.</span><span class="lk-kr">내게 필요한 건 시간이 조금 더 필요할 뿐이에요.</span></div></li>
+              <li><span class="lk-num">02</span><div><span class="lk-en">That's what I was trying to tell you.</span><span class="lk-kr">그게 바로 제가 말하려던 거예요.</span></div></li>
+              <li><span class="lk-num">03</span><div><span class="lk-en">Let me know when you're free.</span><span class="lk-kr">시간 될 때 알려 주세요.</span></div></li>
+              <li><span class="lk-num">04</span><div><span class="lk-en">Could you let me know as soon as you get it?</span><span class="lk-kr">받자마자 알려 주실 수 있어요?</span></div></li>
+            </ol>
+            <p class="lk-more">+ 6문장 더</p>
+          </div>
+        </div>
+        <div class="lock-frost" aria-hidden="true"></div>
+        <div class="lock-cover">
+          <div class="lock-msg">
+            <b>
+              <span class="lock-round" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+              <span id="lockHook">내 약한 어순 처방 + 오늘의 실전 10문장, 카톡으로 무료 받기</span>
+            </b>
+            <span id="lockSub">카톡 첫 미션에서 내 어순 처방과 10문장을 열어 드려요</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head"><span>문항별 내 조립 결과</span><em>무료 공개</em></div>
+    <div class="rv-list" id="rReview"></div>
+
+    <div class="tools-row">
+      <button class="tool-btn" id="copyBtn" type="button">결과 링크 복사</button>
+      <button class="tool-btn" id="retryBtn" type="button">↺ 다시 조립하기</button>
+    </div>
+
+    <div class="foot result-foot" id="resultFoot">
+      <a class="kakao-btn is-kakao" id="primaryCta" href="https://pf.kakao.com/_xeyxjWX/friend" target="_blank" rel="noopener">
+        <svg class="kakao-ic" viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M32 7C17.1 7 5 16.7 5 28.7c0 7.1 4.2 13.4 10.6 17.4l-2.7 9.9c-.2.8.6 1.5 1.3 1.1l11.7-7.6c2 .3 4 .5 6.1.5 14.9 0 27-9.7 27-21.7S46.9 7 32 7z" fill="#191919"/></svg>
+        <span class="cta-label">카톡으로 내 어순 처방·실전 10문장 받기</span>
+        <span class="cta-arr" aria-hidden="true">→</span>
+      </a>
+      <p class="direct-row">
+        <a id="secondaryCta" href="https://baegoat.com/kr" target="_blank" rel="noopener"><span class="cta-label">배곳 강의 둘러보기</span> <span aria-hidden="true">→</span></a>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>결과는 이 기기에서만 계산돼요</span>
+      </p>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function setHidden(el, h){ if(!el) return; if(h) el.setAttribute('hidden', ''); else el.removeAttribute('hidden'); }
+  function escapeHTML(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function escapeAttr(s){ return escapeHTML(s).replace(/'/g, '&#39;'); }
+
+  /* ── 토스트 ── */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2100);
+  }
+
+  /* ── 원어민 발음 듣기 (Web Speech API · 외부 오디오 없음) ── */
+  function speak(text, btn){
+    if(!text) return;
+    var synth = window.speechSynthesis;
+    if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+      toast('이 기기에서는 발음 재생을 지원하지 않아요'); return;
+    }
+    try{
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = 0.92; u.pitch = 1;
+      var voices = [];
+      try{ voices = synth.getVoices() || []; }catch(e0){ voices = []; }
+      var v = voices.filter(function(x){ return /^en[-_]US/i.test(x.lang); })[0] || voices.filter(function(x){ return /^en/i.test(x.lang); })[0];
+      if(v) u.voice = v;
+      var sp = btn ? btn.querySelector('span') : null;
+      var orig = btn ? btn.getAttribute('data-label') : null;
+      if(sp && !orig){ orig = sp.textContent; btn.setAttribute('data-label', orig); }
+      if(btn) btn.classList.add('playing');
+      if(sp && orig) sp.textContent = '재생 중…';
+      var done = false;
+      function finish(){
+        if(done) return; done = true;
+        if(btn) btn.classList.remove('playing');
+        if(sp && orig) sp.textContent = orig;
+      }
+      u.onend = finish; u.onerror = finish;
+      synth.speak(u);
+      setTimeout(finish, Math.max(1800, text.length * 95));
+    }catch(err){
+      if(btn) btn.classList.remove('playing');
+      toast('발음 재생을 시작할 수 없어요');
+    }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.listen') : null;
+    if(!b) return;
+    e.preventDefault();
+    speak(b.getAttribute('data-say') || '', b);
+  });
+
+  /* ── 도착지 A/B 스위치 (?cta=kakao 기본 | ?cta=join) + UTM 8종 패스스루 ── */
+  var KAKAO_URL = 'https://pf.kakao.com/_xeyxjWX/friend';
+  var BAEGOAT_URL = 'https://baegoat.com/kr';
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'baegoat', 'fbclid', 'gclid'];
+  var pageParams = new URLSearchParams(location.search);
+  function withTracking(base){
+    try{
+      var out = new URL(base);
+      TRACK_KEYS.forEach(function(k){ var v = pageParams.get(k); if(v) out.searchParams.set(k, v); });
+      return out.toString();
+    }catch(e){ return base; }
+  }
+  var CTA_VARIANT = pageParams.get('cta') === 'join' ? {
+    /* B안 — 배곳 직행 */
+    key: 'join', primaryClass: 'is-baegoat',
+    primaryUrl: BAEGOAT_URL, secondaryUrl: KAKAO_URL,
+    primary: '배곳에서 어순·회화 강의 보기',
+    secondary: '카톡으로 처방 받기',
+    lockHook: '내 약한 어순 처방 + 실전 10문장, 배곳에서 이어서 보기',
+    lockSub: '배곳 강의에서 내 어순 약점부터 바로잡아요'
+  } : {
+    /* A안(기본) — 카카오톡 채널 직행 */
+    key: 'kakao', primaryClass: 'is-kakao',
+    primaryUrl: KAKAO_URL, secondaryUrl: BAEGOAT_URL,
+    primary: '카톡으로 내 어순 처방·실전 10문장 받기',
+    secondary: '배곳 강의 둘러보기',
+    lockHook: '내 약한 어순 처방 + 오늘의 실전 10문장, 카톡으로 무료 받기',
+    lockSub: '카톡 첫 미션에서 내 어순 처방과 10문장을 열어 드려요'
+  };
+  (function initCtaVariant(){
+    document.documentElement.setAttribute('data-cta', CTA_VARIANT.key);
+    var p = $('#primaryCta'), s = $('#secondaryCta');
+    if(p){
+      p.href = withTracking(CTA_VARIANT.primaryUrl);
+      p.classList.remove('is-kakao', 'is-baegoat');
+      p.classList.add(CTA_VARIANT.primaryClass);
+      var lp = $('.cta-label', p); if(lp) lp.textContent = CTA_VARIANT.primary;
+    }
+    if(s){
+      s.href = withTracking(CTA_VARIANT.secondaryUrl);
+      var ls2 = $('.cta-label', s); if(ls2) ls2.textContent = CTA_VARIANT.secondary;
+    }
+    var lh = $('#lockHook'); if(lh) lh.textContent = CTA_VARIANT.lockHook;
+    var ls = $('#lockSub'); if(ls) ls.textContent = CTA_VARIANT.lockSub;
+  })();
+
+  /* ── 문제 데이터 (실전 3문장) ── */
+  var QS = [
+    {
+      kr: '제일 좋은 방법은 그냥 사실대로 말하는 거예요.',
+      tokens: ['The','best','way','is','to','just','tell','the','truth'],
+      en: 'The best way is to just tell the truth.',
+      pattern: 'to부정사 어순',
+      hint: '<em>The best way is to</em> + 동사원형! <em>to tell ~</em>은 문장 뒤쪽에, <em>just</em>는 동사(tell) 바로 앞에 와요.',
+      hint2: '첫 단어는 「The」예요. 「The best way is to tell ~」 순서로 놓아 보세요.',
+      weak: 'to부정사(to tell~)를 문장 끝에 두는 어순',
+      short: 'to부정사 어순'
+    },
+    {
+      kr: '늦어서 정말 죄송해요, 교통이 너무 막혔어요.',
+      tokens: ["I'm",'so','sorry',"I'm",'late','the','traffic','was','terrible'],
+      en: "I'm so sorry I'm late, the traffic was terrible.",
+      pattern: '이유 붙이기 어순',
+      hint: '사과를 먼저! <em>I\'m so sorry I\'m late</em> 다음에 이유인 <em>the traffic was terrible</em>을 붙여요.',
+      hint2: '첫 단어는 「I\'m」, 두 번째는 「so」예요. 사과 → 이유 순서로 놓아 보세요.',
+      weak: '사과 다음에 이유를 붙이는 어순',
+      short: '이유 붙이기 어순'
+    },
+    {
+      kr: '잠깐만요, 다시 한 번만 말해 주실 수 있어요?',
+      tokens: ['Could','you','say','that','one','more','time'],
+      en: 'Could you say that one more time?',
+      pattern: '의문문 어순',
+      hint: '의문문은 <em>Could you + 동사원형</em> 순서! <em>one more time</em>처럼 횟수 표현은 문장 끝에 와요.',
+      hint2: '첫 단어는 「Could」, 다음은 「you」예요. 「Could you say that ~」 순서로 놓아 보세요.',
+      weak: '의문문(Could you + 동사원형) 어순',
+      short: '의문문 어순'
+    }
+  ];
+  var TOTAL = QS.length;
+
+  var idx = 0, attempts = 0, order = [], bank = [], bankRank = {}, bankInit = [], locked = false, wrongFlash = false, lastAnswer = '', firstWrong = '', results = [];
+
+  function showView(name){
+    setHidden($('#v-intro'), name !== 'intro');
+    setHidden($('#v-quiz'), name !== 'quiz');
+    setHidden($('#v-result'), name !== 'result');
+    window.scrollTo(0, 0);
+  }
+
+  function shuffledOrder(n){
+    var a = []; for(var i = 0; i < n; i++) a.push(i);
+    for(var t = 0; t < 30; t++){
+      for(var j = a.length - 1; j > 0; j--){
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = a[j]; a[j] = a[k]; a[k] = tmp;
+      }
+      var same = true;
+      for(var i2 = 0; i2 < n; i2++){ if(a[i2] !== i2){ same = false; break; } }
+      if(!same) break;
+    }
+    return a;
+  }
+
+  function chipHTML(tid, inTray, q, extraCls){
+    var txt = q.tokens[tid];
+    return '<button type="button" class="chip' + (inTray ? ' in-tray' : '') + (extraCls ? ' ' + extraCls : '') + '" data-tid="' + tid + '">' + escapeHTML(txt) + '</button>';
+  }
+
+  function render(animate){
+    var q = QS[idx];
+    var before = null;
+    if(animate && !reduceMotion){
+      before = {};
+      $$('.chip').forEach(function(el){ before[el.getAttribute('data-tid')] = el.getBoundingClientRect(); });
+    }
+    var tray = $('#tray'), bankEl = $('#bank');
+    tray.className = 'tray' + (locked ? ' is-ok' : (wrongFlash ? ' is-wrong' : ''));
+    if(order.length === 0){
+      tray.innerHTML = '<span class="tray-ph">아래 단어를 순서대로 탭해 보세요</span>';
+    } else {
+      var cls = locked ? 'is-ok' : (wrongFlash ? 'is-bad' : '');
+      tray.innerHTML = order.map(function(tid){ return chipHTML(tid, true, q, cls); }).join('');
+    }
+    bankEl.innerHTML = bank.map(function(tid){ return chipHTML(tid, false, q, ''); }).join('');
+    setHidden($('#resetBtn'), order.length === 0 || locked);
+    $('#checkBtn').disabled = locked || order.length !== q.tokens.length;
+
+    if(before){
+      $$('.chip').forEach(function(el){
+        var tid = el.getAttribute('data-tid');
+        var b = before[tid]; if(!b) return;
+        var a = el.getBoundingClientRect();
+        var dx = b.left - a.left, dy = b.top - a.top;
+        if(Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+        try{
+          el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'translate(0,0)' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.25,1)' });
+        }catch(e){}
+      });
+    }
+  }
+
+  function startQuiz(){
+    results = [];
+    idx = 0;
+    showView('quiz');
+    loadQuestion();
+  }
+
+  function loadQuestion(){
+    var q = QS[idx];
+    attempts = 0; locked = false; wrongFlash = false; lastAnswer = ''; firstWrong = '';
+    var sh = shuffledOrder(q.tokens.length);
+    bankInit = sh.slice();
+    bank = sh.slice();
+    bankRank = {};
+    sh.forEach(function(tid, rank){ bankRank[tid] = rank; });
+    order = [];
+    $('#qcount').textContent = (idx + 1) + ' / ' + TOTAL;
+    $('#pbarFill').style.width = Math.round(((idx + 1) / TOTAL) * 100) + '%';
+    $('#qPattern').textContent = 'Q' + (idx + 1) + ' · ' + q.pattern;
+    $('#qTries').textContent = '단어 ' + q.tokens.length + '개';
+    $('#qKr').textContent = '“' + q.kr + '”';
+    var fb = $('#fb'); fb.hidden = true; fb.className = 'fb'; fb.innerHTML = '';
+    setHidden($('#checkBtn'), false); setHidden($('#nextBtn'), true); setHidden($('#quizExtra'), false);
+    $('#checkBtn').disabled = true;
+    render(false);
+  }
+
+  function showWrong(q){
+    var fb = $('#fb');
+    fb.className = 'fb is-wrong';
+    var extra = attempts >= 2 ? '<p class="fb-note fb-more"><em>한 번 더!</em> ' + q.hint2 + '</p>' : '';
+    fb.innerHTML =
+      '<div class="fb-top"><span class="fb-ic" aria-hidden="true">!</span><span class="fb-b">아직 순서가 살짝 꼬였어요</span></div>' +
+      '<p class="fb-note">' + q.hint + '</p>' + extra +
+      '<p class="fb-tip">단어를 탭해 빼고 다시 놓아 보세요</p>';
+    fb.hidden = false;
+  }
+
+  function showCorrect(q, first){
+    var fb = $('#fb');
+    fb.className = 'fb is-ok';
+    fb.innerHTML =
+      '<div class="fb-top"><span class="fb-ic" aria-hidden="true">✓</span><span class="fb-b">정답이에요!</span>' +
+      '<span class="fb-tag' + (first ? ' is-first' : '') + '">' + (first ? '한 번에 성공' : '다시 조립 성공') + '</span></div>' +
+      '<p class="fb-en">' + escapeHTML(q.en) + '</p>' +
+      '<p class="fb-kr2">' + escapeHTML(q.kr) + '</p>' +
+      '<div class="fb-actions"><button type="button" class="listen" data-say="' + escapeAttr(q.en) + '"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10v4h2.8l3.9 3.2V6.8L7.3 10H4.5z"/><path d="M14.3 9.5a3.4 3.4 0 0 1 0 5M16.6 7.4a6.6 6.6 0 0 1 0 9.2"/></svg><span>원어민 발음 듣기</span></button></div>' +
+      '<p class="fb-note">' + q.hint + '</p>';
+    fb.hidden = false;
+    setHidden($('#checkBtn'), true);
+    setHidden($('#quizExtra'), true);
+    var nb = $('#nextBtn');
+    nb.innerHTML = (idx === TOTAL - 1 ? '결과 확인하기' : '다음 문항') + ' <span class="arr" aria-hidden="true">→</span>';
+    setHidden(nb, false);
+  }
+
+  function nextQuestion(){
+    idx++;
+    if(idx >= TOTAL){ showResult(); return; }
+    loadQuestion();
+  }
+
+  /* ── 이벤트 ── */
+  $('#startBtn').addEventListener('click', startQuiz);
+  $('#retryBtn').addEventListener('click', startQuiz);
+
+  $('#tray').addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('.chip') : null;
+    if(!el || locked) return;
+    var tid = parseInt(el.getAttribute('data-tid'), 10);
+    var i = order.indexOf(tid); if(i < 0) return;
+    order.splice(i, 1);
+    bank.push(tid);
+    bank.sort(function(a, b){ return bankRank[a] - bankRank[b]; });
+    wrongFlash = false;
+    render(true);
+  });
+
+  $('#bank').addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('.chip') : null;
+    if(!el || locked) return;
+    var tid = parseInt(el.getAttribute('data-tid'), 10);
+    var i = bank.indexOf(tid); if(i < 0) return;
+    if(order.length >= QS[idx].tokens.length) return;
+    bank.splice(i, 1);
+    order.push(tid);
+    wrongFlash = false;
+    render(true);
+  });
+
+  $('#resetBtn').addEventListener('click', function(){
+    if(locked) return;
+    order = [];
+    bank = bankInit.slice();
+    wrongFlash = false;
+    render(true);
+  });
+
+  $('#checkBtn').addEventListener('click', function(){
+    var q = QS[idx];
+    if(locked || order.length !== q.tokens.length) return;
+    attempts++;
+    var ok = order.every(function(tid, pos){ return tid === pos; });
+    lastAnswer = order.map(function(tid){ return q.tokens[tid]; }).join(' ');
+    if(ok){
+      locked = true; wrongFlash = false;
+      var first = attempts === 1;
+      results[idx] = { solved: true, skipped: false, attempts: attempts, firstTry: first, lastAnswer: lastAnswer, myWrong: firstWrong };
+      render(false);
+      showCorrect(q, first);
+    } else {
+      wrongFlash = true;
+      if(!firstWrong) firstWrong = lastAnswer;
+      results[idx] = { solved: false, skipped: false, attempts: attempts, firstTry: false, lastAnswer: lastAnswer, myWrong: firstWrong };
+      render(false);
+      showWrong(q);
+      var tray = $('#tray');
+      tray.classList.remove('shake'); void tray.offsetWidth; tray.classList.add('shake');
+    }
+  });
+
+  $('#nextBtn').addEventListener('click', nextQuestion);
+
+  $('#skipBtn').addEventListener('click', function(){
+    if(locked) return;
+    var skippedAns = order.length ? order.map(function(tid){ return QS[idx].tokens[tid]; }).join(' ') : firstWrong;
+    results[idx] = { solved: false, skipped: true, attempts: attempts, firstTry: false, lastAnswer: skippedAns, myWrong: skippedAns };
+    nextQuestion();
+  });
+
+  function showResult(){
+    var first = 0, retry = 0, skipped = 0;
+    results.forEach(function(r){ if(!r) return; if(r.firstTry) first++; else if(r.solved) retry++; else if(r.skipped) skipped++; });
+    $('#rFirst').textContent = first;
+    var parts = [];
+    if(retry) parts.push('다시 조립해 통과 ' + retry + '개');
+    if(skipped) parts.push('건너뜀 ' + skipped + '개');
+    $('#rSub').textContent = parts.length ? parts.join(' · ') : (first === TOTAL ? '세 문장 모두 첫 시도에 맞혔어요' : '');
+
+    var missed = [];
+    results.forEach(function(r, i){ if(!(r && r.firstTry)) missed.push({ q: QS[i], r: r || { skipped: true, attempts: 0 } }); });
+    var summary;
+    if(missed.length === 0){
+      summary = '세 문장 모두 한 번에 맞혔어요. 핵심 어순 감각이 살아 있어요!';
+    } else if(missed.length === 1){
+      var m = missed[0];
+      summary = '「' + m.q.short + '」에서 ' + (m.r.skipped ? '건너뛰었어요' : '순서가 한 번 어긋났어요') + '.';
+    } else if(missed.length === 2){
+      summary = '「' + missed[0].q.short + '」과 「' + missed[1].q.short + '」에서 순서가 한 번씩 흔들렸어요.';
+    } else {
+      summary = '세 어순 모두 첫 시도엔 순서가 흔들렸어요. 오늘 10문장으로 감을 잡아 보세요.';
+    }
+    $('#rSummary').textContent = summary;
+    $('#lkWeak').textContent = missed.length ? missed.map(function(m){ return m.q.short; }).join(' · ') : '전 어순 안정';
+
+    var speaker = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10v4h2.8l3.9 3.2V6.8L7.3 10H4.5z"/><path d="M14.3 9.5a3.4 3.4 0 0 1 0 5M16.6 7.4a6.6 6.6 0 0 1 0 9.2"/></svg>';
+    var rv = results.map(function(r, i){
+      var q = QS[i];
+      r = r || { skipped: true, attempts: 0, firstTry: false, solved: false, lastAnswer: '' };
+      var st = r.firstTry ? { cls: 'is-first', txt: '한 번에 성공' } : (r.solved ? { cls: 'is-retry', txt: '다시 조립 후 성공' } : { cls: 'is-skip', txt: '건너뜀' });
+      var my = (!r.firstTry && r.myWrong) ? '<p class="rv-my">' + (r.solved ? '첫 조립: ' : '내 조립: ') + escapeHTML(r.myWrong) + '</p>' : '';
+      return '<div class="rv-row">' +
+        '<div class="rv-top"><span class="rv-st ' + st.cls + '">' + st.txt + '</span>' +
+        '<button type="button" class="listen sm" data-say="' + escapeAttr(q.en) + '" aria-label="' + escapeAttr(q.en) + ' 원어민 발음 듣기">' + speaker + '<span>듣기</span></button></div>' +
+        '<p class="rv-en">' + escapeHTML(q.en) + '</p>' +
+        '<p class="rv-kr">' + escapeHTML(q.kr) + '</p>' + my + '</div>';
+    }).join('');
+    $('#rReview').innerHTML = rv;
+
+    showView('result');
+  }
+
+  /* ── 결과 링크 복사 ── */
+  function copyText(t){
+    function fallback(){
+      return new Promise(function(res, rej){
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          ok ? res() : rej(new Error('copy failed'));
+        }catch(e){ rej(e); }
+      });
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t).catch(fallback);
+    }
+    return fallback();
+  }
+  $('#copyBtn').addEventListener('click', function(){
+    var first = 0;
+    results.forEach(function(r){ if(r && r.firstTry) first++; });
+    var url;
+    try{
+      var u = new URL(location.href);
+      u.hash = '';
+      u.searchParams.set('r', 'order');
+      u.searchParams.set('s', first + '-' + TOTAL);
+      url = u.toString();
+    }catch(e){ url = location.href; }
+    copyText(url).then(function(){ toast('결과 링크를 복사했어요'); }, function(){ toast('주소창의 링크를 복사해 주세요'); });
+  });
+
+  showView('intro');
+})();
+</script>
+</body>
+</html>
