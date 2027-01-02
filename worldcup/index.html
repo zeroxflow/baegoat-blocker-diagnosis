@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff8f5">
+<title>🏆 내 원픽 영어 선생님 월드컵 · 배곳</title>
+<meta name="description" content="얼굴 보고 톡톡 고르는 이상형 월드컵! 성인 빠른 8강(7매치·15초)과 전체 16강(17명 풀·15매치·30초) 중 골라, 둘 중 더 끌리는 영어 선생님을 뽑아 보세요.">
+<link rel="icon" type="image/png" href="../find-teacher/assets/baegoat-favicon.png">
+<link rel="apple-touch-icon" href="../find-teacher/assets/baegoat-apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="배곳">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/worldcup/">
+<meta property="og:title" content="🏆 내 원픽 영어 선생님 월드컵 · 배곳">
+<meta property="og:description" content="둘 중 더 끌리는 선생님을 톡톡! 성인 빠른 8강(7매치) · 전체 16강(15매치) 중 골라 내 원픽 영어 선생님을 뽑아 보세요.">
+<meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/worldcup/assets/og-worldcup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="내 원픽 영어 선생님 월드컵 — 배곳">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🏆 내 원픽 영어 선생님 월드컵 · 배곳">
+<meta name="twitter:description" content="둘 중 더 끌리는 선생님을 톡톡! 성인 빠른 8강(7매치) · 전체 16강(15매치) 중 골라 내 원픽 영어 선생님을 뽑아 보세요.">
+<meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/worldcup/assets/og-worldcup.jpg">
+<link rel="preload" href="../find-teacher/assets/baegoat-logo.png" as="image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#fff8f5; --bg-2:#fff2ec; --paper:#fffdfb; --paper-2:#fff4ef;
+  --ink:#2a1a1f; --ink-2:#5c444d; --muted:#967d86; --faint:#b9a5ac;
+  --coral:#f04d34; --coral-ink:#d63a22; --coral-soft:#ffe7e0; --coral-line:rgba(240,77,52,.28);
+  --gold:#ffb02e; --gold-ink:#a86200;
+  --plum:#3b1c31; --plum-2:#56293f;
+  --kakao:#fee500; --kakao-ink:#191600;
+  --hair:rgba(59,28,49,.09); --hair-2:rgba(59,28,49,.16);
+  --shadow:0 1px 2px rgba(60,25,20,.04), 0 18px 40px -24px rgba(80,30,20,.28);
+  --f-sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --f-head:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh; color:var(--ink); font-family:var(--f-sans); font-size:15px; line-height:1.5;
+  letter-spacing:-.02em; word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  background:
+    radial-gradient(120% 42% at 50% -10%, #fffefd 0%, rgba(255,254,253,0) 62%),
+    radial-gradient(70% 30% at 100% 6%, rgba(255,214,202,.42) 0%, rgba(255,214,202,0) 70%),
+    linear-gradient(180deg,#fff8f5 0%,#fff4ef 100%);
+  background-attachment:fixed;
+}
+button{font-family:var(--f-sans);color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coral); outline-offset:3px}
+.wrap{
+  max-width:430px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column;
+  padding:calc(14px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom));
+}
+.view{display:flex; flex-direction:column; flex:1; min-height:0; animation:viewIn .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:riseIn .55s cubic-bezier(.2,.8,.25,1) both; animation-delay:var(--d,0ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view,.rise{animation:none}}
+
+/* ── 공통 헤더 ── */
+.top{display:flex; align-items:center; justify-content:space-between; height:34px; flex:none}
+.brand{display:flex; align-items:center; flex:none; height:34px}
+.brand-logo{display:block; height:26px; width:auto}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; color:var(--ink-2);
+  background:rgba(255,253,251,.7); border:1px solid var(--hair-2); padding:5px 10px; border-radius:999px;
+  letter-spacing:.02em; white-space:nowrap;
+}
+.badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 3px rgba(240,77,52,.13)}
+
+/* ── INTRO ── */
+#v-intro .top{height:30px}
+#v-intro .brand{height:30px}
+#v-intro .brand-logo{height:23px}
+#v-intro .badge{padding:4px 9px; font-size:10px}
+.eyebrow{margin:12px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.14em; color:var(--coral); flex:none}
+.hero-h1{margin:5px 0 0; font-family:var(--f-head); font-weight:800; font-size:36px; line-height:1.18; letter-spacing:-.035em; color:var(--ink); flex:none}
+.hero-h1 .em{color:var(--coral); position:relative; display:inline-block}
+.hero-h1 .em::after{content:""; position:absolute; left:1%; right:-1%; bottom:2px; height:9px; background:rgba(240,77,52,.13); border-radius:99px; z-index:-1}
+.hero-sub{margin:7px 0 0; font-size:13px; line-height:1.5; font-weight:600; color:var(--ink-2); letter-spacing:-.015em; flex:none}
+
+/* 모드 선택 카드 */
+.modes{margin-top:14px; display:flex; flex-direction:column; gap:8px; flex:none}
+.mode{
+  display:flex; align-items:center; gap:11px; width:100%; text-align:left; cursor:pointer;
+  background:var(--paper); border:1.5px solid var(--hair); border-radius:20px; padding:10px 12px 10px 11px; min-height:64px;
+  box-shadow:0 1px 2px rgba(60,25,20,.03), 0 10px 22px -18px rgba(80,30,20,.3);
+  transition:transform .12s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  -webkit-appearance:none; appearance:none;
+}
+.mode:active{transform:scale(.985)}
+.mode-ic{
+  flex:none; width:42px; height:42px; border-radius:14px; display:grid; place-items:center;
+  font-family:var(--f-head); font-weight:800; font-size:19px; letter-spacing:-.04em;
+  color:var(--coral-ink); background:var(--coral-soft);
+}
+.mode[data-mode="16"] .mode-ic{color:var(--gold-ink); background:#fff1cf}
+.mode-tx{flex:1; min-width:0; display:block}
+.mode-tx b{display:block; font-family:var(--f-head); font-weight:800; font-size:17px; letter-spacing:-.03em; color:var(--ink); line-height:1.25}
+.mode-tx i{display:block; font-style:normal; margin-top:3px; font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:-.02em; line-height:1.35}
+.mode-rd{flex:none; width:22px; height:22px; border-radius:50%; border:2px solid var(--hair-2); background:#fff; display:grid; place-items:center; transition:border-color .16s ease, background .16s ease}
+.mode.is-on{border-color:var(--coral); background:linear-gradient(180deg,#fff8f5 0%,#ffede7 100%); box-shadow:0 0 0 3px rgba(240,77,52,.12), 0 14px 26px -18px rgba(214,58,34,.5)}
+.mode.is-on .mode-rd{border-color:var(--coral); background:var(--coral)}
+.mode.is-on .mode-rd::after{content:""; width:8px; height:8px; border-radius:50%; background:#fff}
+
+/* 대진 미리보기 (작은 얼굴 스트립) */
+.peek{margin-top:auto; flex:none; background:linear-gradient(180deg,#fffdfb 0%,#fff6f1 100%); border:1px solid var(--hair); border-radius:22px; padding:11px 8px 12px; box-shadow:var(--shadow)}
+.peek-cap{display:flex; align-items:center; justify-content:center; gap:6px; margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.01em; text-align:center; line-height:1.4}
+.peek-cap i{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--coral); flex:none}
+.peek-cap b{color:var(--coral-ink); font-weight:800}
+.peek-rows{--pk:32px; margin-top:9px; display:flex; flex-direction:column; gap:7px; align-items:center}
+.peek-row{display:flex; align-items:center; justify-content:center; gap:3px}
+.peek-pair{display:flex; align-items:center; gap:2px}
+.peek-pair img{width:var(--pk); height:var(--pk); border-radius:50%; object-fit:cover; object-position:center 20%; border:2px solid #fff; box-shadow:0 5px 12px -5px rgba(80,30,20,.32); background:#fff; display:block}
+.peek-vs{font-size:7.5px; font-weight:800; color:var(--coral); letter-spacing:.02em; margin:0; flex:none; font-style:italic}
+@media (max-width:380px){.peek-rows{--pk:29px}}
+
+/* 진행 순서 한 줄 */
+.steps{display:inline-flex; align-self:center; align-items:center; gap:7px; margin-top:14px; flex:none; padding:7px 13px; border-radius:999px; background:rgba(255,253,251,.82); border:1px solid var(--hair); font-size:11.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap; box-shadow:0 6px 14px -12px rgba(80,30,20,.35)}
+.steps span{display:inline-flex; align-items:center; gap:4px}
+.steps b{display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; background:var(--coral); color:#fff; font-size:9.5px; font-weight:800; line-height:1}
+.steps i{font-style:normal; color:var(--coral); font-weight:800; opacity:.7}
+
+/* 공통 하단 CTA */
+.foot{margin-top:auto; padding-top:14px; flex:none}
+.cta{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:57px; border:0; cursor:pointer;
+  border-radius:18px; background:linear-gradient(180deg,#ff6548 0%,#ee472e 100%); color:#fff;
+  font-size:17px; font-weight:800; letter-spacing:-.025em;
+  box-shadow:0 16px 30px -14px rgba(214,58,34,.72), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .14s ease, filter .14s ease;
+  -webkit-appearance:none; appearance:none;
+}
+.cta:active{transform:scale(.985); filter:brightness(.97)}
+.cta .arr{font-size:19px; font-weight:600; transform:translateY(-1px)}
+.cta-note{margin:7px 0 0; text-align:center; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
+.cta-note b{color:var(--ink-2); font-weight:800}
+
+/* ── MATCH ── */
+.m-top{display:flex; align-items:center; gap:10px; height:34px; flex:none}
+.back{width:34px; height:34px; flex:none; border-radius:50%; border:1px solid var(--hair-2); background:rgba(255,253,251,.8); display:grid; place-items:center; cursor:pointer; padding:0}
+.back svg{display:block}
+.round-badge{
+  display:inline-flex; align-items:center; height:30px; padding:0 13px; border-radius:999px;
+  background:var(--ink); color:#fff8f5; font-family:var(--f-head); font-size:13px; font-weight:800;
+  letter-spacing:-.01em; white-space:nowrap; box-shadow:0 8px 16px -10px rgba(42,26,31,.6);
+  font-variant-numeric:tabular-nums;
+}
+.round-badge.final{background:linear-gradient(180deg,#ffb02e 0%,#f08c00 100%); color:#3a2200; box-shadow:0 8px 16px -8px rgba(200,120,0,.65)}
+.m-count{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.pbar{margin-top:10px; height:6px; flex:none; border-radius:99px; background:rgba(240,77,52,.13); overflow:hidden}
+.pbar i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#ff7a5f 0%,#ee472e 100%); transition:width .32s cubic-bezier(.2,.75,.25,1)}
+.arena{position:relative; flex:1; min-height:0; margin-top:10px; display:grid; grid-template-rows:1fr 1fr; gap:14px}
+.fighter{
+  position:relative; width:100%; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  border:2px solid var(--hair); border-radius:30px; background:linear-gradient(180deg,#fffdfb 0%,#fff5ef 100%);
+  box-shadow:var(--shadow); padding:12px 14px 12px; cursor:pointer; overflow:hidden;
+  -webkit-appearance:none; appearance:none; color:var(--ink); font:inherit; letter-spacing:-.02em;
+  transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease, opacity .16s ease;
+}
+.fighter:active{transform:scale(.985)}
+.fighter .face{display:block; width:min(46vw, 184px); max-width:100%; aspect-ratio:1; border-radius:50%; overflow:hidden; border:4px solid #fff; box-shadow:0 14px 28px -14px rgba(80,30,20,.42); background:#fff; flex:none}
+.fighter .face img{display:block; width:100%; height:100%; object-fit:cover; object-position:center 20%}
+.fighter .fname{display:block; margin-top:6px; font-family:var(--f-head); font-weight:800; font-size:24px; line-height:1.2; letter-spacing:-.03em; color:var(--ink); text-align:center}
+.fighter .fname.long{font-size:19px}
+.fighter .fhook{display:block; font-size:13.5px; font-weight:700; line-height:1.35; letter-spacing:-.02em; color:var(--coral-ink); text-align:center}
+.fighter .ftag{display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px; background:var(--paper-2); border:1px solid var(--hair); font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; margin-top:2px}
+.fighter .ftag.soon{color:#c92a63; background:#fff0f5; border-color:rgba(226,64,118,.3)}
+.pickmark{position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--coral); box-shadow:0 8px 16px -8px rgba(214,58,34,.8); opacity:0; transform:scale(.6); transition:opacity .16s ease, transform .16s ease}
+.pickmark svg{display:block}
+.fighter.picked{transform:scale(1.02); border-color:var(--coral); background:linear-gradient(180deg,#fff8f5 0%,#ffe9e2 100%); box-shadow:0 0 0 4px rgba(240,77,52,.16), 0 24px 44px -22px rgba(214,58,34,.62); z-index:2}
+.fighter.picked .pickmark{opacity:1; transform:scale(1)}
+.fighter.dim{opacity:.5; transform:scale(.98)}
+.vs{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%;
+  display:grid; place-items:center; background:linear-gradient(180deg,#ff6548 0%,#ee472e 100%);
+  border:4px solid var(--bg); box-shadow:0 14px 26px -12px rgba(214,58,34,.8); z-index:3; pointer-events:none;
+}
+.vs span{font-family:var(--f-head); font-weight:800; font-style:italic; font-size:17px; letter-spacing:-.02em; color:#fff; line-height:1}
+@keyframes cardIn{from{opacity:0; transform:translateY(12px) scale(.98)}to{opacity:1; transform:none}}
+.arena.deal #cardA{animation:cardIn .3s cubic-bezier(.2,.8,.25,1) backwards}
+.arena.deal #cardB{animation:cardIn .3s cubic-bezier(.2,.8,.25,1) backwards; animation-delay:55ms}
+@media (prefers-reduced-motion:reduce){.arena.deal #cardA,.arena.deal #cardB{animation:none}}
+.m-hint{margin:8px 0 0; flex:none; text-align:center; font-size:11px; font-weight:600; color:var(--faint); letter-spacing:-.01em}
+
+/* ── RESULT ── */
+.friend-banner{margin-top:12px; flex:none; background:var(--coral-soft); border:1px solid var(--coral-line); border-radius:18px; padding:13px 14px 12px; text-align:center}
+.friend-banner p{margin:0; font-size:13px; font-weight:700; color:var(--coral-ink); letter-spacing:-.02em}
+.friend-banner p b{font-weight:800}
+.friend-banner button{margin-top:10px; display:flex; align-items:center; justify-content:center; width:100%; height:46px; border:0; border-radius:14px; background:linear-gradient(180deg,#ff6548 0%,#ee472e 100%); color:#fff; font-size:14.5px; font-weight:800; letter-spacing:-.02em; cursor:pointer; box-shadow:0 12px 22px -12px rgba(214,58,34,.7); -webkit-appearance:none; appearance:none}
+.win{text-align:center; margin-top:12px; flex:none}
+.trophy{width:72px; height:72px; margin:0 auto; border-radius:50%; display:grid; place-items:center; font-size:36px; line-height:1; background:radial-gradient(circle at 35% 30%, #fff3cf 0%, #ffd166 55%, #f5a623 100%); box-shadow:0 14px 28px -12px rgba(214,140,0,.65), inset 0 1px 0 rgba(255,255,255,.6)}
+.r-eyebrow{margin:9px 0 0; font-size:12px; font-weight:800; letter-spacing:.1em; color:var(--coral)}
+.r-name{display:flex; align-items:center; justify-content:center; gap:8px; margin:4px 0 0; flex-wrap:wrap}
+.r-name h1{margin:0; font-family:var(--f-head); font-weight:800; font-size:41px; line-height:1.2; letter-spacing:-.03em; color:var(--ink)}
+.r-name h1.long{font-size:33px}
+.r-name h1.xlong{font-size:26px}
+.win-pill{display:inline-flex; align-items:center; height:28px; padding:0 11px; border-radius:999px; background:linear-gradient(180deg,#ffb02e 0%,#f08c00 100%); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.01em; transform:translateY(-3px); box-shadow:0 8px 16px -8px rgba(200,120,0,.7); white-space:nowrap}
+.r-meta{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px 7px; margin-top:8px; font-size:12px; font-weight:700; color:var(--ink-2)}
+.r-meta img{width:22px; height:22px; border-radius:50%; object-fit:cover; border:1px solid var(--hair-2)}
+.r-meta .star{color:#f0a020; font-weight:800}
+.r-meta .soon-txt{color:#d6336c; font-weight:800}
+.r-meta .dot{color:var(--faint)}
+.r-tag{margin:6px 0 0; font-size:12.5px; font-weight:600; color:var(--muted); text-align:center; letter-spacing:-.015em}
+
+.cover-fig{margin:12px 0 0; flex:none}
+.cover{position:relative; border-radius:20px; overflow:hidden; background:var(--plum); aspect-ratio:16/9; box-shadow:0 2px 4px rgba(60,25,20,.06), 0 24px 40px -26px rgba(80,30,20,.55)}
+.cover img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.cover .soon-over{position:absolute; left:10px; top:10px; font-size:11px; font-weight:800; color:#fff; background:linear-gradient(180deg,#ff7aa2 0%,#ee4c86 100%); padding:5px 10px; border-radius:999px; letter-spacing:.01em; box-shadow:0 6px 12px -6px rgba(210,50,100,.6)}
+.cover-cap{margin:6px 2px 0; font-size:10.5px; font-weight:600; color:var(--faint); letter-spacing:-.01em; text-align:right}
+
+.podium{margin-top:12px; flex:none; background:var(--paper); border:1px solid var(--hair); border-radius:20px; padding:12px 13px 8px; box-shadow:var(--shadow)}
+.pod-h{margin:0 0 4px; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--muted)}
+.pod-row{display:flex; align-items:center; gap:9px; padding:6px 0}
+.pod-row + .pod-row{border-top:1px dashed var(--hair)}
+.pod-row .medal{flex:none; width:24px; text-align:center; font-size:17px; line-height:1}
+.pod-av{flex:none; width:40px; height:40px; border-radius:50%; object-fit:cover; object-position:center 20%; border:2px solid #fff; box-shadow:0 5px 12px -5px rgba(80,30,20,.35); background:#fff}
+.pod-row.gold .pod-av{width:46px; height:46px; box-shadow:0 0 0 2px #ffd166, 0 8px 16px -6px rgba(200,140,0,.5)}
+.pod-two{flex:none; display:flex; align-items:center}
+.pod-two img{width:32px; height:32px; border-radius:50%; object-fit:cover; object-position:center 20%; border:2px solid #fff; background:#fff; box-shadow:0 4px 10px -5px rgba(80,30,20,.35)}
+.pod-two img + img{margin-left:-10px}
+.pod-tx{flex:1; min-width:0; display:flex; align-items:baseline; gap:6px}
+.pod-tx b{font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.025em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pod-tx i{flex:none; font-style:normal; font-size:11px; font-weight:800; color:var(--muted)}
+.pod-row.gold .pod-tx b{font-size:15.5px; color:var(--ink)}
+
+/* 우승 선생님 CTA 카드 (활성 강의) */
+.cta-card{margin-top:12px; border-radius:22px; padding:16px 15px 14px; background:linear-gradient(165deg,#43203a 0%,#2d1427 100%); color:#fff8f5; box-shadow:0 22px 42px -24px rgba(59,28,49,.8); position:relative; overflow:hidden; flex:none}
+.cta-card::before{content:""; position:absolute; width:180px; height:180px; right:-70px; top:-80px; border-radius:50%; background:radial-gradient(circle, rgba(240,77,52,.38) 0%, rgba(240,77,52,0) 70%); pointer-events:none}
+.m-eyebrow{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:#ffb9a8; position:relative}
+.cta-course{margin:8px 0 0; font-family:var(--f-head); font-weight:800; font-size:18.5px; line-height:1.3; letter-spacing:-.03em; color:#fff8f5; position:relative}
+.cta-sub{margin:6px 0 0; font-size:12px; font-weight:600; line-height:1.5; color:rgba(255,248,245,.72); letter-spacing:-.015em; position:relative}
+.cta-pills{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px; position:relative}
+.cta-pills .pill{display:inline-flex; align-items:center; height:22px; padding:0 8px; border-radius:999px; background:rgba(255,248,245,.12); border:1px solid rgba(255,248,245,.18); font-size:10.5px; font-weight:800; color:#ffe0d6; white-space:nowrap}
+.cta-pills .pill.hot{color:#ffd9a8; border-color:rgba(255,190,120,.36); background:rgba(255,176,46,.14)}
+.cta-price{margin:9px 0 0; font-size:12.5px; font-weight:800; color:#ffd9a8; letter-spacing:-.01em; position:relative; line-height:1.45}
+.lecture-link{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:11px; height:46px; padding:0 15px; border-radius:14px; background:rgba(255,248,245,.1); border:1px solid rgba(255,248,245,.24); color:#fff8f5; text-decoration:none; font-size:13.5px; font-weight:800; letter-spacing:-.02em; position:relative}
+.lecture-link:active{transform:scale(.985)}
+.kakao-btn{
+  margin-top:10px; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:55px;
+  border-radius:16px; background:var(--kakao); color:var(--kakao-ink); text-decoration:none; font-size:15.5px; font-weight:800; letter-spacing:-.025em;
+  box-shadow:0 14px 26px -14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.5); transition:transform .14s ease; position:relative;
+}
+.kakao-btn:active{transform:scale(.985)}
+.kakao-btn svg{flex:none; display:block}
+.m-note{margin:9px 0 0; text-align:center; font-size:10.5px; font-weight:600; color:rgba(255,248,245,.5); letter-spacing:-.01em; position:relative}
+
+/* 오픈 예정 전용 카드 (핑크퐁) */
+.soon-card{margin-top:12px; border-radius:22px; padding:16px 15px 14px; background:linear-gradient(165deg,#fff3f8 0%,#ffe6ef 100%); border:1px solid rgba(226,64,118,.22); box-shadow:0 18px 36px -26px rgba(210,60,110,.55); flex:none; position:relative; overflow:hidden}
+.soon-card::before{content:""; position:absolute; width:170px; height:170px; right:-60px; top:-70px; border-radius:50%; background:radial-gradient(circle, rgba(255,120,160,.30) 0%, rgba(255,120,160,0) 70%); pointer-events:none}
+.soon-top{display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative}
+.soon-badge{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:#fff; background:linear-gradient(180deg,#ff7aa2 0%,#ee4c86 100%); padding:4px 9px; border-radius:99px; letter-spacing:.02em; white-space:nowrap}
+.soon-badge::before{content:""; width:5px; height:5px; border-radius:50%; background:#fff}
+.soon-co{font-size:11px; font-weight:800; color:#b0557a; letter-spacing:-.01em}
+.soon-card h3{margin:10px 0 0; font-family:var(--f-head); font-weight:800; font-size:20px; line-height:1.28; letter-spacing:-.03em; color:var(--ink); position:relative}
+.soon-sub{margin:7px 0 0; font-size:13px; line-height:1.55; font-weight:600; color:var(--ink-2); letter-spacing:-.02em; position:relative}
+.soon-card .kakao-btn{margin-top:13px; box-shadow:0 14px 24px -16px rgba(180,140,0,.65), inset 0 1px 0 rgba(255,255,255,.5)}
+.soon-card .m-note{margin:9px 0 0; color:#a6758a}
+
+.share-btn{
+  margin-top:12px; flex:none; display:flex; align-items:center; justify-content:center; gap:7px; width:100%; height:52px;
+  border-radius:16px; border:1.5px solid var(--coral-line); background:var(--coral-soft); color:var(--coral-ink);
+  font-size:14px; font-weight:800; letter-spacing:-.02em; cursor:pointer; box-shadow:0 10px 22px -18px rgba(214,58,34,.5);
+  -webkit-appearance:none; appearance:none;
+}
+.share-btn:active{transform:scale(.985)}
+.again-row{display:flex; gap:8px; margin-top:9px; flex:none}
+.sbtn{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:5px; height:48px; border-radius:14px;
+  border:1px solid var(--hair-2); background:var(--paper); color:var(--ink); font-size:12.5px; font-weight:800;
+  letter-spacing:-.02em; text-decoration:none; cursor:pointer; padding:0 8px; white-space:nowrap; -webkit-appearance:none; appearance:none;
+}
+.sbtn:active{transform:scale(.985)}
+.legal{margin:12px 0 0; text-align:center; font-size:10px; line-height:1.6; color:var(--faint); letter-spacing:-.01em; flex:none}
+
+/* 토스트 */
+.toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%,14px); max-width:calc(100vw - 40px); background:rgba(43,20,37,.94); color:#fff8f5; font-size:12.5px; font-weight:700; padding:11px 16px; border-radius:99px; box-shadow:0 14px 30px -12px rgba(0,0,0,.5); opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease; z-index:50; text-align:center; letter-spacing:-.015em}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════ INTRO ══════════ -->
+  <section class="view" id="v-intro" aria-label="인트로">
+    <header class="top rise" style="--d:0ms">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="../find-teacher/assets/baegoat-logo.png" width="79" height="26" alt="배곳"></div>
+      <span class="badge">이상형 월드컵</span>
+    </header>
+
+    <p class="eyebrow rise" style="--d:50ms">배곳 · 내 원픽 찾기</p>
+    <h1 class="hero-h1 rise" style="--d:90ms">내 <span class="em">원픽</span><br>영어 선생님 월드컵</h1>
+    <p class="hero-sub rise" style="--d:140ms">둘 중 더 끌리는 선생님을 톡톡 골라 보세요!</p>
+
+    <div class="modes rise" style="--d:190ms" role="radiogroup" aria-label="토너먼트 모드">
+      <button class="mode is-on" type="button" data-mode="8" role="radio" aria-checked="true">
+        <span class="mode-ic" aria-hidden="true">8</span>
+        <span class="mode-tx"><b>성인 빠른 8강</b><i>성인 13명 중 랜덤 8명 · 7매치 · 약 15초</i></span>
+        <span class="mode-rd" aria-hidden="true"></span>
+      </button>
+      <button class="mode" type="button" data-mode="16" role="radio" aria-checked="false">
+        <span class="mode-ic" aria-hidden="true">16</span>
+        <span class="mode-tx"><b>전체 16강</b><i>17명 풀 중 랜덤 16명<br>15매치 · 약 30초 · 핑크퐁 포함</i></span>
+        <span class="mode-rd" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="peek rise" style="--d:240ms" aria-hidden="true">
+      <p class="peek-cap"><i></i><span id="peekCap"></span></p>
+      <div class="peek-rows" id="peekRows"></div>
+    </div>
+
+    <div class="steps rise" style="--d:270ms">
+      <span><b>1</b> 얼굴 보고</span><i aria-hidden="true">→</i><span><b>2</b> 톡톡 고르기</span><i aria-hidden="true">→</i><span><b>3</b> 원픽 우승 🏆</span>
+    </div>
+
+    <div class="foot rise" style="--d:320ms">
+      <button class="cta" id="startBtn" type="button">월드컵 시작하기 <span class="arr" aria-hidden="true">→</span></button>
+      <p class="cta-note">얼굴 보고 톡톡 고르면 <b>15~30초</b>면 끝나요 · 가입 없이 바로</p>
+    </div>
+  </section>
+
+  <!-- ══════════ MATCH ══════════ -->
+  <section class="view" id="v-match" aria-label="월드컵 대결" hidden>
+    <div class="m-top">
+      <button class="back" id="backBtn" type="button" aria-label="뒤로 가기">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="#2a1a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="round-badge" id="roundBadge">8강 · 1 / 4</span>
+      <span class="m-count" id="matchCount">1 / 7</span>
+    </div>
+    <div class="pbar" aria-hidden="true"><i id="pFill"></i></div>
+
+    <div class="arena" id="arena">
+      <button class="fighter" id="cardA" type="button">
+        <span class="pickmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="face"><img id="imgA" src="../find-teacher/assets/p_estelle.jpg" alt="" width="184" height="184"></span>
+        <span class="fname" id="nameA"></span>
+        <span class="fhook" id="hookA"></span>
+        <span class="ftag" id="tagA"></span>
+      </button>
+
+      <div class="vs" aria-hidden="true"><span>VS</span></div>
+
+      <button class="fighter" id="cardB" type="button">
+        <span class="pickmark" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="face"><img id="imgB" src="../find-teacher/assets/p_heesu.jpg" alt="" width="184" height="184"></span>
+        <span class="fname" id="nameB"></span>
+        <span class="fhook" id="hookB"></span>
+        <span class="ftag" id="tagB"></span>
+      </button>
+    </div>
+    <p class="m-hint">더 끌리는 선생님을 탭하세요 · 탭하면 바로 다음 대결!</p>
+  </section>
+
+  <!-- ══════════ RESULT ══════════ -->
+  <section class="view" id="v-result" aria-label="우승 결과" hidden>
+    <header class="top">
+      <div class="brand" aria-label="배곳"><img class="brand-logo" src="../find-teacher/assets/baegoat-logo.png" width="79" height="26" alt="배곳"></div>
+      <span class="badge">이상형 월드컵</span>
+    </header>
+
+    <div class="friend-banner" id="friendBanner" hidden>
+      <p><b>친구가 뽑은 원픽!</b> 나도 내 원픽 찾아보기</p>
+      <button id="bannerBtn" type="button">나도 월드컵 해 보기 →</button>
+    </div>
+
+    <div class="win">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <p class="r-eyebrow">내 원픽 우승!</p>
+      <div class="r-name"><h1 id="rName">에스텔 쌤</h1><span class="win-pill">🏆 우승</span></div>
+      <p class="r-meta" id="rMeta"></p>
+      <p class="r-tag" id="rTag"></p>
+    </div>
+
+    <figure class="cover-fig">
+      <div class="cover">
+        <img id="rCover" src="../find-teacher/assets/t_estelle.jpg" alt="">
+        <span class="soon-over" id="rSoonOver" hidden>오픈 예정</span>
+      </div>
+      <figcaption class="cover-cap"><span id="rCoverPrefix">실제 배곳 강의 대표 이미지</span> · <span id="rCoverCap"></span></figcaption>
+    </figure>
+
+    <div class="podium" id="podium" hidden>
+      <p class="pod-h">결승·4강 미니 결과</p>
+      <div class="pod-row gold">
+        <span class="medal" aria-hidden="true">🥇</span>
+        <img class="pod-av" id="pod1img" src="../find-teacher/assets/p_estelle.jpg" alt="">
+        <span class="pod-tx"><b id="pod1name"></b><i>우승</i></span>
+      </div>
+      <div class="pod-row">
+        <span class="medal" aria-hidden="true">🥈</span>
+        <img class="pod-av" id="pod2img" src="../find-teacher/assets/p_heesu.jpg" alt="">
+        <span class="pod-tx"><b id="pod2name"></b><i>준우승</i></span>
+      </div>
+      <div class="pod-row">
+        <span class="medal" aria-hidden="true">🥉</span>
+        <span class="pod-two"><img id="pod3img" src="../find-teacher/assets/p_hanbin.jpg" alt=""><img id="pod4img" src="../find-teacher/assets/p_detox.jpg" alt=""></span>
+        <span class="pod-tx"><b id="pod3name"></b><i>4강 2명</i></span>
+      </div>
+    </div>
+
+    <!-- 활성 강의 CTA -->
+    <div class="cta-card" id="ctaCard">
+      <span class="m-eyebrow">🏆 우승 선생님의 강의</span>
+      <h3 class="cta-course" id="rCourse"></h3>
+      <p class="cta-sub" id="rCourseSub"></p>
+      <div class="cta-pills" id="rPills"></div>
+      <p class="cta-price" id="rPrice"></p>
+      <a class="lecture-link" id="rLecture" href="https://baegoat.com/kr/lecture/1197" target="_blank" rel="noopener"><span>배곳에서 강의 보러 가기</span><span aria-hidden="true">→</span></a>
+      <a class="kakao-btn" id="kakaoBtn" href="https://pf.kakao.com/_xeyxjWX/friend" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.2c-5.1 0-9.2 3.3-9.2 7.4 0 2.5 1.5 4.8 4 6.2l-.9 3.1c-.1.4.3.6.6.4l3.6-2.4c.6.1 1.2.1 1.9.1 5.1 0 9.2-3.3 9.2-7.4S17.1 3.2 12 3.2z" fill="#191600"/></svg>
+        <span id="kakaoLabel">카톡 친구 추가하고 시작 가이드 받기 →</span>
+      </a>
+      <p class="m-note">카톡 채널 추가 후 받아 볼 수 있어요 · 내 원픽 결과가 함께 전달돼요</p>
+    </div>
+
+    <!-- 오픈 예정 전용 CTA (핑크퐁) -->
+    <div class="soon-card" id="soonCard" hidden>
+      <div class="soon-top">
+        <span class="soon-badge">오픈 예정</span>
+        <span class="soon-co">더핑크퐁컴퍼니</span>
+      </div>
+      <h3>핑크퐁 영어, 배곳에 곧 들어와요!</h3>
+      <p class="soon-sub">카카오톡 채널을 추가해 두시면 핑크퐁 과정 오픈 소식과 출시 혜택을 가장 먼저 보내드려요.</p>
+      <a class="kakao-btn" id="soonKakao" href="https://pf.kakao.com/_xeyxjWX/friend" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.2c-5.1 0-9.2 3.3-9.2 7.4 0 2.5 1.5 4.8 4 6.2l-.9 3.1c-.1.4.3.6.6.4l3.6-2.4c.6.1 1.2.1 1.9.1 5.1 0 9.2-3.3 9.2-7.4S17.1 3.2 12 3.2z" fill="#191600"/></svg>
+        <span>카톡 친구 추가하고 오픈 알림 받기 →</span>
+      </a>
+      <p class="m-note">카톡 채널 추가 후 받아 볼 수 있어요 · 오픈 소식을 가장 먼저 보내드려요</p>
+    </div>
+
+    <button class="share-btn" id="shareBtn" type="button">🔗 결과 링크 복사하고 친구랑 비교하기</button>
+
+    <div class="again-row">
+      <button class="sbtn" id="againBtn" type="button">↺ 새 대진으로 다시 하기</button>
+      <a class="sbtn" id="quizLink" href="../find-teacher/">질문으로 찾기</a>
+    </div>
+
+    <p class="legal">가격·모집 일정은 2027-01-02 기준이며, 최신 정보는 배곳 강의 페이지에서 확인해 주세요.<br>이 페이지의 선생님·브랜드는 모두 배곳(baegoat.com)에서 판매 중이거나 오픈을 준비 중인 크리에이터·브랜드입니다.</p>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ───────────── 광고 추적 파라미터 (8종 패스스루) ───────────── */
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'baegoat', 'fbclid', 'gclid'];
+  var pageParams = new URLSearchParams(location.search);
+  var KAKAO_URL = 'https://pf.kakao.com/_xeyxjWX/friend';
+  var PAGE_URL = location.origin + location.pathname;
+  var ASSET = '../find-teacher/assets/';
+
+  /* ───────────── 배곳 17명 선생님·브랜드 (find-teacher v7 실측 데이터 그대로) ───────────── */
+  var CREATORS = [
+    /* ── 성인 13 ── */
+    {slug:'estelle', group:'adult', name:'에스텔 쌤', creator:'에스텔잉글리쉬',
+     hook:'2덩어리로 1초 입뚫기', tag:'스피킹 · 70만 멘토',
+     tagline:'70만 영어멘토 · 1초 만에 입뚫리는 2덩어리 영어', course:'입뚫영',
+     courseFull:'입뚫영 - 1초 만에 입을 뚫고 나오는 2덩어리 영어 스피킹',
+     lecture:1197, rating:'5.0', reviews:236, start:'1월 4일 개강', deadline:null,
+     price:'레벨1 189,000원~ · 전체 패키지 525,600원'},
+    {slug:'heesu', group:'adult', name:'희수 쌤', creator:'희수영어',
+     hook:'하루 10분 릴스톡', tag:'릴스톡 · 희수영어',
+     tagline:'하루 10분, 부담 없이 꾸준하게', course:'릴스톡 챌린지',
+     courseFull:'희수영어 릴스톡 챌린지 | 매일 카톡 알림 받고 하루 10분, 부담 없이 꾸준하게',
+     lecture:1201, rating:'5.0', reviews:43, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'1개월 69,000원 · 6개월 297,000원'},
+    {slug:'hanbin', group:'adult', name:'한빈 쌤', creator:'한빈쌤',
+     hook:'매일 20분 입닳영', tag:'말하기 · 한빈쌤',
+     tagline:'매일 20분, 입이 닳도록 영어 말하기', course:'입닳영 챌린지',
+     courseFull:'한빈쌤의 입닳영 챌린지 | 매일 20분! 입이 닳도록 영어 말하기 훈련',
+     lecture:1196, rating:'5.0', reviews:18, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'1개월 47,000원 · 12개월 402,000원'},
+    {slug:'detox', group:'adult', name:'디톡스 쌤', creator:'디톡스잉글리시',
+     hook:'통역사 출신 60일 스피킹', tag:'스피킹 · 디톡스잉글리시',
+     tagline:'국내파 원어민, 통역사 출신 영어 스피킹 강사', course:'60일 기적의 스피킹',
+     courseFull:'60일 기적의 스피킹',
+     lecture:1192, rating:'5.0', reviews:12, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'3개월 600,000원 (월 200,000원)'},
+    {slug:'sean', group:'adult', name:'션 쌤', creator:'미국인 션쌤',
+     hook:'원어민 현지 표현', tag:'원어민 · 미국인 션쌤',
+     tagline:'현지에서 실제로 쓰는 영어, 원어민 션쌤', course:'살아있는 영어',
+     courseFull:'살아있는 영어 | 원어민에게 실례 없이 묻고 답하기',
+     lecture:1324, rating:'5.0', reviews:6, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'3개월 189,000원 (정가 299,000원)'},
+    {slug:'leegeuncheol', group:'adult', name:'이근철 쌤', creator:'이근철영어스쿨',
+     hook:'AI 더빙으로 발음 교정', tag:'단어·문장 · 이근철영어스쿨',
+     tagline:'AI 더빙 교정으로 내 입에 착 붙는 영어', course:'미션 파서블 2,000',
+     courseFull:'영어 최중요 단어와 회화 문장 2,000개 미션 완성!',
+     lecture:1195, rating:'5.0', reviews:16, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'월간 59,000원 · 10개월 370,000원~'},
+    {slug:'minimal', group:'adult', name:'미니멀영어', creator:'미니멀영어',
+     hook:'두 문장이면 대화 완성', tag:'스몰토크 · 미니멀영어',
+     tagline:'하루 20분, 두 문장이면 대화가 됩니다', course:'스몰토크 챌린지',
+     courseFull:'미니멀영어 스몰토크 챌린지 | 뭘 물어도, 두 문장이면 대화가 됩니다',
+     lecture:1455, rating:null, reviews:0, start:'1월 4일 개강', deadline:null,
+     price:'12개월 456,000원 · 3개월 159,000원 · 1개월 59,000원'},
+    {slug:'spencer', group:'adult', name:'스펜서', creator:'스펜서',
+     hook:'쉬운 동사 5개로 말문 트기', tag:'동사 패턴 · 스펜서',
+     tagline:'쉬운 동사 5개로 말문이 트이는 영어', course:'쉬운 동사 한 달 챌린지',
+     courseFull:'스펜서의 쉬운 동사 한 달 챌린지',
+     lecture:1423, rating:null, reviews:0, start:'1월 4일 개강', deadline:null,
+     price:'1개월 59,000원 (정가 99,000원)'},
+    {slug:'leeboyoung', group:'adult', name:'이보영', creator:'이보영',
+     hook:'40년 이보영의 골든 토크', tag:'골든 토크 · 이보영',
+     tagline:'40년, 한국인에게 영어를 가르쳤습니다', course:'골든 토크',
+     courseFull:'이보영의 골든 토크 | 하고 싶던 그 말, 이제 영어로',
+     lecture:1356, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'12개월 456,000원 · 3개월 159,000원 · 1개월 59,000원'},
+    {slug:'kimdonggon', group:'adult', name:'김동곤', creator:'에듀TV',
+     hook:'뉴욕 여행 60장면', tag:'여행 · 에듀TV',
+     tagline:'에듀TV 뉴욕 여행 영어 · 뉴욕에서 꺼낼 한마디 60장면', course:'뉴욕 여행 영어',
+     courseFull:'[뉴욕 여행 영어] 세계의 중심 뉴욕 현지 영어, 이번엔 내 입으로',
+     lecture:1159, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'월 20,750원~ · 3개월 119,000원 · 1개월 59,000원'},
+    {slug:'helen', group:'adult', name:'헬렌', creator:'에듀TV',
+     hook:'LA 여행 60장면', tag:'여행 · 에듀TV',
+     tagline:'에듀TV LA 여행 영어 · 왕초보도 입터지는 60장면', course:'LA 여행 영어',
+     courseFull:'[LA 여행 영어] 왕초보도 입터지는 LA 여행 영어',
+     lecture:1158, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'월 20,750원~ · 3개월 119,000원 · 1개월 59,000원'},
+    {slug:'sydney', group:'adult', name:'시드니 정', creator:'에듀TV',
+     hook:'하루 10분 필수동사 패턴', tag:'패턴 · 에듀TV',
+     tagline:'에듀TV 필수동사 끝장패턴 · 하루 10분, 패턴 하나로', course:'필수동사 끝장패턴',
+     courseFull:'[필수동사 끝장패턴] 하루 10분, 패턴 하나로 말문이 트입니다',
+     lecture:1098, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'월 20,750원~ · 3개월 119,000원 · 1개월 59,000원'},
+    {slug:'haley', group:'adult', name:'헤일리 쌤', creator:'헤일리 영어',
+     hook:'EBS 헤일리의 소리 고리', tag:'듣기 · 헤일리 영어',
+     tagline:'EBS 영어 방송 진행 · 소리 고리로 듣고 말하는 영어', course:'영어 듣고말해 365',
+     courseFull:'영어 듣고말해 365',
+     lecture:1194, rating:'5.0', reviews:47, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'12개월 497,000원 · 3개월 147,000원 · 월간 구독 69,000원'},
+    /* ── 키즈 4 ── */
+    {slug:'efuture', group:'kid', name:'이퓨쳐 클래식 리더스', creator:'이퓨쳐 e-future',
+     hook:'명작 원서 내 목소리로', tag:'키즈 · 이퓨쳐', grade:'초1~예비중',
+     tagline:'세계 명작 원서, 내 목소리로 말해요', course:'클래식 리더스',
+     courseFull:'[초1~예비중] 이퓨쳐 클래식 리더스 | 1년에 2,474문장, 내 목소리로 말해요',
+     lecture:995, rating:'4.3', reviews:3, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'12개월 249,000원 · 3개월 119,000원 · 1개월 59,000원'},
+    {slug:'kongsuni', group:'kid', name:'콩순이', creator:'콩순이',
+     hook:'콩순이 장면에 내 목소리 더빙', tag:'키즈 · 콩순이', grade:'초등',
+     tagline:'좋아하는 콩순이 장면에 우리 아이 목소리로 더빙', course:'콩순이 키즈 영어',
+     courseFull:'[초등] 콩순이 키즈 영어 | 우리 아이가 먼저 찾는 더빙',
+     lecture:994, rating:'4.5', reviews:2, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'12개월 249,000원 · 3개월 119,000원 · 1개월 59,000원'},
+    {slug:'bread', group:'kid', name:'브레드이발소', creator:'브레드이발소',
+     hook:'넷플릭스 1위 애니로 영어', tag:'키즈 · 브레드이발소', grade:'초등 3~6학년',
+     tagline:'넷플릭스 1위 애니로 매일 20분 영어', course:'브레드이발소 키즈 영어',
+     courseFull:'[초등 3~6학년] 브레드이발소 키즈 영어 | 아이가 먼저 켜는 하루 20분 영어',
+     lecture:993, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감',
+     price:'12개월 249,000원 · 3개월 119,000원 · 1개월 59,000원'},
+    {slug:'pinkfong', group:'kid', name:'핑크퐁', creator:'더핑크퐁컴퍼니', soon:true, grade:'유아·미취학~초저',
+     soonSub:'더핑크퐁컴퍼니 · 배곳에 곧 오픈해요!',
+     hook:'노래·율동 첫 영어', tag:'키즈 · 곧 오픈',
+     tagline:'노래·율동·친숙한 캐릭터로 즐겁게 말하는 첫 영어', course:'핑크퐁 영어',
+     courseFull:'핑크퐁 영어'}
+  ];
+  var BY_SLUG = {}; CREATORS.forEach(function(c){ BY_SLUG[c.slug] = c; });
+  var ADULTS = CREATORS.filter(function(c){ return c.group === 'adult'; });
+  var ALL = CREATORS;
+
+  function avatarOf(c){ return ASSET + 'p_' + c.slug + '.jpg'; }
+  function coverOf(c){ return ASSET + 't_' + c.slug + '.jpg'; }
+
+  /* ───────────── 상태 ───────────── */
+  var state = {
+    view:'intro', mode:8, shared:false, busy:false,
+    token:0, roundIdx:0, matchIdx:0, roundPlayers:[], nextPlayers:[],
+    done:0, total:7, semis:[], podium:null, champ:null, pickTimer:null
+  };
+
+  function roundNames(mode){ return mode === 16 ? ['16강','8강','4강','결승'] : ['8강','4강','결승']; }
+  function totalMatches(mode){ return mode === 16 ? 15 : 7; }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function noSpaceLen(s){ return String(s).replace(/\s/g, '').length; }
+
+  /* ───────────── 추적 링크 (UTM 8종 + wc_champ + wc_mode) ───────────── */
+  function withTracking(base, slug){
+    try{
+      var out = new URL(base, location.href);
+      TRACK_KEYS.forEach(function(k){ var v = pageParams.get(k); if(v) out.searchParams.set(k, v); });
+      if(slug) out.searchParams.set('wc_champ', slug);
+      out.searchParams.set('wc_mode', String(state.mode));
+      return out.toString();
+    }catch(e){ return base; }
+  }
+
+  /* ───────────── 뷰 전환 ───────────── */
+  function showView(name){
+    state.view = name;
+    $('#v-intro').hidden = name !== 'intro';
+    $('#v-match').hidden = name !== 'match';
+    $('#v-result').hidden = name !== 'result';
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+
+  /* ───────────── INTRO ───────────── */
+  function renderPeek(){
+    var pool = state.mode === 16 ? shuffle(ALL).slice(0, 16) : shuffle(ADULTS).slice(0, 8);
+    $('#peekCap').innerHTML = state.mode === 16
+      ? '<b>17명</b> 중 랜덤 16명이 나와요 · 핑크퐁 포함'
+      : '<b>성인 13명</b> 중 랜덤 8명이 나와요';
+    var box = $('#peekRows');
+    box.innerHTML = '';
+    var perRow = 8;
+    for(var r = 0; r < pool.length / perRow; r++){
+      var row = document.createElement('div'); row.className = 'peek-row';
+      for(var i = 0; i < perRow; i += 2){
+        var pair = document.createElement('span'); pair.className = 'peek-pair';
+        [pool[r * perRow + i], pool[r * perRow + i + 1]].forEach(function(c){
+          var im = document.createElement('img');
+          im.src = avatarOf(c); im.alt = ''; im.width = 32; im.height = 32;
+          pair.appendChild(im);
+        });
+        row.appendChild(pair);
+        if(i < perRow - 2){
+          var vs = document.createElement('span'); vs.className = 'peek-vs'; vs.textContent = 'VS';
+          row.appendChild(vs);
+        }
+      }
+      box.appendChild(row);
+    }
+  }
+
+  function setMode(m){
+    state.mode = (m === 16) ? 16 : 8;
+    $$('.mode').forEach(function(b){
+      var on = Number(b.getAttribute('data-mode')) === state.mode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    renderPeek();
+  }
+
+  function renderIntro(){
+    setMode(state.mode);
+  }
+
+  /* ───────────── MATCH ───────────── */
+  function startTournament(){
+    state.token++;
+    state.shared = false; state.podium = null; state.champ = null; state.busy = false;
+    state.roundIdx = 0; state.matchIdx = 0; state.done = 0;
+    state.total = totalMatches(state.mode);
+    state.semis = []; state.nextPlayers = [];
+    state.roundPlayers = state.mode === 16 ? shuffle(ALL).slice(0, 16) : shuffle(ADULTS).slice(0, 8);
+    clearChampUrl();
+    showView('match');
+    renderMatch();
+    return true;
+  }
+
+  function currentPair(){
+    return {
+      a: state.roundPlayers[state.matchIdx * 2],
+      b: state.roundPlayers[state.matchIdx * 2 + 1]
+    };
+  }
+
+  function fillCard(side, c){
+    var img = $('#img' + side);
+    img.src = avatarOf(c);
+    img.alt = c.name + ' ' + c.creator;
+    var nm = $('#name' + side);
+    nm.textContent = c.name;
+    nm.className = 'fname' + (noSpaceLen(c.name) >= 7 ? ' long' : '');
+    $('#hook' + side).textContent = c.hook;
+    var tg = $('#tag' + side);
+    tg.textContent = c.tag;
+    tg.className = 'ftag' + (c.soon ? ' soon' : '');
+    $('#card' + side).setAttribute('aria-label', c.name + ' — ' + c.hook + ' 선택');
+  }
+
+  function renderMatch(){
+    var names = roundNames(state.mode);
+    var isFinal = state.roundIdx === names.length - 1;
+    var matchesInRound = state.roundPlayers.length / 2;
+    var badge = $('#roundBadge');
+    if(isFinal){
+      badge.textContent = '결승 🏆';
+      badge.classList.add('final');
+    } else {
+      badge.textContent = names[state.roundIdx] + ' · ' + (state.matchIdx + 1) + ' / ' + matchesInRound;
+      badge.classList.remove('final');
+    }
+    $('#matchCount').textContent = (state.done + 1) + ' / ' + state.total;
+    $('#pFill').style.width = (state.done / state.total * 100) + '%';
+
+    var p = currentPair();
+    var ca = $('#cardA'), cb = $('#cardB');
+    ca.className = 'fighter'; cb.className = 'fighter';
+    fillCard('A', p.a);
+    fillCard('B', p.b);
+
+    var arena = $('#arena');
+    arena.classList.remove('deal');
+    void arena.offsetWidth;
+    arena.classList.add('deal');
+  }
+
+  function pick(side){
+    if(state.view !== 'match' || state.busy) return;
+    state.busy = true;
+    var p = currentPair();
+    var win = side === 'a' ? p.a : p.b;
+    var lose = side === 'a' ? p.b : p.a;
+    $('#arena').classList.remove('deal');
+    $('#card' + side.toUpperCase()).classList.add('picked');
+    $('#card' + (side === 'a' ? 'B' : 'A')).classList.add('dim');
+    var token = state.token;
+    state.pickTimer = setTimeout(function(){
+      if(token !== state.token) return;
+      state.busy = false;
+      advance(win, lose);
+    }, 260);
+  }
+
+  function advance(win, lose){
+    var names = roundNames(state.mode);
+    state.done++;
+    if(state.roundIdx === names.length - 1){
+      state.podium = { champ: win, runnerUp: lose, semis: state.semis.slice(0, 2) };
+      finishTournament();
+      return;
+    }
+    if(state.roundIdx === names.length - 2) state.semis.push(lose);
+    state.nextPlayers.push(win);
+    state.matchIdx++;
+    if(state.matchIdx >= state.roundPlayers.length / 2){
+      state.roundIdx++;
+      state.matchIdx = 0;
+      state.roundPlayers = state.nextPlayers;
+      state.nextPlayers = [];
+    }
+    renderMatch();
+  }
+
+  function finishTournament(){
+    var c = state.podium.champ;
+    renderResult(c.slug, false);
+    setResultUrl(c.slug);
+    showView('result');
+  }
+
+  /* ───────────── RESULT ───────────── */
+  function metaHtml(c){
+    var html = '<img src="' + avatarOf(c) + '" alt="" width="22" height="22">';
+    html += '<span>' + esc(c.creator) + '</span>';
+    if(c.grade){ html += '<span class="dot">·</span><span>' + esc(c.grade) + '</span>'; }
+    if(c.soon){
+      html += '<span class="dot">·</span><span class="soon-txt">오픈 예정</span>';
+      return html;
+    }
+    if(c.rating){
+      html += '<span class="dot">·</span><span class="star">★ ' + c.rating + '</span><span>(' + c.reviews + ')</span>';
+    } else if(c.start){
+      html += '<span class="dot">·</span><span>' + esc(c.start) + '</span>';
+    }
+    return html;
+  }
+
+  function renderPodium(pd){
+    if(!pd || !pd.champ) return;
+    var box = $('#podium');
+    box.hidden = false;
+    $('#pod1img').src = avatarOf(pd.champ); $('#pod1img').alt = pd.champ.name;
+    $('#pod1name').textContent = pd.champ.name;
+    $('#pod2img').src = avatarOf(pd.runnerUp); $('#pod2img').alt = pd.runnerUp.name;
+    $('#pod2name').textContent = pd.runnerUp.name;
+    var s = pd.semis || [];
+    if(s.length >= 2){
+      $('#pod3img').src = avatarOf(s[0]); $('#pod3img').alt = s[0].name;
+      $('#pod4img').src = avatarOf(s[1]); $('#pod4img').alt = s[1].name;
+      $('#pod3name').textContent = s[0].name + ' · ' + s[1].name;
+    } else if(s.length === 1){
+      $('#pod3img').src = avatarOf(s[0]); $('#pod3img').alt = s[0].name;
+      $('#pod4img').hidden = true;
+      $('#pod3name').textContent = s[0].name;
+    }
+  }
+
+  function renderResult(slug, shared){
+    var c = BY_SLUG[slug];
+    if(!c) return;
+    state.champ = c;
+    state.shared = !!shared;
+
+    $('#friendBanner').hidden = !shared;
+
+    var nmEl = $('#rName');
+    nmEl.textContent = c.name;
+    var L = noSpaceLen(c.name);
+    nmEl.className = L >= 8 ? 'xlong' : (L >= 5 ? 'long' : '');
+    $('#rMeta').innerHTML = metaHtml(c);
+    $('#rTag').textContent = c.soon ? c.soonSub : c.tagline;
+
+    var cover = $('#rCover');
+    cover.src = coverOf(c);
+    cover.alt = c.soon ? (c.creator + ' ' + c.name + ' 공식 캐릭터 이미지') : (c.creator + ' ' + c.course + ' 배곳 강의 대표 이미지');
+    $('#rSoonOver').hidden = !c.soon;
+    $('#rCoverPrefix').textContent = c.soon ? '공식 캐릭터 이미지' : '실제 배곳 강의 대표 이미지';
+    $('#rCoverCap').textContent = c.soon ? c.name : c.course;
+
+    /* 결승·4강 미니 결과 — 직접 완주한 경우에만 (공유 링크에는 없음) */
+    var hasPodium = !shared && state.podium && state.podium.champ && state.podium.champ.slug === slug;
+    $('#podium').hidden = !hasPodium;
+    if(hasPodium) renderPodium(state.podium);
+
+    if(c.soon){
+      $('#ctaCard').hidden = true;
+      $('#soonCard').hidden = false;
+      $('#soonKakao').href = withTracking(KAKAO_URL, slug);
+    } else {
+      $('#ctaCard').hidden = false;
+      $('#soonCard').hidden = true;
+      $('#rCourse').textContent = c.courseFull;
+      $('#rCourseSub').textContent = c.creator + (c.grade ? ' · ' + c.grade : '');
+      var pills = [];
+      if(c.rating) pills.push('<span class="pill hot">★ ' + c.rating + ' (' + c.reviews + ')</span>');
+      else if(c.start) pills.push('<span class="pill">' + esc(c.start) + '</span>');
+      if(c.deadline) pills.push('<span class="pill hot">' + esc(c.deadline) + '</span>');
+      $('#rPills').innerHTML = pills.join('');
+      $('#rPills').hidden = pills.length === 0;
+      $('#rPrice').textContent = c.price;
+      $('#rPrice').hidden = !c.price;
+      $('#rLecture').href = withTracking('https://baegoat.com/kr/lecture/' + c.lecture, slug);
+      $('#kakaoBtn').href = withTracking(KAKAO_URL, slug);
+      $('#kakaoLabel').textContent = '카톡 친구 추가하고 시작 가이드 받기 →';
+    }
+    $('#quizLink').href = withTracking('../find-teacher/', slug);
+  }
+
+  /* ───────────── URL 상태 ───────────── */
+  function setResultUrl(slug){
+    try{
+      var p = new URLSearchParams(location.search);
+      p.set('champ', slug);
+      p.set('mode', String(state.mode));
+      history.replaceState(null, '', location.pathname + '?' + p.toString());
+    }catch(e){}
+  }
+  function clearChampUrl(){
+    try{
+      var p = new URLSearchParams(location.search);
+      p.delete('champ'); p.delete('mode');
+      var qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+    }catch(e){}
+  }
+  function shareUrlFor(slug){
+    return PAGE_URL + '?champ=' + encodeURIComponent(slug) + '&mode=' + state.mode;
+  }
+
+  /* ───────────── 공유 / 복사 ───────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+  }
+  function copyText(text, okMsg){
+    function ok(){ toast(okMsg || '링크가 복사됐어요!'); }
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select();
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if(done) ok(); else toast('복사가 안 됐어요. 주소창의 링크를 복사해 주세요');
+      }catch(e){ toast('복사가 안 됐어요. 주소창의 링크를 복사해 주세요'); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    } else { fallback(); }
+  }
+
+  /* ───────────── 진입 ───────────── */
+  function readModeParam(){
+    var m = Number(pageParams.get('mode'));
+    return (m === 8 || m === 16) ? m : null;
+  }
+
+  (function init(){
+    $('#startBtn').addEventListener('click', function(){ startTournament(); });
+    $$('.mode').forEach(function(b){
+      b.addEventListener('click', function(){ setMode(Number(b.getAttribute('data-mode'))); });
+    });
+    $('#cardA').addEventListener('click', function(){ pick('a'); });
+    $('#cardB').addEventListener('click', function(){ pick('b'); });
+
+    $('#backBtn').addEventListener('click', function(){
+      state.token++;
+      state.busy = false;
+      clearTimeout(state.pickTimer);
+      showView('intro');
+    });
+
+    $('#shareBtn').addEventListener('click', function(){
+      if(!state.champ) return;
+      copyText(shareUrlFor(state.champ.slug), '링크가 복사됐어요!');
+    });
+    $('#againBtn').addEventListener('click', function(){
+      startTournament();
+    });
+    $('#bannerBtn').addEventListener('click', function(){
+      state.podium = null; state.shared = false;
+      clearChampUrl();
+      renderIntro();
+      showView('intro');
+    });
+
+    var modeP = readModeParam();
+    if(modeP) state.mode = modeP;
+
+    var champ = pageParams.get('champ');
+    if(champ && BY_SLUG[champ]){
+      var c = BY_SLUG[champ];
+      if(!modeP) state.mode = c.group === 'kid' ? 16 : 8;
+      renderResult(champ, true);
+      showView('result');
+    } else {
+      renderIntro();
+      showView('intro');
+    }
+  })();
+})();
+</script>
+</body>
+</html>
