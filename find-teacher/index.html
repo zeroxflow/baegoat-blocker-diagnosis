@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff8f5">
 <title>30초 만에 나에게 딱 맞는 영어 선생님 찾기 · 배곳</title>
-<meta name="description" content="질문 몇 개면 돼요. 배곳에서 만날 수 있는 14명의 선생님·브랜드 중 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
+<meta name="description" content="질문 몇 개면 돼요. 배곳에서 만날 수 있는 16명의 선생님·브랜드 중 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <link rel="icon" type="image/png" href="assets/baegoat-favicon.png">
 <link rel="apple-touch-icon" href="assets/baegoat-apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/">
 <meta property="og:title" content="30초 만에 나에게 딱 맞는 영어 선생님 찾기">
-<meta property="og:description" content="성인 11명 + 키즈 3개, 배곳의 14명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
+<meta property="og:description" content="성인 13명 + 키즈 3개, 배곳의 16명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/assets/og-find-teacher.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="나에게 딱 맞는 영어 선생님 찾기 — 배곳">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="30초 만에 나에게 딱 맞는 영어 선생님 찾기">
-<meta name="twitter:description" content="성인 11명 + 키즈 3개, 배곳의 14명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
+<meta name="twitter:description" content="성인 13명 + 키즈 3개, 배곳의 16명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/assets/og-find-teacher.jpg">
 <link rel="preload" href="assets/baegoat-logo.png" as="image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -88,23 +88,23 @@ a{color:inherit}
 .hero-sub{margin:6px 0 0; font-size:12px; line-height:1.5; font-weight:600; color:var(--ink-2); letter-spacing:-.015em; flex:none}
 .hero-sub b{color:var(--ink); font-weight:800}
 
-/* 선생님·브랜드 14 아바타 스트립 — 4열 큰 얼굴(72px, 키즈 80px) */
+/* 선생님·브랜드 16 아바타 스트립 — 성인 13명(5+4+4 · 62px) + 키즈 3(70px), 전원 얼굴 */
 .strip{margin-top:10px; flex:none; background:linear-gradient(180deg,#fffdfb 0%,#fff6f1 100%); border:1px solid var(--hair); border-radius:24px; padding:12px 9px 12px; box-shadow:var(--shadow)}
 .strip-cap{display:flex; align-items:center; justify-content:center; gap:6px; margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.03em}
 .strip-cap i{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--coral); flex:none}
 .av-groups{margin-top:8px; display:flex; flex-direction:column; gap:9px}
 .av-group-h{display:flex; align-items:center; justify-content:center; gap:5px; margin:0 0 5px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.01em}
 .av-group-h b{color:var(--coral-ink); font-weight:800}
-.av-grid{--av:72px; display:flex; flex-wrap:wrap; justify-content:center; row-gap:8px}
-.av-grid .av{flex:0 0 calc(100% / 4); padding:0 2px}
-.av-grid.kids{--av:80px}
-.av-grid.kids .av{flex-basis:calc(100% / 3)}
-.av{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
+.av-rows{--av:62px; display:flex; flex-direction:column; align-items:center; gap:7px}
+.av-row{display:flex; justify-content:center; align-items:flex-start; gap:3px}
+.av-grid{--av:70px; display:flex; flex-wrap:wrap; justify-content:center; row-gap:7px}
+.av-grid .av{flex:0 0 calc(100% / 3); padding:0 2px}
+.av{display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; width:var(--av)}
 .av img{width:var(--av); height:var(--av); border-radius:50%; object-fit:cover; object-position:center 20%; border:2.5px solid #fff; box-shadow:0 7px 16px -6px rgba(80,30,20,.34); display:block; background:#fff}
-.av.logo img{object-fit:contain; object-position:center; padding:6px; background:#fff}
 .av span{max-width:100%; font-size:11px; font-weight:600; line-height:1.25; color:var(--ink); letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-@media (max-width:380px){.av-grid{--av:64px; row-gap:7px} .av-grid.kids{--av:72px}}
-@media (max-width:340px){.av-grid{--av:58px} .av-grid.kids{--av:64px}}
+.av span.two{white-space:normal; line-height:1.18; font-size:10.5px; text-align:center}
+@media (max-width:380px){.av-rows{--av:56px; gap:6px} .av-row{gap:2px} .av-grid{--av:64px}}
+@media (max-width:340px){.av-rows{--av:50px} .av-grid{--av:58px}}
 .intro-facts{display:inline-flex; align-self:center; align-items:center; gap:8px; margin-top:10px; flex:none; padding:6px 14px; border-radius:999px; background:rgba(255,253,251,.82); border:1px solid var(--hair); font-size:11.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap}
 .intro-facts b{color:var(--ink); font-weight:800}
 .intro-facts i{font-style:normal; color:var(--coral); font-weight:800; opacity:.8}
@@ -154,6 +154,7 @@ a{color:inherit}
 .r-name{display:flex; align-items:baseline; justify-content:center; gap:9px; margin:6px 0 0; flex-wrap:wrap}
 .r-name h1{margin:0; font-family:var(--f-head); font-weight:800; font-size:43px; line-height:1.24; letter-spacing:-.03em; color:var(--ink)}
 .r-name h1.long{font-size:33px}
+.r-name h1.xlong{font-size:26px}
 .pct{display:inline-flex; align-items:center; height:27px; padding:0 11px; border-radius:999px; background:var(--coral); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.01em; transform:translateY(-5px); box-shadow:0 8px 16px -8px rgba(214,58,34,.7); white-space:nowrap}
 .r-meta{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px 7px; margin-top:9px; font-size:12px; font-weight:700; color:var(--ink-2)}
 .r-meta img{width:22px; height:22px; border-radius:50%; object-fit:cover; border:1px solid var(--hair-2)}
@@ -195,6 +196,7 @@ a{color:inherit}
 .singles{margin-top:12px; padding-top:11px; border-top:1px dashed var(--hair-2)}
 .singles-h{margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.01em}
 .single-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px}
+.single-grid.one{grid-template-columns:1fr}
 .single{display:block; text-decoration:none; background:var(--paper-2); border:1px solid var(--hair); border-radius:11px; padding:8px 9px; min-width:0}
 .single b{display:block; font-size:11.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .single span{display:block; margin-top:2px; font-size:10px; font-weight:600; color:var(--muted)}
@@ -258,33 +260,41 @@ a{color:inherit}
 
     <p class="eyebrow rise" style="--d:50ms">배곳 · 선생님·브랜드 궁합 테스트</p>
     <h1 class="hero-h1 rise" style="--d:90ms">30초 만에 <span class="em">나에게 딱</span> 맞는<br>영어 선생님 찾기</h1>
-    <p class="hero-sub rise" style="--d:140ms">질문 3~5개 · <b>14명의 선생님·브랜드</b> 중 딱 맞는 한 곳!</p>
+    <p class="hero-sub rise" style="--d:140ms">질문 3~5개 · <b>16명의 선생님·브랜드</b> 중 딱 맞는 한 곳!</p>
 
     <div class="strip rise" style="--d:190ms">
-      <p class="strip-cap"><i></i>배곳에서 만날 수 있는 14명의 선생님·브랜드</p>
+      <p class="strip-cap"><i></i>배곳에서 만날 수 있는 16명의 선생님·브랜드</p>
       <div class="av-groups">
         <div>
-          <p class="av-group-h"><b>성인 11</b> · 내 영어</p>
-          <div class="av-grid" aria-hidden="true">
-            <div class="av"><img src="assets/p_estelle.jpg" alt="" width="72" height="72"><span>에스텔</span></div>
-            <div class="av"><img src="assets/p_heesu.jpg" alt="" width="72" height="72"><span>희수</span></div>
-            <div class="av"><img src="assets/p_hanbin.jpg" alt="" width="72" height="72"><span>한빈</span></div>
-            <div class="av"><img src="assets/p_detox.jpg" alt="" width="72" height="72"><span>디톡스</span></div>
-            <div class="av"><img src="assets/p_sean.jpg" alt="" width="72" height="72"><span>션</span></div>
-            <div class="av"><img src="assets/p_leegeuncheol.jpg" alt="" width="72" height="72"><span>이근철</span></div>
-            <div class="av"><img src="assets/p_minimal.jpg" alt="" width="72" height="72"><span>미니멀영어</span></div>
-            <div class="av"><img src="assets/p_spencer.jpg" alt="" width="72" height="72"><span>스펜서</span></div>
-            <div class="av"><img src="assets/p_leeboyoung.jpg" alt="" width="72" height="72"><span>이보영</span></div>
-            <div class="av logo"><img src="assets/p_edutv.jpg" alt="" width="72" height="72"><span>에듀TV</span></div>
-            <div class="av"><img src="assets/p_haley.jpg" alt="" width="72" height="72"><span>헤일리</span></div>
+          <p class="av-group-h"><b>성인 13</b> · 내 영어</p>
+          <div class="av-rows" aria-hidden="true">
+            <div class="av-row">
+              <div class="av"><img src="assets/p_estelle.jpg" alt="" width="62" height="62"><span>에스텔</span></div>
+              <div class="av"><img src="assets/p_heesu.jpg" alt="" width="62" height="62"><span>희수</span></div>
+              <div class="av"><img src="assets/p_hanbin.jpg" alt="" width="62" height="62"><span>한빈</span></div>
+              <div class="av"><img src="assets/p_detox.jpg" alt="" width="62" height="62"><span>디톡스</span></div>
+              <div class="av"><img src="assets/p_sean.jpg" alt="" width="62" height="62"><span>션</span></div>
+            </div>
+            <div class="av-row">
+              <div class="av"><img src="assets/p_leegeuncheol.jpg" alt="" width="62" height="62"><span>이근철</span></div>
+              <div class="av"><img src="assets/p_minimal.jpg" alt="" width="62" height="62"><span>미니멀영어</span></div>
+              <div class="av"><img src="assets/p_spencer.jpg" alt="" width="62" height="62"><span>스펜서</span></div>
+              <div class="av"><img src="assets/p_leeboyoung.jpg" alt="" width="62" height="62"><span>이보영</span></div>
+            </div>
+            <div class="av-row">
+              <div class="av"><img src="assets/p_kimdonggon.jpg" alt="" width="62" height="62"><span>김동곤</span></div>
+              <div class="av"><img src="assets/p_helen.jpg" alt="" width="62" height="62"><span>헬렌</span></div>
+              <div class="av"><img src="assets/p_sydney.jpg" alt="" width="62" height="62"><span>시드니 정</span></div>
+              <div class="av"><img src="assets/p_haley.jpg" alt="" width="62" height="62"><span>헤일리</span></div>
+            </div>
           </div>
         </div>
         <div>
           <p class="av-group-h"><b>키즈 3</b> · 우리 아이 영어</p>
           <div class="av-grid kids" aria-hidden="true">
-            <div class="av logo"><img src="assets/p_efuture.jpg" alt="" width="80" height="80"><span>이퓨쳐</span></div>
-            <div class="av"><img src="assets/p_kongsuni.jpg" alt="" width="80" height="80"><span>콩순이</span></div>
-            <div class="av"><img src="assets/p_bread.jpg" alt="" width="80" height="80"><span>브레드이발소</span></div>
+            <div class="av"><img src="assets/p_efuture.jpg" alt="" width="70" height="70"><span class="two">이퓨쳐<br>클래식 리더스</span></div>
+            <div class="av"><img src="assets/p_kongsuni.jpg" alt="" width="70" height="70"><span>콩순이</span></div>
+            <div class="av"><img src="assets/p_bread.jpg" alt="" width="70" height="70"><span>브레드이발소</span></div>
           </div>
         </div>
       </div>
@@ -475,9 +485,9 @@ a{color:inherit}
     q.opts.forEach(function(o){ OPT_TEXT[q.key][o.v] = o.t; });
   });
 
-  /* ───────────── 배곳 14명 선생님·브랜드 (2027-01-02 baegoat.com 실측, 전부 판매 중) ───────────── */
+  /* ───────────── 배곳 16명 선생님·브랜드 (2027-01-02 baegoat.com 실측, 전부 판매 중) ───────────── */
   var CREATORS = [
-    /* ── 성인 11 ── */
+    /* ── 성인 13 ── */
     {
       slug:'estelle', group:'adult', name:'에스텔 쌤', creator:'에스텔잉글리쉬',
       tagline:'70만 영어멘토 · 1초 만에 입뚫리는 2덩어리 영어',
@@ -749,40 +759,98 @@ a{color:inherit}
       sig:{q1:'work', q2:'mouth', q3:'frame', q4:'20plus'}
     },
     {
-      slug:'edutv', group:'adult', name:'에듀TV', creator:'에듀TV',
-      tagline:'교육부 허가 재단이 운영하는 교육 전문 채널',
-      course:'여행 영어 패키지', courseFull:'[미국 여행·생활 영어] 에듀TV 여행 영어 패키지 | 여행 영어 4과정, 1년 코스로 한 번에',
-      lecture:1200, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
-      price:'12개월권 249,000원 (정가 476,000원)',
-      img:'assets/t_edutv.jpg', avatar:'assets/p_edutv.jpg',
+      slug:'kimdonggon', group:'adult', name:'김동곤', creator:'에듀TV',
+      tagline:'에듀TV 뉴욕 여행 영어 · 뉴욕에서 꺼낼 한마디 60장면',
+      course:'뉴욕 여행 영어', courseFull:'[뉴욕 여행 영어] 세계의 중심 뉴욕 현지 영어, 이번엔 내 입으로',
+      lecture:1159, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'월 20,750원~ · 3개월 119,000원 · 1개월 59,000원',
+      img:'assets/t_kimdonggon.jpg', avatar:'assets/p_kimdonggon.jpg',
       features:[
-        '뉴욕·LA·미국 생활·필수동사 4과정 240강',
-        '강의 보고 단어·어순·더빙으로 직접 말하기',
-        '한 번 결제로 12개월, 평일 하루 1강'
+        '입국심사부터 브로드웨이까지 여행 순서 60장면',
+        '평일 하루 1강(10~13분) 강의 → 단어·어순 → 더빙',
+        '아침 알림톡으로 평일 하루 1강, 12주 완주'
       ],
-      lead:'미국 여행 필수 한마디 60 치트시트', leadSub:'뉴욕·LA·미국 생활 4과정 맛보기를 카톡으로',
-      cta:'에듀TV 치트시트 카톡으로 받기',
-      singles:[
-        {lecture:1159, name:'뉴욕 여행 영어', price:'3개월 119,000원~ · 1개월 59,000원'},
-        {lecture:1158, name:'LA 여행 영어', price:'3개월 119,000원~ · 1개월 59,000원'},
-        {lecture:1098, name:'필수동사 끝장패턴', price:'3개월 119,000원~ · 1개월 59,000원'},
-        {lecture:1097, name:'미국서 살아남기', price:'3개월 119,000원~ · 1개월 59,000원'}
-      ],
-      q1:{travel:5, work:2, basics:4, nuance:1}, q2:{words:4, mouth:3, listen:4, stiff:4},
-      q3:{tension:1, frame:3, real:3, routine:5}, q4:{'10min':5, '20plus':2},
+      lead:'뉴욕 여행 필수 한마디 60 치트시트', leadSub:'뉴욕 60장면 맛보기 미션을 카톡으로 먼저 체험해 보세요',
+      cta:'김동곤 치트시트 카톡으로 받기',
+      q1:{travel:5, work:1, basics:3, nuance:1}, q2:{words:4, mouth:3, listen:4, stiff:3},
+      q3:{tension:1, frame:3, real:4, routine:5}, q4:{'10min':5, '20plus':1},
       whyBlock:{
-        words:'단어만 맴돈다면 — 여행·생활 장면을 보고 단어 고르기·어순 배열·더빙으로 직접 말해요.',
-        mouth:'입이 안 떨어진다면 — 평일 하루 1강(10~14분)을 보고 따라 말하며 1,500문장을 소리로 익혀요.',
-        listen:'들려도 못 따라간다면 — 뉴욕·LA 현지 상황극 강의를 듣고 단어·어순·더빙으로 바로 따라해요.',
-        stiff:'교과서 말투가 어색하다면 — 입국심사·체크인·주문처럼 여행 현장에서 쓰는 말을 배워요.'
+        words:'단어만 맴돈다면 — 입국심사·호텔·길 찾기 60장면을 단어 고르기 → 어순 배열 → 더빙으로 내 말로 만들어요.',
+        mouth:'입이 안 떨어진다면 — 평일 하루 1강(10~13분)을 보고 바로 따라 말하고 내 목소리로 녹음해요.',
+        listen:'들려도 못 따라간다면 — 뉴욕 현지 상황극을 먼저 보고, 김동곤 강사가 문장마다 풀어 주는 강의로 익혀요.',
+        stiff:'교과서 말투가 어색하다면 — 입국심사부터 브로드웨이까지, 여행 순서 그대로 현지에서 쓰는 60장면을 배워요.'
+      },
+      whyStyle:{
+        tension:'텐션 있는 코칭도 — 평일 하루 1강, 아침 알림톡으로 12주 완주를 함께 이어가요.',
+        frame:'뼈대·논리 정리가 딱 — 여행 순서 그대로 60장면을 12주 커리큘럼으로 차근차근 정리해요.',
+        real:'실전 표현이 끌린다면 — 입국심사·체크인·주문처럼 뉴욕에서 바로 꺼낼 한마디를 익혀요.',
+        routine:'부담 없는 루틴이 딱 — 하루 1강 10~13분, 아침 알림톡으로 12주를 이어가요.'
+      },
+      sig:{q1:'travel', q2:'words', q3:'routine', q4:'10min'}
+    },
+    {
+      slug:'helen', group:'adult', name:'헬렌', creator:'에듀TV',
+      tagline:'에듀TV LA 여행 영어 · 왕초보도 입터지는 60장면',
+      course:'LA 여행 영어', courseFull:'[LA 여행 영어] 왕초보도 입터지는 LA 여행 영어',
+      lecture:1158, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'월 20,750원~ · 3개월 119,000원 · 1개월 59,000원',
+      img:'assets/t_helen.jpg', avatar:'assets/p_helen.jpg',
+      features:[
+        '출국부터 귀국까지 LA 여행 60장면',
+        '평일 하루 1강(10~14분) 상황극 → 단어·어순 → 더빙',
+        '강의 끝 현지 여행 꿀팁까지'
+      ],
+      lead:'LA 여행 필수 한마디 60 치트시트', leadSub:'LA 60장면 맛보기 미션을 카톡으로 먼저 체험해 보세요',
+      cta:'헬렌 치트시트 카톡으로 받기',
+      q1:{travel:5, work:2, basics:4, nuance:1}, q2:{words:3, mouth:5, listen:4, stiff:4},
+      q3:{tension:4, frame:2, real:5, routine:2}, q4:{'10min':4, '20plus':2},
+      whyBlock:{
+        words:'단어만 맴돈다면 — 탑승구·기내·렌터카·해변 60장면을 단어 고르기와 어순 배열로 문장까지 이어요.',
+        mouth:'입이 안 떨어진다면 — 상황극을 먼저 보고 헬렌 강사의 설명으로 문장을 익힌 뒤 바로 더빙해요.',
+        listen:'들려도 못 따라간다면 — LA 현지 상황극 강의를 듣고 단어·어순·더빙으로 소리 내어 따라해요.',
+        stiff:'교과서 말투가 어색하다면 — 자리 바꿔 달라는 말, 멀미 난다는 말처럼 LA에서 바로 쓰는 한마디를 배워요.'
+      },
+      whyStyle:{
+        tension:'텐션 있는 코칭도 — 평일 하루 1강, 상황극으로 끌어당겨 12주를 완주해요.',
+        frame:'뼈대 정리도 — 출국부터 귀국까지 여행 순서 그대로 60장면을 차근차근 쌓아요.',
+        real:'실전 표현이 딱 — 탑승구·기내·렌터카·해변에서 필요한 한마디를 먼저 꺼내요.',
+        routine:'부담 없는 루틴도 — 하루 1강 10~14분이면 여행 준비가 끝나요.'
+      },
+      sig:{q1:'travel', q2:'mouth', q3:'real', q4:'10min'}
+    },
+    {
+      slug:'sydney', group:'adult', name:'시드니 정', creator:'에듀TV',
+      tagline:'에듀TV 필수동사 끝장패턴 · 하루 10분, 패턴 하나로',
+      course:'필수동사 끝장패턴', courseFull:'[필수동사 끝장패턴] 하루 10분, 패턴 하나로 말문이 트입니다',
+      lecture:1098, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'월 20,750원~ · 3개월 119,000원 · 1개월 59,000원',
+      img:'assets/t_sydney.jpg', avatar:'assets/p_sydney.jpg',
+      features:[
+        'get·take 같은 기본 동사로 응용 표현 120개+',
+        '평일 하루 1강(10분대) → 단어·어순 → 더빙 → 영작',
+        '아침 알림톡으로 평일 하루 1강, 12주 완주'
+      ],
+      lead:'필수동사 패턴 120 치트시트', leadSub:'get·take 패턴 맛보기 미션을 카톡으로 먼저 체험해 보세요',
+      cta:'시드니 정 치트시트 카톡으로 받기',
+      singles:[
+        {lecture:1097, name:'미국에서 영어로 살아남기', price:'월 20,750원~ · 3개월 119,000원'}
+      ],
+      singlesH:'함께 들으면 좋은 강의 · 같은 강사 시드니 정',
+      q1:{travel:3, work:5, basics:4, nuance:2}, q2:{words:5, mouth:3, listen:3, stiff:3},
+      q3:{tension:2, frame:5, real:3, routine:4}, q4:{'10min':5, '20plus':2},
+      whyBlock:{
+        words:'단어만 맴돈다면 — get·take 같은 기본 동사 패턴 하나에 낱말만 바꿔 끼워요.',
+        mouth:'입이 안 떨어진다면 — 패턴 강의를 보고 단어 고르기 → 어순 배열 → 더빙 → 영작까지 매일 말해요.',
+        listen:'들려도 못 따라간다면 — 하루 10분대 강의를 듣고 패턴 문장을 소리 내어 따라 말해요.',
+        stiff:'교과서 말투가 어색하다면 — 기본 동사 하나로 이어지는 응용 표현 120개+를 내 입으로 말해요.'
       },
       whyStyle:{
         tension:'텐션 있는 코칭도 — 평일 하루 1강, 아침 알림톡으로 12주 완주해요.',
-        frame:'뼈대 정리도 — 여행 4과정을 1년 코스로 차근차근 정리해요.',
-        real:'실전 표현이 끌린다면 — 뉴욕·LA·미국 생활에서 바로 쓰는 장면을 익혀요.',
-        routine:'부담 없는 루틴이 딱 — 하루 1강 10~14분, 한 번 결제로 12개월이에요.'
+        frame:'뼈대·논리 정리가 딱 — 패턴 하나에 낱말만 바꾸면 문장이 바로 나와요.',
+        real:'실전 표현도 — I’ve got a stomachache처럼 실제로 쓰는 문장을 패턴으로 꺼내요.',
+        routine:'부담 없는 루틴이 딱 — 하루 10분, 패턴 하나로 12주를 이어가요.'
       },
-      sig:{q1:'travel', q2:'words', q3:'routine', q4:'10min'}
+      sig:{q1:'work', q2:'words', q3:'frame', q4:'10min'}
     },
     {
       slug:'haley', group:'adult', name:'헤일리 쌤', creator:'헤일리 영어',
@@ -818,7 +886,7 @@ a{color:inherit}
 
     /* ── 키즈 3 ── */
     {
-      slug:'efuture', group:'kid', name:'이퓨쳐', creator:'이퓨쳐 e-future',
+      slug:'efuture', group:'kid', name:'이퓨쳐 클래식 리더스', creator:'이퓨쳐 e-future',
       tagline:'세계 명작 원서, 내 목소리로 말해요',
       course:'클래식 리더스', courseFull:'[초1~예비중] 이퓨쳐 클래식 리더스 | 1년에 2,474문장, 내 목소리로 말해요',
       grade:'초1~예비중',
@@ -1035,7 +1103,8 @@ a{color:inherit}
     $('#rEyebrow').textContent = isKid ? '우리 아이에게 딱 맞는 곳은' : '당신에게 딱 맞는 선생님은';
     var nameEl = $('#rName');
     nameEl.textContent = c.name;
-    nameEl.className = c.name.replace(/\s/g, '').length >= 5 ? 'long' : '';
+    var nameLen = c.name.replace(/\s/g, '').length;
+    nameEl.className = nameLen >= 8 ? 'xlong' : (nameLen >= 5 ? 'long' : '');
     $('#rPct').textContent = pct + '% 매칭';
     $('#rMeta').innerHTML = metaHtml(c);
     $('#rTag').textContent = c.tagline;
@@ -1086,7 +1155,8 @@ a{color:inherit}
     var singlesWrap = $('#rSingles');
     if(c.singles && c.singles.length){
       singlesWrap.hidden = false;
-      $('#rSinglesH').textContent = '단과 강의도 있어요 · 1개월 59,000원 / 3개월 119,000원';
+      $('#rSinglesH').textContent = c.singlesH || '단과 강의도 있어요 · 1개월 59,000원 / 3개월 119,000원';
+      $('#rSingleGrid').className = 'single-grid' + (c.singles.length === 1 ? ' one' : '');
       $('#rSingleGrid').innerHTML = c.singles.map(function(s){
         return '<a class="single" target="_blank" rel="noopener" href="' + esc(withTracking('https://baegoat.com/kr/lecture/' + s.lecture, slug, answers)) + '">' +
           '<b>' + esc(s.name) + '</b><span>' + esc(s.price) + '</span></a>';
@@ -1240,6 +1310,7 @@ a{color:inherit}
     });
 
     var slug = pageParams.get('teacher');
+    if(slug === 'edutv') slug = 'kimdonggon'; /* 옛 에듀TV 공유 링크 → 김동곤 선생님으로 부드럽게 연결 */
     if(slug && BY_SLUG[slug]){
       var c = BY_SLUG[slug];
       var a;
