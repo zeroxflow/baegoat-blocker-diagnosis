@@ -167,10 +167,10 @@ a{color:inherit}
 .chip b{color:var(--coral-ink); font-weight:800}
 
 .course{margin-top:12px; background:var(--paper); border:1px solid var(--hair); border-radius:18px; padding:15px; box-shadow:var(--shadow); flex:none}
-.course-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.course-top{display:flex; align-items:flex-start; justify-content:space-between; gap:4px 8px; flex-wrap:wrap}
 .on-sale{display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:800; color:#1f7a3d; background:#e9f7ee; border:1px solid rgba(31,122,61,.18); padding:3px 8px; border-radius:99px; white-space:nowrap}
 .on-sale::before{content:""; width:5px; height:5px; border-radius:50%; background:#2ea55a}
-.course-price{font-size:11px; font-weight:800; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap}
+.course-price{flex:1; min-width:0; text-align:right; font-size:11px; font-weight:800; line-height:1.5; color:var(--ink-2); letter-spacing:-.01em; white-space:normal}
 .course h3{margin:10px 0 0; font-size:16.5px; font-weight:800; line-height:1.38; letter-spacing:-.035em; color:var(--ink)}
 .course h4{margin:3px 0 0; font-size:12px; font-weight:700; color:var(--muted); letter-spacing:-.01em}
 .course ul{margin:11px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
@@ -571,7 +571,7 @@ a{color:inherit}
       tagline:'AI 더빙 교정으로 내 입에 착 붙는 영어',
       course:'미션 파서블 2,000', courseFull:'영어 최중요 단어와 회화 문장 2,000개 미션 완성!',
       lecture:1195, rating:'5.0', reviews:16,
-      price:'월간 59,000원 · 10개월 370,000원~ (교재 포함 430,000원)',
+      price:'월간 59,000원 · 10개월 370,000원~',
       img:'assets/t_leegeuncheol.jpg', avatar:'assets/p_leegeuncheol.jpg',
       features:[
         '하루 10분 10단어, 문장 10개',
