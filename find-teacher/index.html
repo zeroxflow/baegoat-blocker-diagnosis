@@ -77,35 +77,40 @@ a{color:inherit}
 .badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 3px rgba(240,77,52,.13)}
 
 /* ── INTRO ── */
-.eyebrow{margin:22px 0 0; font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--coral); flex:none}
-.hero-h1{margin:10px 0 0; font-family:var(--f-serif); font-weight:400; font-size:37px; line-height:1.2; letter-spacing:-.045em; color:var(--ink); flex:none}
+#v-intro .top{height:30px}
+#v-intro .brand{height:30px}
+#v-intro .brand-logo{height:23px}
+#v-intro .badge{padding:4px 9px; font-size:10px}
+.eyebrow{margin:12px 0 0; font-size:10.5px; font-weight:800; letter-spacing:.14em; color:var(--coral); flex:none}
+.hero-h1{margin:5px 0 0; font-family:var(--f-serif); font-weight:400; font-size:29px; line-height:1.17; letter-spacing:-.045em; color:var(--ink); flex:none}
 .hero-h1 .em{color:var(--coral); position:relative; display:inline-block}
-.hero-h1 .em::after{content:""; position:absolute; left:1%; right:-1%; bottom:2px; height:9px; background:rgba(240,77,52,.13); border-radius:99px; z-index:-1}
-.hero-sub{margin:13px 0 0; font-size:14px; line-height:1.6; font-weight:500; color:var(--ink-2); letter-spacing:-.018em; flex:none}
+.hero-h1 .em::after{content:""; position:absolute; left:1%; right:-1%; bottom:1px; height:8px; background:rgba(240,77,52,.13); border-radius:99px; z-index:-1}
+.hero-sub{margin:6px 0 0; font-size:12px; line-height:1.5; font-weight:600; color:var(--ink-2); letter-spacing:-.015em; flex:none}
 .hero-sub b{color:var(--ink); font-weight:800}
 
-/* 선생님·브랜드 14 아바타 스트립 */
-.strip{margin-top:16px; flex:none; background:linear-gradient(180deg,#fffdfb 0%,#fff6f1 100%); border:1px solid var(--hair); border-radius:22px; padding:15px 13px 14px; box-shadow:var(--shadow)}
-.strip-cap{display:flex; align-items:center; gap:7px; margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.04em}
+/* 선생님·브랜드 14 아바타 스트립 — 4열 큰 얼굴(72px, 키즈 80px) */
+.strip{margin-top:10px; flex:none; background:linear-gradient(180deg,#fffdfb 0%,#fff6f1 100%); border:1px solid var(--hair); border-radius:24px; padding:12px 9px 12px; box-shadow:var(--shadow)}
+.strip-cap{display:flex; align-items:center; justify-content:center; gap:6px; margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.03em}
 .strip-cap i{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--coral); flex:none}
-.av-groups{margin-top:11px; display:flex; flex-direction:column; gap:11px}
-.av-group-h{display:flex; align-items:center; gap:5px; margin:0 0 6px 1px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.01em}
+.av-groups{margin-top:8px; display:flex; flex-direction:column; gap:9px}
+.av-group-h{display:flex; align-items:center; justify-content:center; gap:5px; margin:0 0 5px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.01em}
 .av-group-h b{color:var(--coral-ink); font-weight:800}
-.av-grid{display:flex; flex-wrap:wrap; justify-content:center; row-gap:8px}
-.av-grid .av{flex:0 0 calc(100% / 6); padding:0 1px}
+.av-grid{--av:72px; display:flex; flex-wrap:wrap; justify-content:center; row-gap:8px}
+.av-grid .av{flex:0 0 calc(100% / 4); padding:0 2px}
+.av-grid.kids{--av:80px}
 .av-grid.kids .av{flex-basis:calc(100% / 3)}
 .av{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
-.av img{width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 5px 12px -4px rgba(80,30,20,.28); display:block}
-.av span{max-width:100%; font-size:10px; font-weight:700; color:var(--ink-2); letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.av-grid.kids .av img{width:44px; height:44px}
-@media (max-width:380px){.av-grid .av span{font-size:9px; letter-spacing:-.04em}}
-.intro-facts{display:flex; gap:7px; margin-top:14px; flex:none}
-.fact{flex:1; background:rgba(255,253,251,.78); border:1px solid var(--hair); border-radius:14px; padding:9px 4px 8px; text-align:center}
-.fact b{display:block; font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.03em}
-.fact span{display:block; margin-top:2px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:-.01em; white-space:nowrap}
+.av img{width:var(--av); height:var(--av); border-radius:50%; object-fit:cover; object-position:center 20%; border:2.5px solid #fff; box-shadow:0 7px 16px -6px rgba(80,30,20,.34); display:block; background:#fff}
+.av.logo img{object-fit:contain; object-position:center; padding:6px; background:#fff}
+.av span{max-width:100%; font-size:11px; font-weight:600; line-height:1.25; color:var(--ink); letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media (max-width:380px){.av-grid{--av:64px; row-gap:7px} .av-grid.kids{--av:72px}}
+@media (max-width:340px){.av-grid{--av:58px} .av-grid.kids{--av:64px}}
+.intro-facts{display:inline-flex; align-self:center; align-items:center; gap:8px; margin-top:10px; flex:none; padding:6px 14px; border-radius:999px; background:rgba(255,253,251,.82); border:1px solid var(--hair); font-size:11.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.01em; white-space:nowrap}
+.intro-facts b{color:var(--ink); font-weight:800}
+.intro-facts i{font-style:normal; color:var(--coral); font-weight:800; opacity:.8}
 
 /* ── 공통 하단 CTA ── */
-.foot{margin-top:auto; padding-top:18px; flex:none}
+.foot{margin-top:auto; padding-top:10px; flex:none}
 .cta{
   display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:57px; border:0; cursor:pointer;
   border-radius:18px; background:linear-gradient(180deg,#ff6548 0%,#ee472e 100%); color:#fff;
@@ -115,7 +120,7 @@ a{color:inherit}
 }
 .cta:active{transform:scale(.985); filter:brightness(.97)}
 .cta .arr{font-size:19px; font-weight:600; transform:translateY(-1px)}
-.cta-note{margin:10px 0 0; text-align:center; font-size:11.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
+.cta-note{margin:7px 0 0; text-align:center; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:-.01em}
 .tiny-note{margin:12px 0 0; text-align:center; font-size:10.5px; line-height:1.55; color:var(--faint); letter-spacing:-.01em}
 
 /* ── QUIZ ── */
@@ -252,8 +257,8 @@ a{color:inherit}
     </header>
 
     <p class="eyebrow rise" style="--d:50ms">배곳 · 선생님·브랜드 궁합 테스트</p>
-    <h1 class="hero-h1 rise" style="--d:90ms">30초 만에<br><span class="em">나에게 딱</span> 맞는<br>영어 선생님 찾기</h1>
-    <p class="hero-sub rise" style="--d:140ms">질문 몇 개면 돼요. 배곳에서 만날 수 있는 <b>14명의 선생님·브랜드</b> 중, 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 찾아 드려요.</p>
+    <h1 class="hero-h1 rise" style="--d:90ms">30초 만에 <span class="em">나에게 딱</span> 맞는<br>영어 선생님 찾기</h1>
+    <p class="hero-sub rise" style="--d:140ms">질문 3~5개 · <b>14명의 선생님·브랜드</b> 중 딱 맞는 한 곳!</p>
 
     <div class="strip rise" style="--d:190ms">
       <p class="strip-cap"><i></i>배곳에서 만날 수 있는 14명의 선생님·브랜드</p>
@@ -261,35 +266,31 @@ a{color:inherit}
         <div>
           <p class="av-group-h"><b>성인 11</b> · 내 영어</p>
           <div class="av-grid" aria-hidden="true">
-            <div class="av"><img src="assets/p_estelle.jpg" alt="" width="42" height="42"><span>에스텔</span></div>
-            <div class="av"><img src="assets/p_heesu.jpg" alt="" width="42" height="42"><span>희수</span></div>
-            <div class="av"><img src="assets/p_hanbin.jpg" alt="" width="42" height="42"><span>한빈</span></div>
-            <div class="av"><img src="assets/p_detox.jpg" alt="" width="42" height="42"><span>디톡스</span></div>
-            <div class="av"><img src="assets/p_sean.jpg" alt="" width="42" height="42"><span>션</span></div>
-            <div class="av"><img src="assets/p_leegeuncheol.jpg" alt="" width="42" height="42"><span>이근철</span></div>
-            <div class="av"><img src="assets/p_minimal.jpg" alt="" width="42" height="42"><span>미니멀영어</span></div>
-            <div class="av"><img src="assets/p_spencer.jpg" alt="" width="42" height="42"><span>스펜서</span></div>
-            <div class="av"><img src="assets/p_leeboyoung.jpg" alt="" width="42" height="42"><span>이보영</span></div>
-            <div class="av"><img src="assets/p_edutv.jpg" alt="" width="42" height="42"><span>에듀TV</span></div>
-            <div class="av"><img src="assets/p_haley.jpg" alt="" width="42" height="42"><span>헤일리</span></div>
+            <div class="av"><img src="assets/p_estelle.jpg" alt="" width="72" height="72"><span>에스텔</span></div>
+            <div class="av"><img src="assets/p_heesu.jpg" alt="" width="72" height="72"><span>희수</span></div>
+            <div class="av"><img src="assets/p_hanbin.jpg" alt="" width="72" height="72"><span>한빈</span></div>
+            <div class="av"><img src="assets/p_detox.jpg" alt="" width="72" height="72"><span>디톡스</span></div>
+            <div class="av"><img src="assets/p_sean.jpg" alt="" width="72" height="72"><span>션</span></div>
+            <div class="av"><img src="assets/p_leegeuncheol.jpg" alt="" width="72" height="72"><span>이근철</span></div>
+            <div class="av"><img src="assets/p_minimal.jpg" alt="" width="72" height="72"><span>미니멀영어</span></div>
+            <div class="av"><img src="assets/p_spencer.jpg" alt="" width="72" height="72"><span>스펜서</span></div>
+            <div class="av"><img src="assets/p_leeboyoung.jpg" alt="" width="72" height="72"><span>이보영</span></div>
+            <div class="av logo"><img src="assets/p_edutv.jpg" alt="" width="72" height="72"><span>에듀TV</span></div>
+            <div class="av"><img src="assets/p_haley.jpg" alt="" width="72" height="72"><span>헤일리</span></div>
           </div>
         </div>
         <div>
           <p class="av-group-h"><b>키즈 3</b> · 우리 아이 영어</p>
           <div class="av-grid kids" aria-hidden="true">
-            <div class="av"><img src="assets/p_efuture.jpg" alt="" width="44" height="44"><span>이퓨쳐</span></div>
-            <div class="av"><img src="assets/p_kongsuni.jpg" alt="" width="44" height="44"><span>콩순이</span></div>
-            <div class="av"><img src="assets/p_bread.jpg" alt="" width="44" height="44"><span>브레드이발소</span></div>
+            <div class="av logo"><img src="assets/p_efuture.jpg" alt="" width="80" height="80"><span>이퓨쳐</span></div>
+            <div class="av"><img src="assets/p_kongsuni.jpg" alt="" width="80" height="80"><span>콩순이</span></div>
+            <div class="av"><img src="assets/p_bread.jpg" alt="" width="80" height="80"><span>브레드이발소</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="intro-facts rise" style="--d:230ms">
-      <div class="fact"><b>3~5문항</b><span>성인 5 · 키즈 3</span></div>
-      <div class="fact"><b>20~30초</b><span>가볍게 완주</span></div>
-      <div class="fact"><b>1곳 매칭</b><span>딱 맞는 곳</span></div>
-    </div>
+    <div class="intro-facts rise" style="--d:230ms"><span><b>3~5문항</b></span><i>·</i><span><b>20~30초</b></span><i>·</i><span><b>1곳 매칭</b></span></div>
 
     <div class="foot rise" style="--d:270ms">
       <button class="cta" id="startBtn" type="button">30초 만에 딱 맞는 곳 찾기 <span class="arr" aria-hidden="true">→</span></button>
