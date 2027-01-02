@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff8f5">
 <title>30초 만에 나에게 딱 맞는 영어 선생님 찾기 · 배곳</title>
-<meta name="description" content="4가지만 고르면 30초 만에, 지금 배곳에서 만날 수 있는 6명의 영어 선생님 중 나에게 딱 맞는 한 분을 찾아 드려요.">
+<meta name="description" content="질문 몇 개면 돼요. 배곳에서 만날 수 있는 13명의 선생님·브랜드 중 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <link rel="icon" type="image/png" href="assets/baegoat-favicon.png">
 <link rel="apple-touch-icon" href="assets/baegoat-apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -14,19 +14,19 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/">
 <meta property="og:title" content="30초 만에 나에게 딱 맞는 영어 선생님 찾기">
-<meta property="og:description" content="4가지만 고르면 30초 만에, 6명의 배곳 선생님 중 나에게 딱 맞는 한 분을 찾아 드려요.">
+<meta property="og:description" content="성인 10명 + 키즈 3개, 배곳의 13명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <meta property="og:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/assets/og-find-teacher.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="나에게 딱 맞는 영어 선생님 찾기 — 배곳">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="30초 만에 나에게 딱 맞는 영어 선생님 찾기">
-<meta name="twitter:description" content="4가지만 고르면 30초 만에, 6명의 배곳 선생님 중 나에게 딱 맞는 한 분을 찾아 드려요.">
+<meta name="twitter:description" content="성인 10명 + 키즈 3개, 배곳의 13명 선생님·브랜드 중 딱 맞는 한 곳을 30초 만에 찾아 드려요.">
 <meta name="twitter:image" content="https://zeroxflow.github.io/baegoat-blocker-diagnosis/find-teacher/assets/og-find-teacher.jpg">
 <link rel="preload" href="assets/baegoat-logo.png" as="image">
-<link rel="preload" href="assets/serif-kr.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/serif-kr-v2.woff" as="font" type="font/woff" crossorigin>
 <style>
-@font-face{font-family:"Baegoat Serif";src:url("assets/serif-kr.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Baegoat Serif";src:url("assets/serif-kr-v2.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 :root{
   --bg:#fff8f5; --bg-2:#fff2ec; --paper:#fffdfb; --paper-2:#fff4ef;
   --ink:#2a1a1f; --ink-2:#5c444d; --muted:#967d86; --faint:#b9a5ac;
@@ -77,26 +77,30 @@ a{color:inherit}
 .badge::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 3px rgba(240,77,52,.13)}
 
 /* ── INTRO ── */
-.eyebrow{margin:24px 0 0; font-size:11.5px; font-weight:800; letter-spacing:.16em; color:var(--coral); flex:none}
-.hero-h1{margin:12px 0 0; font-family:var(--f-serif); font-weight:400; font-size:38px; line-height:1.2; letter-spacing:-.045em; color:var(--ink); flex:none}
+.eyebrow{margin:22px 0 0; font-size:11.5px; font-weight:800; letter-spacing:.14em; color:var(--coral); flex:none}
+.hero-h1{margin:10px 0 0; font-family:var(--f-serif); font-weight:400; font-size:37px; line-height:1.2; letter-spacing:-.045em; color:var(--ink); flex:none}
 .hero-h1 .em{color:var(--coral); position:relative; display:inline-block}
 .hero-h1 .em::after{content:""; position:absolute; left:1%; right:-1%; bottom:2px; height:9px; background:rgba(240,77,52,.13); border-radius:99px; z-index:-1}
-.hero-sub{margin:15px 0 0; font-size:14.5px; line-height:1.62; font-weight:500; color:var(--ink-2); letter-spacing:-.018em; flex:none}
+.hero-sub{margin:13px 0 0; font-size:14px; line-height:1.6; font-weight:500; color:var(--ink-2); letter-spacing:-.018em; flex:none}
 .hero-sub b{color:var(--ink); font-weight:800}
 
-/* 선생님 6인 아바타 스트립 */
-.strip{margin-top:22px; flex:none; background:linear-gradient(180deg,#fffdfb 0%,#fff6f1 100%); border:1px solid var(--hair); border-radius:22px; padding:18px 16px 15px; box-shadow:var(--shadow)}
-.strip-cap{display:flex; align-items:center; gap:7px; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.06em}
-.strip-cap i{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--coral)}
-.avatars{display:flex; justify-content:center; align-items:center; margin-top:12px; padding:0 2px}
-.avatars img{width:52px; height:52px; border-radius:50%; object-fit:cover; border:2.5px solid #fff; box-shadow:0 5px 12px -4px rgba(80,30,20,.28); margin-left:-9px; flex:none}
-.avatars img:first-child{margin-left:0}
-.av-names{display:flex; justify-content:center; gap:6px; margin-top:11px; flex-wrap:wrap}
-.av-names span{font-size:11.5px; font-weight:700; color:var(--ink-2); background:rgba(240,77,52,.07); border:1px solid rgba(240,77,52,.14); padding:3px 8px; border-radius:999px; white-space:nowrap}
-.intro-facts{display:flex; gap:7px; margin-top:16px; flex:none}
-.fact{flex:1; background:rgba(255,253,251,.78); border:1px solid var(--hair); border-radius:14px; padding:9px 6px 8px; text-align:center}
-.fact b{display:block; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.03em}
-.fact span{display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:.01em}
+/* 선생님·브랜드 13 아바타 스트립 */
+.strip{margin-top:16px; flex:none; background:linear-gradient(180deg,#fffdfb 0%,#fff6f1 100%); border:1px solid var(--hair); border-radius:22px; padding:15px 13px 14px; box-shadow:var(--shadow)}
+.strip-cap{display:flex; align-items:center; gap:7px; margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.04em}
+.strip-cap i{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--coral); flex:none}
+.av-groups{margin-top:11px; display:flex; flex-direction:column; gap:11px}
+.av-group-h{display:flex; align-items:center; gap:5px; margin:0 0 6px 1px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:.01em}
+.av-group-h b{color:var(--coral-ink); font-weight:800}
+.av-grid{display:grid; grid-template-columns:repeat(5, 1fr); gap:8px 2px; justify-items:center}
+.av-grid.kids{grid-template-columns:repeat(3, 1fr)}
+.av{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
+.av img{width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 5px 12px -4px rgba(80,30,20,.28); display:block}
+.av span{max-width:100%; font-size:10px; font-weight:700; color:var(--ink-2); letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.av-grid.kids .av img{width:44px; height:44px}
+.intro-facts{display:flex; gap:7px; margin-top:14px; flex:none}
+.fact{flex:1; background:rgba(255,253,251,.78); border:1px solid var(--hair); border-radius:14px; padding:9px 4px 8px; text-align:center}
+.fact b{display:block; font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.03em}
+.fact span{display:block; margin-top:2px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:-.01em; white-space:nowrap}
 
 /* ── 공통 하단 CTA ── */
 .foot{margin-top:auto; padding-top:18px; flex:none}
@@ -142,8 +146,9 @@ a{color:inherit}
 .r-eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; color:var(--coral); margin:0}
 .r-name{display:flex; align-items:baseline; justify-content:center; gap:9px; margin:6px 0 0; flex-wrap:wrap}
 .r-name h1{margin:0; font-family:var(--f-serif); font-weight:400; font-size:43px; line-height:1.15; letter-spacing:-.05em; color:var(--ink)}
+.r-name h1.long{font-size:33px}
 .pct{display:inline-flex; align-items:center; height:27px; padding:0 11px; border-radius:999px; background:var(--coral); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.01em; transform:translateY(-5px); box-shadow:0 8px 16px -8px rgba(214,58,34,.7); white-space:nowrap}
-.r-meta{display:flex; align-items:center; justify-content:center; gap:7px; margin-top:9px; font-size:12px; font-weight:700; color:var(--ink-2)}
+.r-meta{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px 7px; margin-top:9px; font-size:12px; font-weight:700; color:var(--ink-2)}
 .r-meta img{width:22px; height:22px; border-radius:50%; object-fit:cover; border:1px solid var(--hair-2)}
 .r-meta .star{color:#f0a020; font-weight:800}
 .r-meta .dot{color:var(--faint)}
@@ -167,15 +172,25 @@ a{color:inherit}
 .chip b{color:var(--coral-ink); font-weight:800}
 
 .course{margin-top:12px; background:var(--paper); border:1px solid var(--hair); border-radius:18px; padding:15px; box-shadow:var(--shadow); flex:none}
-.course-top{display:flex; align-items:flex-start; justify-content:space-between; gap:4px 8px; flex-wrap:wrap}
+.course-top{display:flex; align-items:flex-start; justify-content:space-between; gap:6px 8px; flex-wrap:wrap}
+.badges{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
 .on-sale{display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:800; color:#1f7a3d; background:#e9f7ee; border:1px solid rgba(31,122,61,.18); padding:3px 8px; border-radius:99px; white-space:nowrap}
 .on-sale::before{content:""; width:5px; height:5px; border-radius:50%; background:#2ea55a}
+.on-sale.off{color:#8a5a00; background:#fff6dd; border-color:rgba(138,90,0,.2)}
+.on-sale.off::before{background:#d99a00}
+.deadline{display:inline-flex; align-items:center; font-size:10px; font-weight:800; color:#b5541f; background:#fff1e6; border:1px solid rgba(181,84,31,.18); padding:3px 8px; border-radius:99px; white-space:nowrap}
 .course-price{flex:1; min-width:0; text-align:right; font-size:11px; font-weight:800; line-height:1.5; color:var(--ink-2); letter-spacing:-.01em; white-space:normal}
 .course h3{margin:10px 0 0; font-size:16.5px; font-weight:800; line-height:1.38; letter-spacing:-.035em; color:var(--ink)}
 .course h4{margin:3px 0 0; font-size:12px; font-weight:700; color:var(--muted); letter-spacing:-.01em}
 .course ul{margin:11px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
 .course li{display:flex; gap:7px; font-size:13px; line-height:1.5; font-weight:600; color:var(--ink-2); letter-spacing:-.02em}
 .course li .ck{flex:none; width:16px; height:16px; margin-top:1px; border-radius:50%; background:var(--coral-soft); display:grid; place-items:center}
+.singles{margin-top:12px; padding-top:11px; border-top:1px dashed var(--hair-2)}
+.singles-h{margin:0; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.01em}
+.single-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px}
+.single{display:block; text-decoration:none; background:var(--paper-2); border:1px solid var(--hair); border-radius:11px; padding:8px 9px; min-width:0}
+.single b{display:block; font-size:11.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.single span{display:block; margin-top:2px; font-size:10px; font-weight:600; color:var(--muted)}
 .course-foot{margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px}
 .course-more{flex:none; display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:800; color:var(--coral-ink); text-decoration:none; border-bottom:1px solid var(--coral-line); padding-bottom:1px}
 
@@ -194,15 +209,19 @@ a{color:inherit}
 .kakao-btn svg{flex:none; display:block}
 .m-note{margin:9px 0 0; text-align:center; font-size:10.5px; font-weight:600; color:rgba(255,248,245,.5); letter-spacing:-.01em}
 
-/* 서브 추천 */
-.subrec{margin-top:12px; display:flex; align-items:center; gap:11px; background:var(--paper); border:1px dashed var(--hair-2); border-radius:18px; padding:12px 13px; flex:none}
-.subrec img{width:46px; height:46px; border-radius:50%; object-fit:cover; flex:none; border:1.5px solid #fff; box-shadow:0 5px 12px -5px rgba(80,30,20,.35)}
-.subrec .s-txt{flex:1; min-width:0}
-.subrec .s-cap{display:block; font-size:10px; font-weight:800; letter-spacing:.08em; color:var(--muted)}
-.subrec .s-line{display:block; margin-top:2px; font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.025em; line-height:1.35}
-.subrec .s-line em{font-style:normal; color:var(--coral-ink)}
-.subrec .s-tag{display:-webkit-box; margin-top:2px; font-size:11px; font-weight:600; line-height:1.35; color:var(--muted); letter-spacing:-.01em; overflow:hidden; -webkit-line-clamp:2; -webkit-box-orient:vertical}
-.subrec button{flex:none; border:1px solid var(--coral-line); background:var(--coral-soft); color:var(--coral-ink); font-size:11.5px; font-weight:800; padding:8px 10px; border-radius:12px; cursor:pointer; white-space:nowrap}
+/* 2·3순위 대안 */
+.alts{margin-top:14px; flex:none}
+.alts-h{margin:0 0 7px 2px; font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--muted)}
+.alt-list{display:flex; flex-direction:column; gap:8px}
+.alt{display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--paper); border:1px dashed var(--hair-2); border-radius:17px; padding:10px 11px; cursor:pointer; -webkit-appearance:none; appearance:none}
+.alt:active{transform:scale(.99)}
+.alt-rank{flex:none; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--paper-2); border:1px solid var(--hair); font-size:10.5px; font-weight:800; color:var(--coral-ink)}
+.alt img{width:42px; height:42px; border-radius:50%; object-fit:cover; flex:none; border:1.5px solid #fff; box-shadow:0 5px 12px -5px rgba(80,30,20,.35)}
+.alt-txt{flex:1; min-width:0; display:block}
+.alt-name{display:flex; align-items:baseline; gap:6px; font-size:13.5px; font-weight:800; color:var(--ink); letter-spacing:-.025em; line-height:1.3}
+.alt-name em{font-style:normal; font-size:11.5px; font-weight:800; color:var(--coral-ink)}
+.alt-tag{display:-webkit-box; margin-top:2px; font-size:11px; font-weight:600; line-height:1.35; color:var(--muted); letter-spacing:-.01em; overflow:hidden; -webkit-line-clamp:1; -webkit-box-orient:vertical}
+.alt-go{flex:none; font-size:11px; font-weight:800; color:var(--coral-ink); white-space:nowrap}
 
 /* 공유 */
 .share{margin-top:12px; flex:none}
@@ -230,33 +249,47 @@ a{color:inherit}
       <span class="badge">30초 매칭 테스트</span>
     </header>
 
-    <p class="eyebrow rise" style="--d:50ms">배곳 · 선생님 궁합 테스트</p>
+    <p class="eyebrow rise" style="--d:50ms">배곳 · 선생님·브랜드 궁합 테스트</p>
     <h1 class="hero-h1 rise" style="--d:90ms">30초 만에<br><span class="em">나에게 딱</span> 맞는<br>영어 선생님 찾기</h1>
-    <p class="hero-sub rise" style="--d:140ms">4가지만 고르면 돼요. 지금 배곳에서 만날 수 있는 <b>6명의 선생님</b> 중, 내 영어 고민에 딱 맞는 한 분을 찾아 드려요.</p>
+    <p class="hero-sub rise" style="--d:140ms">질문 몇 개면 돼요. 배곳에서 만날 수 있는 <b>13명의 선생님·브랜드</b> 중, 나에게 — 또는 우리 아이에게 — 딱 맞는 한 곳을 찾아 드려요.</p>
 
     <div class="strip rise" style="--d:190ms">
-      <p class="strip-cap"><i></i>배곳에서 만날 수 있는 6명의 선생님</p>
-      <div class="avatars" aria-hidden="true">
-        <img src="assets/p_estelle.jpg" alt="" width="52" height="52">
-        <img src="assets/p_heesu.jpg" alt="" width="52" height="52">
-        <img src="assets/p_hanbin.jpg" alt="" width="52" height="52">
-        <img src="assets/p_detox.jpg" alt="" width="52" height="52">
-        <img src="assets/p_sean.jpg" alt="" width="52" height="52">
-        <img src="assets/p_leegeuncheol.jpg" alt="" width="52" height="52">
-      </div>
-      <div class="av-names">
-        <span>에스텔</span><span>희수</span><span>한빈</span><span>디톡스</span><span>션</span><span>이근철</span>
+      <p class="strip-cap"><i></i>배곳에서 만날 수 있는 13명의 선생님·브랜드</p>
+      <div class="av-groups">
+        <div>
+          <p class="av-group-h"><b>성인 10</b> · 내 영어</p>
+          <div class="av-grid" aria-hidden="true">
+            <div class="av"><img src="assets/p_estelle.jpg" alt="" width="42" height="42"><span>에스텔</span></div>
+            <div class="av"><img src="assets/p_heesu.jpg" alt="" width="42" height="42"><span>희수</span></div>
+            <div class="av"><img src="assets/p_hanbin.jpg" alt="" width="42" height="42"><span>한빈</span></div>
+            <div class="av"><img src="assets/p_detox.jpg" alt="" width="42" height="42"><span>디톡스</span></div>
+            <div class="av"><img src="assets/p_sean.jpg" alt="" width="42" height="42"><span>션</span></div>
+            <div class="av"><img src="assets/p_leegeuncheol.jpg" alt="" width="42" height="42"><span>이근철</span></div>
+            <div class="av"><img src="assets/p_minimal.jpg" alt="" width="42" height="42"><span>미니멀영어</span></div>
+            <div class="av"><img src="assets/p_spencer.jpg" alt="" width="42" height="42"><span>스펜서</span></div>
+            <div class="av"><img src="assets/p_leeboyoung.jpg" alt="" width="42" height="42"><span>이보영</span></div>
+            <div class="av"><img src="assets/p_edutv.jpg" alt="" width="42" height="42"><span>에듀TV</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="av-group-h"><b>키즈 3</b> · 우리 아이 영어</p>
+          <div class="av-grid kids" aria-hidden="true">
+            <div class="av"><img src="assets/p_efuture.jpg" alt="" width="44" height="44"><span>이퓨쳐</span></div>
+            <div class="av"><img src="assets/p_kongsuni.jpg" alt="" width="44" height="44"><span>콩순이</span></div>
+            <div class="av"><img src="assets/p_bread.jpg" alt="" width="44" height="44"><span>브레드이발소</span></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="intro-facts rise" style="--d:230ms">
-      <div class="fact"><b>4문항</b><span>짧고 쉬운 질문</span></div>
+      <div class="fact"><b>3~5문항</b><span>성인 5 · 키즈 3</span></div>
       <div class="fact"><b>20~30초</b><span>가볍게 완주</span></div>
-      <div class="fact"><b>1명 매칭</b><span>딱 맞는 선생님</span></div>
+      <div class="fact"><b>1곳 매칭</b><span>딱 맞는 곳</span></div>
     </div>
 
     <div class="foot rise" style="--d:270ms">
-      <button class="cta" id="startBtn" type="button">30초 만에 내 선생님 찾기 <span class="arr" aria-hidden="true">→</span></button>
+      <button class="cta" id="startBtn" type="button">30초 만에 딱 맞는 곳 찾기 <span class="arr" aria-hidden="true">→</span></button>
       <p class="cta-note">가입 없이 바로 확인 · 결과는 화면에 바로</p>
     </div>
   </section>
@@ -268,11 +301,11 @@ a{color:inherit}
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 6.2 8.8 12l5.7 5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
-      <span class="qcount" id="qcount">1 / 4</span>
+      <span class="qcount" id="qcount">1 / 5</span>
     </div>
 
-    <p class="q-eyebrow" id="qEyebrow">Q1 · 영어 쓰는 목적</p>
-    <h2 class="q-title" id="qTitle">영어를 주로 어디에 쓰고 싶나요?</h2>
+    <p class="q-eyebrow" id="qEyebrow">시작 · 누구를 위한 영어</p>
+    <h2 class="q-title" id="qTitle">누가 영어를 배울 건가요?</h2>
     <div class="opts" id="opts" role="group" aria-labelledby="qTitle"></div>
     <p class="quiz-note">답을 고르면 바로 다음 질문으로 넘어가요</p>
   </section>
@@ -290,7 +323,7 @@ a{color:inherit}
     </div>
 
     <div class="result-head">
-      <p class="r-eyebrow">당신에게 딱 맞는 선생님은</p>
+      <p class="r-eyebrow" id="rEyebrow">당신에게 딱 맞는 선생님은</p>
       <div class="r-name"><h1 id="rName">에스텔 쌤</h1><span class="pct" id="rPct">94% 매칭</span></div>
       <div class="r-meta" id="rMeta"></div>
       <p class="r-tag" id="rTag"></p>
@@ -304,19 +337,26 @@ a{color:inherit}
     </figure>
 
     <div class="why">
-      <p class="why-h"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="currentColor"/></svg>왜 이 선생님이 딱 맞을까요?</p>
+      <p class="why-h"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="currentColor"/></svg><span id="whyH">왜 이 선생님이 딱 맞을까요?</span></p>
       <ul id="rWhy"></ul>
       <div class="chips" id="rChips"></div>
     </div>
 
     <div class="course">
       <div class="course-top">
-        <span class="on-sale">배곳에서 판매 중</span>
+        <div class="badges">
+          <span class="on-sale" id="rBadge">배곳에서 판매 중</span>
+          <span class="deadline" id="rDeadline" hidden></span>
+        </div>
         <span class="course-price" id="rPrice"></span>
       </div>
       <h3 id="rCourse"></h3>
       <h4 id="rCourseSub"></h4>
       <ul id="rFeatures"></ul>
+      <div class="singles" id="rSingles" hidden>
+        <p class="singles-h" id="rSinglesH">단과 강의도 있어요 · 1개월 59,000원 / 3개월 119,000원</p>
+        <div class="single-grid" id="rSingleGrid"></div>
+      </div>
       <div class="course-foot">
         <a class="course-more" id="rLecture" href="https://baegoat.com/kr/lecture/1197" target="_blank" rel="noopener">배곳에서 강의 자세히 보기 <span aria-hidden="true">→</span></a>
       </div>
@@ -333,14 +373,9 @@ a{color:inherit}
       <p class="m-note">카톡 채널 추가 후 받아 볼 수 있어요 · 내 매칭 결과가 함께 전달돼요</p>
     </div>
 
-    <div class="subrec" id="subRec">
-      <img id="sAvatar" src="assets/p_heesu.jpg" alt="" width="46" height="46">
-      <div class="s-txt">
-        <span class="s-cap">이런 취향이라면</span>
-        <span class="s-line" id="sLine"></span>
-        <span class="s-tag" id="sTag"></span>
-      </div>
-      <button type="button" id="sBtn">결과 비교</button>
+    <div class="alts" id="altWrap">
+      <p class="alts-h" id="altHeading">비슷한 성향의 다른 선생님</p>
+      <div class="alt-list" id="altList"></div>
     </div>
 
     <div class="share">
@@ -356,7 +391,7 @@ a{color:inherit}
         </button>
       </div>
       <button class="restart" id="restartBtn" type="button">↺ 다시 매칭하기</button>
-      <p class="legal">가격·할인·모집 일정은 2027-01-02 확인 기준이며, 최신 정보는 배곳 강의 페이지에서 확인해 주세요.<br>이 페이지의 선생님은 모두 배곳(baegoat.com)에서 실제 판매 중인 강의의 크리에이터입니다.</p>
+      <p class="legal">가격·할인·모집 일정은 2027-01-02 기준이며, 최신 정보는 배곳 강의 페이지에서 확인해 주세요.<br>이 페이지의 선생님·브랜드는 모두 배곳(baegoat.com)에서 실제 판매 중인 강의의 크리에이터입니다.</p>
     </div>
   </section>
 
@@ -371,6 +406,7 @@ a{color:inherit}
   /* ───────────── 광고 추적 파라미터 ───────────── */
   var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'baegoat', 'fbclid', 'gclid'];
   var QK = ['q1', 'q2', 'q3', 'q4'];
+  var KK = ['k1', 'k2'];
   var pageParams = new URLSearchParams(location.search);
 
   var KAKAO_URL = 'https://pf.kakao.com/_xeyxjWX/friend';
@@ -381,13 +417,19 @@ a{color:inherit}
       var out = new URL(base);
       TRACK_KEYS.forEach(function(k){ var v = pageParams.get(k); if(v) out.searchParams.set(k, v); });
       if(slug) out.searchParams.set('matched_teacher', slug);
-      if(answers) QK.forEach(function(k){ if(answers[k]) out.searchParams.set(k, answers[k]); });
+      if(answers){
+        QK.concat(KK).forEach(function(k){ if(answers[k]) out.searchParams.set(k, answers[k]); });
+      }
       return out.toString();
     }catch(e){ return base; }
   }
 
   /* ───────────── 질문 ───────────── */
-  var QUESTIONS = [
+  var Q0 = { key:'q0', label:'누구를 위한 영어', title:'누가 영어를 배울 건가요?', opts:[
+    {v:'adult', t:'나(성인)', d:'여행·직장·회화, 내 영어'},
+    {v:'kid', t:'우리 아이', d:'초등·예비중 자녀의 영어'}
+  ]};
+  var ADULT_Q = [
     { key:'q1', label:'영어 쓰는 목적', title:'영어를 주로 어디에 쓰고 싶나요?', opts:[
       {v:'travel', t:'여행·일상', d:'해외여행, 외국인과 스몰토크'},
       {v:'work', t:'직장·미팅', d:'회의, 이메일, 동료와 대화'},
@@ -411,16 +453,32 @@ a{color:inherit}
       {v:'20plus', t:'20분+', d:'20분 이상, 제대로'}
     ]}
   ];
+  var KID_Q = [
+    { key:'k1', label:'아이 학년', title:'아이가 몇 학년인가요?', opts:[
+      {v:'young', t:'유치원·예비초', d:'영어를 처음 시작해요'},
+      {v:'low', t:'초1~2학년', d:'쉽고 재밌게 시작하고 싶어요'},
+      {v:'mid', t:'초3~4학년', d:'문장으로 말하기 시작해요'},
+      {v:'high', t:'초5~예비중', d:'원서·영작까지 가고 싶어요'}
+    ]},
+    { key:'k2', label:'아이 학습 스타일', title:'아이가 좋아하는 스타일은?', opts:[
+      {v:'dubbing', t:'좋아하는 캐릭터와 더빙', d:'콩순이·브레드이발소처럼 익숙한 캐릭터'},
+      {v:'reader', t:'명작 리더스·문장 말하기', d:'원서를 읽고 내 목소리로 따라 말해요'}
+    ]}
+  ];
   var OPT_TEXT = {};
-  QUESTIONS.forEach(function(q){ OPT_TEXT[q.key] = {}; q.opts.forEach(function(o){ OPT_TEXT[q.key][o.v] = o.t; }); });
+  [Q0].concat(ADULT_Q, KID_Q).forEach(function(q){
+    OPT_TEXT[q.key] = {};
+    q.opts.forEach(function(o){ OPT_TEXT[q.key][o.v] = o.t; });
+  });
 
-  /* ───────────── 배곳 활성 크리에이터 6인 (2027-01-02 baegoat.com 판매 중·1/1 판매 확인) ───────────── */
+  /* ───────────── 배곳 13명 선생님·브랜드 (2027-01-02 baegoat.com 실측, 전부 판매 중) ───────────── */
   var CREATORS = [
+    /* ── 성인 10 ── */
     {
-      slug:'estelle', name:'에스텔 쌤', creator:'에스텔잉글리쉬',
+      slug:'estelle', group:'adult', name:'에스텔 쌤', creator:'에스텔잉글리쉬',
       tagline:'70만 영어멘토 · 1초 만에 입뚫리는 2덩어리 영어',
       course:'입뚫영', courseFull:'입뚫영 - 1초 만에 입을 뚫고 나오는 2덩어리 영어 스피킹',
-      lecture:1197, rating:'5.0', reviews:236,
+      lecture:1197, rating:'5.0', reviews:236, start:'1월 4일 개강', deadline:null, onSale:true,
       price:'레벨1 189,000원~ · 전체 패키지 525,600원',
       img:'assets/t_estelle.jpg', avatar:'assets/p_estelle.jpg',
       features:[
@@ -447,10 +505,10 @@ a{color:inherit}
       sig:{q1:'basics', q2:'words', q3:'frame', q4:'20plus'}
     },
     {
-      slug:'heesu', name:'희수 쌤', creator:'희수영어',
+      slug:'heesu', group:'adult', name:'희수 쌤', creator:'희수영어',
       tagline:'하루 10분, 부담 없이 꾸준하게',
       course:'릴스톡 챌린지', courseFull:'희수영어 릴스톡 챌린지 | 매일 카톡 알림 받고 하루 10분, 부담 없이 꾸준하게',
-      lecture:1201, rating:'5.0', reviews:43,
+      lecture:1201, rating:'5.0', reviews:43, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
       price:'1개월 69,000원 · 6개월 297,000원',
       img:'assets/t_heesu.jpg', avatar:'assets/p_heesu.jpg',
       features:[
@@ -477,10 +535,10 @@ a{color:inherit}
       sig:{q1:'travel', q2:'listen', q3:'routine', q4:'10min'}
     },
     {
-      slug:'hanbin', name:'한빈 쌤', creator:'한빈쌤',
+      slug:'hanbin', group:'adult', name:'한빈 쌤', creator:'한빈쌤',
       tagline:'매일 20분, 입이 닳도록 영어 말하기',
       course:'입닳영 챌린지', courseFull:'한빈쌤의 입닳영 챌린지 | 매일 20분! 입이 닳도록 영어 말하기 훈련',
-      lecture:1196, rating:'5.0', reviews:18,
+      lecture:1196, rating:'5.0', reviews:18, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
       price:'1개월 47,000원 · 12개월 402,000원',
       img:'assets/t_hanbin.jpg', avatar:'assets/p_hanbin.jpg',
       features:[
@@ -507,10 +565,10 @@ a{color:inherit}
       sig:{q1:'work', q2:'mouth', q3:'tension', q4:'20plus'}
     },
     {
-      slug:'detox', name:'디톡스 쌤', creator:'디톡스잉글리시',
+      slug:'detox', group:'adult', name:'디톡스 쌤', creator:'디톡스잉글리시',
       tagline:'국내파 원어민, 통역사 출신 영어 스피킹 강사',
       course:'60일 기적의 스피킹', courseFull:'60일 기적의 스피킹',
-      lecture:1192, rating:'5.0', reviews:12,
+      lecture:1192, rating:'5.0', reviews:12, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
       price:'3개월 600,000원 (월 200,000원)',
       img:'assets/t_detox.jpg', avatar:'assets/p_detox.jpg',
       features:[
@@ -537,10 +595,10 @@ a{color:inherit}
       sig:{q1:'work', q2:'words', q3:'frame', q4:'20plus'}
     },
     {
-      slug:'sean', name:'션 쌤', creator:'미국인 션쌤',
+      slug:'sean', group:'adult', name:'션 쌤', creator:'미국인 션쌤',
       tagline:'현지에서 실제로 쓰는 영어, 원어민 션쌤',
       course:'살아있는 영어', courseFull:'살아있는 영어 | 원어민에게 실례 없이 묻고 답하기',
-      lecture:1324, rating:'5.0', reviews:6,
+      lecture:1324, rating:'5.0', reviews:6, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
       price:'3개월 189,000원 (정가 299,000원)',
       img:'assets/t_sean.jpg', avatar:'assets/p_sean.jpg',
       features:[
@@ -567,10 +625,10 @@ a{color:inherit}
       sig:{q1:'nuance', q2:'stiff', q3:'real', q4:'20plus'}
     },
     {
-      slug:'leegeuncheol', name:'이근철 쌤', creator:'이근철영어스쿨',
+      slug:'leegeuncheol', group:'adult', name:'이근철 쌤', creator:'이근철영어스쿨',
       tagline:'AI 더빙 교정으로 내 입에 착 붙는 영어',
       course:'미션 파서블 2,000', courseFull:'영어 최중요 단어와 회화 문장 2,000개 미션 완성!',
-      lecture:1195, rating:'5.0', reviews:16,
+      lecture:1195, rating:'5.0', reviews:16, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
       price:'월간 59,000원 · 10개월 370,000원~',
       img:'assets/t_leegeuncheol.jpg', avatar:'assets/p_leegeuncheol.jpg',
       features:[
@@ -595,27 +653,247 @@ a{color:inherit}
         routine:'부담 없는 루틴이 딱 — 하루 10분, 10단어·10문장이면 한 달에 200개씩 끝나요.'
       },
       sig:{q1:'basics', q2:'words', q3:'routine', q4:'10min'}
+    },
+    {
+      slug:'minimal', group:'adult', name:'미니멀영어', creator:'미니멀영어',
+      tagline:'하루 20분, 두 문장이면 대화가 됩니다',
+      course:'스몰토크 챌린지', courseFull:'미니멀영어 스몰토크 챌린지 | 뭘 물어도, 두 문장이면 대화가 됩니다',
+      lecture:1455, rating:null, reviews:0, start:'1월 4일 개강', deadline:null, onSale:true,
+      price:'12개월 456,000원 · 3개월 159,000원 · 1개월 59,000원',
+      img:'assets/t_minimal.jpg', avatar:'assets/p_minimal.jpg',
+      features:[
+        '평일 하루 질문 하나, 하루 20분으로 시작',
+        '강의 → 단어·문장 → 더빙 → 영작',
+        '첫 달 질문 20개, 내 이야기로 답하기'
+      ],
+      lead:'스몰토크 두 문장 대화 치트시트', leadSub:'질문 20개에 내 이야기로 답하는 1일 맛보기 미션을 카톡으로',
+      cta:'미니멀영어 치트시트 카톡으로 받기',
+      q1:{travel:5, work:3, basics:4, nuance:3}, q2:{words:4, mouth:5, listen:3, stiff:5},
+      q3:{tension:1, frame:3, real:4, routine:4}, q4:{'10min':4, '20plus':3},
+      whyBlock:{
+        words:'단어만 맴돈다면 — 평일 하루 질문 하나에 두 문장으로 답하며 내 이야기로 말해요.',
+        mouth:'입이 안 떨어진다면 — 강의 → 단어·문장 → 더빙 → 영작으로 매일 20분, 직접 말해요.',
+        listen:'들려도 못 따라간다면 — 짧은 강의를 듣고 단어·문장을 고른 뒤 더빙으로 소리 내어 따라해요.',
+        stiff:'교과서 말투가 어색하다면 — 뭘 물어도 두 문장이면 대화가 되는 스몰토크 표현을 익혀요.'
+      },
+      whyStyle:{
+        tension:'텐션 있는 코칭도 — 평일 하루 질문 하나씩, 20분 챌린지로 꾸준히 이어가요.',
+        frame:'뼈대 정리도 — 강의 → 단어·문장 → 더빙 → 영작 순서로 차근차근 쌓아요.',
+        real:'실전 표현이 끌린다면 — 인사 다음에 무슨 말을 할지 막막할 때 쓰는 두 문장 스몰토크를 배워요.',
+        routine:'부담 없는 루틴이 딱 — 평일 하루 20분이면 첫 달 질문 20개에 내 이야기로 답해요.'
+      },
+      sig:{q1:'travel', q2:'words', q3:'real', q4:'10min'}
+    },
+    {
+      slug:'spencer', group:'adult', name:'스펜서', creator:'스펜서',
+      tagline:'쉬운 동사 5개로 말문이 트이는 영어',
+      course:'쉬운 동사 한 달 챌린지', courseFull:'스펜서의 쉬운 동사 한 달 챌린지',
+      lecture:1423, rating:null, reviews:0, start:'1월 4일 개강', deadline:null, onSale:true,
+      price:'1개월 59,000원 (정가 99,000원)',
+      img:'assets/t_spencer.jpg', avatar:'assets/p_spencer.jpg',
+      features:[
+        '쉬운 동사 5개: be·have·feel·go·come',
+        '동사마다 기본 의미·구동사·관용 표현 3강',
+        '15강 · 평일 20일 · 강의 한 편 4~8분'
+      ],
+      lead:'쉬운 동사 5개 활용 표현 치트시트', leadSub:'be·have·feel·go·come 맛보기 미션을 카톡으로 먼저 체험해 보세요',
+      cta:'스펜서 치트시트 카톡으로 받기',
+      q1:{travel:3, work:2, basics:5, nuance:1}, q2:{words:5, mouth:4, listen:3, stiff:3},
+      q3:{tension:2, frame:5, real:2, routine:4}, q4:{'10min':5, '20plus':2},
+      whyBlock:{
+        words:'단어는 아는데 입에서 안 나온다면 — 쉬운 동사 5개를 기본 의미·구동사·관용 표현까지 세 번씩 배워요.',
+        mouth:'입이 안 떨어진다면 — 하루 한 편(4~8분) 강의 후 어순 배열 → 따라 말하기 → 영작으로 입에 붙여요.',
+        listen:'들려도 못 따라간다면 — 짧은 강의를 듣고 어순 배열과 따라 말하기로 소리를 몸에 익혀요.',
+        stiff:'교과서 말투가 어색하다면 — be·have·feel·go·come의 실제 관용 표현으로 자연스럽게 말해요.'
+      },
+      whyStyle:{
+        tension:'텐션 있는 코칭도 — 평일 20일, 하루 한 편이면 끝나는 한 달 챌린지예요.',
+        frame:'뼈대·논리 정리가 딱 — 동사 5개를 기본 의미·구동사·관용 표현 3강으로 정리해요.',
+        real:'실전 표현도 — 쉬운 동사로 하고 싶은 말이 나오는 관용 표현을 배워요.',
+        routine:'부담 없는 루틴이 딱 — 하루 4~8분 강의 한 편, 평일 20일이면 완주해요.'
+      },
+      sig:{q1:'basics', q2:'words', q3:'frame', q4:'10min'}
+    },
+    {
+      slug:'leeboyoung', group:'adult', name:'이보영', creator:'이보영',
+      tagline:'40년, 한국인에게 영어를 가르쳤습니다',
+      course:'골든 토크', courseFull:'이보영의 골든 토크 | 하고 싶던 그 말, 이제 영어로',
+      lecture:1356, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'12개월 456,000원 · 3개월 159,000원 · 1개월 59,000원',
+      img:'assets/t_leeboyoung.jpg', avatar:'assets/p_leeboyoung.jpg',
+      features:[
+        '평일 하루 20분, 12개월 240강',
+        '강의 보고, 단어·문장 맞추고, 더빙·영작까지',
+        '틀린 문제는 오답 풀기로 한 번 더'
+      ],
+      lead:'골든 토크 핵심 문장 100선 맛보기', leadSub:'하고 싶던 그 말을 영어로 — 1일 맛보기 미션을 카톡으로',
+      cta:'이보영 치트시트 카톡으로 받기',
+      q1:{travel:3, work:4, basics:4, nuance:4}, q2:{words:3, mouth:5, listen:4, stiff:4},
+      q3:{tension:3, frame:5, real:3, routine:3}, q4:{'10min':2, '20plus':5},
+      whyBlock:{
+        words:'단어만 맴돈다면 — 강의를 보고 단어·문장을 맞추며 하고 싶은 말로 이어요.',
+        mouth:'단어·문법은 아는데 입이 안 떨어진다면 — 40년 한국인에게 영어를 가르친 이보영 선생님이 입을 열게 해요.',
+        listen:'들려도 못 따라간다면 — 강의를 듣고 단어·문장·더빙·영작까지, 소리와 문장을 함께 익혀요.',
+        stiff:'교과서 말투가 어색하다면 — 하고 싶던 그 말을 자연스러운 영어 문장으로 바꿔 말해요.'
+      },
+      whyStyle:{
+        tension:'텐션 있는 코칭도 — 12개월 240강, 평일 하루 20분으로 이어가요.',
+        frame:'뼈대·논리 정리가 딱 — 강의 → 단어·문장 → 더빙·영작, 틀린 문제는 오답 풀기로 한 번 더 잡아요.',
+        real:'실전 표현도 — 40년 노하우로 하고 싶던 그 말을 바로 꺼내 말해요.',
+        routine:'부담 없는 루틴도 — 평일 하루 20분이면 충분해요.'
+      },
+      sig:{q1:'work', q2:'mouth', q3:'frame', q4:'20plus'}
+    },
+    {
+      slug:'edutv', group:'adult', name:'에듀TV', creator:'에듀TV',
+      tagline:'교육부 허가 재단이 운영하는 교육 전문 채널',
+      course:'여행 영어 패키지', courseFull:'[미국 여행·생활 영어] 에듀TV 여행 영어 패키지 | 여행 영어 4과정, 1년 코스로 한 번에',
+      lecture:1200, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'12개월권 249,000원 (정가 476,000원)',
+      img:'assets/t_edutv.jpg', avatar:'assets/p_edutv.jpg',
+      features:[
+        '뉴욕·LA·미국 생활·필수동사 4과정 240강',
+        '강의 보고 단어·어순·더빙으로 직접 말하기',
+        '한 번 결제로 12개월, 평일 하루 1강'
+      ],
+      lead:'미국 여행 필수 한마디 60 치트시트', leadSub:'뉴욕·LA·미국 생활 4과정 맛보기를 카톡으로',
+      cta:'에듀TV 치트시트 카톡으로 받기',
+      singles:[
+        {lecture:1159, name:'뉴욕 여행 영어', price:'3개월 119,000원~ · 1개월 59,000원'},
+        {lecture:1158, name:'LA 여행 영어', price:'3개월 119,000원~ · 1개월 59,000원'},
+        {lecture:1098, name:'필수동사 끝장패턴', price:'3개월 119,000원~ · 1개월 59,000원'},
+        {lecture:1097, name:'미국서 살아남기', price:'3개월 119,000원~ · 1개월 59,000원'}
+      ],
+      q1:{travel:5, work:2, basics:4, nuance:1}, q2:{words:4, mouth:3, listen:4, stiff:4},
+      q3:{tension:1, frame:3, real:3, routine:5}, q4:{'10min':5, '20plus':2},
+      whyBlock:{
+        words:'단어만 맴돈다면 — 여행·생활 장면을 보고 단어 고르기·어순 배열·더빙으로 직접 말해요.',
+        mouth:'입이 안 떨어진다면 — 평일 하루 1강(10~14분)을 보고 따라 말하며 1,500문장을 소리로 익혀요.',
+        listen:'들려도 못 따라간다면 — 뉴욕·LA 현지 상황극 강의를 듣고 단어·어순·더빙으로 바로 따라해요.',
+        stiff:'교과서 말투가 어색하다면 — 입국심사·체크인·주문처럼 여행 현장에서 쓰는 말을 배워요.'
+      },
+      whyStyle:{
+        tension:'텐션 있는 코칭도 — 평일 하루 1강, 아침 알림톡으로 12주 완주해요.',
+        frame:'뼈대 정리도 — 여행 4과정을 1년 코스로 차근차근 정리해요.',
+        real:'실전 표현이 끌린다면 — 뉴욕·LA·미국 생활에서 바로 쓰는 장면을 익혀요.',
+        routine:'부담 없는 루틴이 딱 — 하루 1강 10~14분, 한 번 결제로 12개월이에요.'
+      },
+      sig:{q1:'travel', q2:'words', q3:'routine', q4:'10min'}
+    },
+
+    /* ── 키즈 3 ── */
+    {
+      slug:'efuture', group:'kid', name:'이퓨쳐', creator:'이퓨쳐 e-future',
+      tagline:'세계 명작 원서, 내 목소리로 말해요',
+      course:'클래식 리더스', courseFull:'[초1~예비중] 이퓨쳐 클래식 리더스 | 1년에 2,474문장, 내 목소리로 말해요',
+      grade:'초1~예비중',
+      lecture:995, rating:'4.3', reviews:3, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'12개월 249,000원 · 3개월 119,000원 · 1개월 59,000원',
+      img:'assets/t_efuture.jpg', avatar:'assets/p_efuture.jpg',
+      features:[
+        '명작 원서 약 70권, 1년에 2,474문장',
+        '하루 10~12문장, 원어민 듣고 내 목소리로',
+        '문장마다 발음 점수, 3단계부터 영작 교정'
+      ],
+      lead:'클래식 리더스 1단계 맛보기', leadSub:'명작 원서 문장을 내 목소리로 — 1일 맛보기 미션을 카톡으로',
+      cta:'이퓨쳐 맛보기 카톡으로 받기',
+      k1:{young:1, low:3, mid:4, high:5}, k2:{dubbing:2, reader:5},
+      kidWhy:{
+        young:'유치원·예비초라면 — 클래식 리더스의 쉬운 단계부터 원어민 듣고 내 목소리로 시작해요.',
+        low:'초1~2학년 — 하루 10~12문장, 원어민을 듣고 내 목소리로 따라 말해요.',
+        mid:'초3~4학년 — 문장마다 발음 점수, 3단계부터는 영작 교정까지 해요.',
+        high:'초5~예비중 — 명작 약 70권, 1년에 2,474문장을 내 목소리로 완주해요.'
+      },
+      kidStyle:{
+        dubbing:'좋아하는 캐릭터가 있다면 — 3단계부터 영작까지, 짧은 문장을 꾸준히 내 목소리로 말해요.',
+        reader:'명작 리더스·문장 말하기가 딱 — 세계 명작 원서 약 70권을 내 목소리로 읽고 말해요.'
+      },
+      sig:{k1:'mid', k2:'reader'}
+    },
+    {
+      slug:'kongsuni', group:'kid', name:'콩순이', creator:'콩순이',
+      tagline:'좋아하는 콩순이 장면에 우리 아이 목소리로 더빙',
+      course:'콩순이 키즈 영어', courseFull:'[초등] 콩순이 키즈 영어 | 우리 아이가 먼저 찾는 더빙',
+      grade:'초등',
+      lecture:994, rating:'4.5', reviews:2, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'12개월 249,000원 · 3개월 119,000원 · 1개월 59,000원',
+      img:'assets/t_kongsuni.jpg', avatar:'assets/p_kongsuni.jpg',
+      features:[
+        '좋아하는 콩순이 장면에 우리 아이 목소리로 더빙',
+        '하루 10분, 장면 하나·대사 6개 (월~금)',
+        '말할 때마다 발음 점수를 바로 확인해요'
+      ],
+      lead:'콩순이 키즈 영어 1일 맛보기', leadSub:'좋아하는 장면에 아이 목소리로 더빙하는 미션을 카톡으로',
+      cta:'콩순이 맛보기 카톡으로 받기',
+      k1:{young:5, low:5, mid:3, high:1}, k2:{dubbing:5, reader:2},
+      kidWhy:{
+        young:'유치원·예비초 — 좋아하는 콩순이 장면으로 영어를 처음 만나요.',
+        low:'초1~2학년 — 하루 10분, 장면 하나와 대사 6개로 부담 없이 시작해요.',
+        mid:'초3~4학년 — 좋아하는 콩순이 장면에 우리 아이 목소리로 더빙해요.',
+        high:'초5~예비중 — 인사·자기소개·일상 대사를 영어로 말하는 연습을 해요.'
+      },
+      kidStyle:{
+        dubbing:'캐릭터·더빙이 좋다면 — 좋아하는 콩순이 장면에 아이 목소리로 더빙하고 발음 점수까지 확인해요.',
+        reader:'리더스도 — 장면 하나·대사 6개를 반복하며 짧은 문장으로 말하는 습관을 들여요.'
+      },
+      sig:{k1:'low', k2:'dubbing'}
+    },
+    {
+      slug:'bread', group:'kid', name:'브레드이발소', creator:'브레드이발소',
+      tagline:'넷플릭스 1위 애니로 매일 20분 영어',
+      course:'브레드이발소 키즈 영어', courseFull:'[초등 3~6학년] 브레드이발소 키즈 영어 | 아이가 먼저 켜는 하루 20분 영어',
+      grade:'초등 3~6학년',
+      lecture:993, rating:null, reviews:0, start:'1월 4일 개강', deadline:'1월 3일 23:59 마감', onSale:true,
+      price:'12개월 249,000원 · 3개월 119,000원 · 1개월 59,000원',
+      img:'assets/t_bread.jpg', avatar:'assets/p_bread.jpg',
+      features:[
+        '넷플릭스 1위 브레드이발소로 매일 20분 영어',
+        '문장마다 발음 4가지 분석, 틀리면 다시',
+        '엄마는 카톡 알림·주간 리포트로 확인'
+      ],
+      lead:'브레드이발소 키즈 영어 1일 맛보기', leadSub:'아이가 먼저 켜는 하루 20분 영어를 카톡으로 먼저 체험해 보세요',
+      cta:'브레드이발소 맛보기 카톡으로 받기',
+      k1:{young:3, low:4, mid:5, high:5}, k2:{dubbing:5, reader:3},
+      kidWhy:{
+        young:'유치원·예비초 — 1~2학년은 엄마와 함께, 브레드이발소 에피소드로 시작해요.',
+        low:'초1~2학년 — 엄마와 함께 하루 20분, 발음 4가지 분석으로 틀리면 다시 해요.',
+        mid:'초3~4학년 — 넷플릭스 1위 브레드이발소로 아이가 먼저 켜는 하루 20분 영어예요.',
+        high:'초5~예비중 — 12개월이면 약 2,870문장을 영어로 직접 말해요.'
+      },
+      kidStyle:{
+        dubbing:'캐릭터·더빙이 좋다면 — 브레드이발소 에피소드에 아이가 직접 더빙해요.',
+        reader:'문장 말하기도 — 에피소드 보기 → 단어 고르기 → 어순 맞추기 → 더빙으로 문장을 통째로 말해요.'
+      },
+      sig:{k1:'mid', k2:'dubbing'}
     }
   ];
   var BY_SLUG = {}; CREATORS.forEach(function(c){ BY_SLUG[c.slug] = c; });
+  var ADULTS = CREATORS.filter(function(c){ return c.group === 'adult'; });
+  var KIDS = CREATORS.filter(function(c){ return c.group === 'kid'; });
 
   /* ───────────── 매칭 점수 ───────────── */
-  var W = { q1:1.2, q2:1.0, q3:1.1, q4:0.8 };
-  var MAX_SCORE = 20.5;
+  var WA = { q1:1.2, q2:1.0, q3:1.1, q4:0.8 }, MAX_A = 20.5;
+  var WK = { k1:1.2, k2:1.3 }, MAX_K = 12.5;
   function scoreOf(c, a){
-    return W.q1*c.q1[a.q1] + W.q2*c.q2[a.q2] + W.q3*c.q3[a.q3] + W.q4*c.q4[a.q4];
+    if(c.group === 'kid') return WK.k1*c.k1[a.k1] + WK.k2*c.k2[a.k2];
+    return WA.q1*c.q1[a.q1] + WA.q2*c.q2[a.q2] + WA.q3*c.q3[a.q3] + WA.q4*c.q4[a.q4];
   }
-  function pctOf(score){ return Math.min(99, Math.round(60 + 39*score/MAX_SCORE)); }
-  function ranked(a){
-    return CREATORS.map(function(c, i){ return { c:c, i:i, s:scoreOf(c, a) }; })
+  function maxOf(c){ return c.group === 'kid' ? MAX_K : MAX_A; }
+  function pctFor(c, a){ return Math.min(99, Math.round(60 + 39*scoreOf(c, a)/maxOf(c))); }
+  function poolOf(group){ return group === 'kid' ? KIDS : ADULTS; }
+  function ranked(a, group){
+    return poolOf(group).map(function(c, i){ return { c:c, i:i, s:scoreOf(c, a) }; })
       .sort(function(x, y){ return (y.s - x.s) || (x.i - y.i); });
   }
-  function validAnswers(a){
-    return a && QK.every(function(k){ return a[k] && OPT_TEXT[k][a[k]]; });
+  function validAdultAnswers(a){
+    return !!a && QK.every(function(k){ return a[k] && OPT_TEXT[k][a[k]]; });
+  }
+  function validKidAnswers(a){
+    return !!a && KK.every(function(k){ return a[k] && OPT_TEXT[k][a[k]]; });
   }
 
   /* ───────────── 상태 ───────────── */
-  var state = { step:0, answers:{}, slug:null, shared:false, busy:false };
+  var state = { step:0, path:null, seq:[Q0], answers:{}, slug:null, shared:false, busy:false };
 
   var vIntro = $('#v-intro'), vQuiz = $('#v-quiz'), vResult = $('#v-result');
 
@@ -628,11 +906,12 @@ a{color:inherit}
 
   /* ───────────── QUIZ ───────────── */
   function renderQuestion(){
-    var q = QUESTIONS[state.step];
-    $('#qEyebrow').textContent = 'Q' + (state.step + 1) + ' · ' + q.label;
+    var q = state.seq[state.step];
+    var total = q.key === 'q0' ? (1 + ADULT_Q.length) : state.seq.length;
+    $('#qEyebrow').textContent = q.key === 'q0' ? '시작 · 누구를 위한 영어' : ('Q' + state.step + ' · ' + q.label);
     $('#qTitle').textContent = q.title;
-    $('#qcount').textContent = (state.step + 1) + ' / 4';
-    $('#pbarFill').style.width = ((state.step + 1) / 4 * 100) + '%';
+    $('#qcount').textContent = (state.step + 1) + ' / ' + total;
+    $('#pbarFill').style.width = ((state.step + 1) / total * 100) + '%';
     var box = $('#opts');
     box.innerHTML = '';
     var marks = ['A', 'B', 'C', 'D'];
@@ -649,20 +928,30 @@ a{color:inherit}
   function pick(v, btn){
     if(state.busy) return;
     state.busy = true;
-    var q = QUESTIONS[state.step];
+    var q = state.seq[state.step];
     state.answers[q.key] = v;
+    if(q.key === 'q0'){
+      state.path = v;
+      if(v === 'adult'){
+        delete state.answers.k1; delete state.answers.k2;
+        state.seq = [Q0].concat(ADULT_Q);
+      } else {
+        QK.forEach(function(k){ delete state.answers[k]; });
+        state.seq = [Q0].concat(KID_Q);
+      }
+    }
     Array.prototype.forEach.call($('#opts').children, function(el){ el.classList.remove('is-picked'); });
     btn.classList.add('is-picked');
-    $('#pbarFill').style.width = ((state.step + 1) / 4 * 100) + '%';
+    $('#pbarFill').style.width = ((state.step + 1) / state.seq.length * 100) + '%';
     setTimeout(function(){
       state.busy = false;
-      if(state.step < 3){ state.step++; renderQuestion(); }
+      if(state.step < state.seq.length - 1){ state.step++; renderQuestion(); }
       else { finishQuiz(); }
     }, 240);
   }
 
   function finishQuiz(){
-    var rk = ranked(state.answers);
+    var rk = ranked(state.answers, state.path);
     state.slug = rk[0].c.slug;
     state.shared = false;
     renderResult(state.slug, state.answers, false);
@@ -671,50 +960,107 @@ a{color:inherit}
   }
 
   function startQuiz(){
-    state.step = 0; state.answers = {}; state.shared = false;
+    state.step = 0; state.path = null; state.seq = [Q0]; state.answers = {}; state.shared = false;
     renderQuestion();
     showView('quiz');
   }
 
   /* ───────────── RESULT ───────────── */
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function metaLine(c){
+    var parts = [c.creator];
+    if(c.grade) parts.push(c.grade);
+    if(c.rating) parts.push('★ ' + c.rating + ' (' + c.reviews + ')');
+    else parts.push(c.start || '판매 중');
+    return parts.join(' · ');
+  }
+  function metaHtml(c){
+    var html = '<img src="' + c.avatar + '" alt="" width="22" height="22">';
+    html += '<span>' + esc(c.creator) + '</span>';
+    if(c.grade){ html += '<span class="dot">·</span><span>' + esc(c.grade) + '</span>'; }
+    if(c.rating){
+      html += '<span class="dot">·</span><span class="star">★ ' + c.rating + '</span><span>(' + c.reviews + ')</span>';
+    } else {
+      html += '<span class="dot">·</span><span>' + esc(c.start || '판매 중') + '</span>';
+    }
+    return html;
+  }
+
   function renderResult(slug, answers, shared){
     var c = BY_SLUG[slug];
     if(!c) return;
-    var rk = ranked(answers);
-    var myScore = scoreOf(c, answers);
-    var pct = pctOf(myScore);
-    var sub = null;
-    for(var i = 0; i < rk.length; i++){ if(rk[i].c.slug !== slug){ sub = rk[i]; break; } }
+    var isKid = c.group === 'kid';
+    var rk = ranked(answers, c.group);
+    var pct = pctFor(c, answers);
 
     $('#shareBanner').hidden = !shared;
 
-    $('#rName').textContent = c.name;
+    $('#rEyebrow').textContent = isKid ? '우리 아이에게 딱 맞는 곳은' : '당신에게 딱 맞는 선생님은';
+    var nameEl = $('#rName');
+    nameEl.textContent = c.name;
+    nameEl.className = c.name.replace(/\s/g, '').length >= 5 ? 'long' : '';
     $('#rPct').textContent = pct + '% 매칭';
-    $('#rMeta').innerHTML = '<img src="' + c.avatar + '" alt="" width="22" height="22">' +
-      '<span>' + c.creator + '</span><span class="dot">·</span>' +
-      '<span class="star">★ ' + c.rating + '</span><span>(' + c.reviews + ')</span>';
+    $('#rMeta').innerHTML = metaHtml(c);
     $('#rTag').textContent = c.tagline;
 
     var cover = $('#rCover');
     cover.src = c.img; cover.alt = c.creator + ' ' + c.course + ' 배곳 강의 대표 이미지';
     $('#rCoverCap').textContent = c.course;
 
+    $('#whyH').textContent = isKid ? '왜 이 강의가 아이에게 딱 맞을까요?' : '왜 이 선생님이 딱 맞을까요?';
+    var why1 = isKid ? c.kidWhy[answers.k1] : c.whyBlock[answers.q2];
+    var why2 = isKid ? c.kidStyle[answers.k2] : c.whyStyle[answers.q3];
     $('#rWhy').innerHTML =
-      '<li><span class="ck">' + checkSvg() + '</span><span>' + c.whyBlock[answers.q2] + '</span></li>' +
-      '<li><span class="ck">' + checkSvg() + '</span><span>' + c.whyStyle[answers.q3] + '</span></li>';
+      '<li><span class="ck">' + checkSvg() + '</span><span>' + why1 + '</span></li>' +
+      '<li><span class="ck">' + checkSvg() + '</span><span>' + why2 + '</span></li>';
 
-    $('#rChips').innerHTML =
-      '<span class="chip"><b>목적</b> ' + OPT_TEXT.q1[answers.q1] + '</span>' +
-      '<span class="chip"><b>막힘</b> ' + OPT_TEXT.q2[answers.q2] + '</span>' +
-      '<span class="chip"><b>스타일</b> ' + OPT_TEXT.q3[answers.q3] + '</span>' +
-      '<span class="chip"><b>하루</b> ' + OPT_TEXT.q4[answers.q4] + '</span>';
+    if(isKid){
+      $('#rChips').innerHTML =
+        '<span class="chip"><b>대상</b> 우리 아이</span>' +
+        '<span class="chip"><b>학년</b> ' + OPT_TEXT.k1[answers.k1] + '</span>' +
+        '<span class="chip"><b>스타일</b> ' + OPT_TEXT.k2[answers.k2] + '</span>';
+    } else {
+      $('#rChips').innerHTML =
+        '<span class="chip"><b>목적</b> ' + OPT_TEXT.q1[answers.q1] + '</span>' +
+        '<span class="chip"><b>막힘</b> ' + OPT_TEXT.q2[answers.q2] + '</span>' +
+        '<span class="chip"><b>스타일</b> ' + OPT_TEXT.q3[answers.q3] + '</span>' +
+        '<span class="chip"><b>하루</b> ' + OPT_TEXT.q4[answers.q4] + '</span>';
+    }
 
-    $('#rPrice').textContent = c.price;
+    var badge = $('#rBadge');
+    if(c.onSale){
+      badge.textContent = '배곳에서 판매 중';
+      badge.className = 'on-sale';
+    } else {
+      badge.textContent = '다음 오픈 알림 신청';
+      badge.className = 'on-sale off';
+    }
+    var dl = $('#rDeadline');
+    if(c.onSale && c.deadline){ dl.hidden = false; dl.textContent = c.deadline; }
+    else { dl.hidden = true; dl.textContent = ''; }
+    $('#rPrice').textContent = c.onSale ? c.price : '가격은 오픈 때 확인';
+
     $('#rCourse').textContent = c.courseFull;
-    $('#rCourseSub').textContent = c.creator + ' · ★ ' + c.rating + ' (' + c.reviews + ')';
+    $('#rCourseSub').textContent = metaLine(c);
     $('#rFeatures').innerHTML = c.features.map(function(f){
       return '<li><span class="ck">' + checkSvg() + '</span><span>' + f + '</span></li>';
     }).join('');
+
+    var singlesWrap = $('#rSingles');
+    if(c.singles && c.singles.length){
+      singlesWrap.hidden = false;
+      $('#rSinglesH').textContent = '단과 강의도 있어요 · 1개월 59,000원 / 3개월 119,000원';
+      $('#rSingleGrid').innerHTML = c.singles.map(function(s){
+        return '<a class="single" target="_blank" rel="noopener" href="' + esc(withTracking('https://baegoat.com/kr/lecture/' + s.lecture, slug, answers)) + '">' +
+          '<b>' + esc(s.name) + '</b><span>' + esc(s.price) + '</span></a>';
+      }).join('');
+    } else {
+      singlesWrap.hidden = true;
+      $('#rSingleGrid').innerHTML = '';
+    }
+
     var lectureHref = withTracking('https://baegoat.com/kr/lecture/' + c.lecture, slug, answers);
     $('#rLecture').href = lectureHref;
 
@@ -723,17 +1069,26 @@ a{color:inherit}
     $('#kakaoLabel').textContent = c.cta;
     $('#kakaoBtn').href = withTracking(KAKAO_URL, slug, answers);
 
-    if(sub){
-      $('#subRec').hidden = false;
-      $('#sAvatar').src = sub.c.avatar;
-      $('#sAvatar').alt = sub.c.name;
-      $('#sLine').innerHTML = '<em>' + sub.c.name + '</em>도 ' + pctOf(sub.s) + '% 맞아요';
-      $('#sTag').textContent = sub.c.tagline;
-      $('#sBtn').textContent = sub.c.name.replace(' 쌤','') + ' 쌤 보기';
-      $('#sBtn').onclick = function(){ switchTeacher(sub.c.slug); };
-    } else {
-      $('#subRec').hidden = true;
-    }
+    /* 2·3순위 대안 */
+    var others = [];
+    rk.forEach(function(x, idx){
+      if(x.c.slug !== slug) others.push({ x:x, rank:idx + 1 });
+    });
+    others = others.slice(0, 2);
+    $('#altHeading').textContent = isKid ? '다른 키즈 강의 2개와 비교해 보세요' : '비슷한 성향의 다른 선생님';
+    var altBox = $('#altList');
+    altBox.innerHTML = '';
+    others.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'alt';
+      b.innerHTML = '<span class="alt-rank">' + o.rank + '위</span>' +
+        '<img src="' + o.x.c.avatar + '" alt="" width="42" height="42">' +
+        '<span class="alt-txt"><span class="alt-name">' + esc(o.x.c.name) + ' <em>' + pctFor(o.x.c, answers) + '%</em></span>' +
+        '<span class="alt-tag">' + esc(o.x.c.tagline) + '</span></span>' +
+        '<span class="alt-go">비교 보기 ›</span>';
+      b.addEventListener('click', function(){ switchTeacher(o.x.c.slug); });
+      altBox.appendChild(b);
+    });
 
     state.slug = slug;
     state.answers = answers;
@@ -755,31 +1110,44 @@ a{color:inherit}
   function setUrl(slug, answers){
     try{
       var p = new URLSearchParams(location.search);
-      if(slug){ p.set('teacher', slug); } else { p.delete('teacher'); }
-      QK.forEach(function(k){ if(answers && answers[k]) p.set(k, answers[k]); else p.delete(k); });
+      p.delete('q0');
+      QK.concat(KK).forEach(function(k){ p.delete(k); });
+      if(slug){
+        p.set('teacher', slug);
+        if(answers){
+          var c = BY_SLUG[slug];
+          var keys = (c && c.group === 'kid') ? KK : QK;
+          keys.forEach(function(k){ if(answers[k]) p.set(k, answers[k]); });
+        }
+      } else {
+        p.delete('teacher');
+      }
       var qs = p.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }catch(e){}
   }
 
   function shareUrlFor(slug, answers){
+    var c = BY_SLUG[slug];
     var p = new URLSearchParams();
     p.set('teacher', slug);
-    QK.forEach(function(k){ if(answers[k]) p.set(k, answers[k]); });
+    var keys = (c && c.group === 'kid') ? KK : QK;
+    keys.forEach(function(k){ if(answers[k]) p.set(k, answers[k]); });
     return PAGE_URL + '?' + p.toString();
   }
 
   /* ───────────── 공유 ───────────── */
   function doShare(channel){
     var c = BY_SLUG[state.slug]; if(!c) return;
-    var pct = pctOf(scoreOf(c, state.answers));
+    var pct = pctFor(c, state.answers);
     var url = shareUrlFor(state.slug, state.answers);
     var hook = channel === 'insta'
       ? '인스타 스토리에 올려 보세요!'
       : '카톡으로 친구에게 보내 보세요!';
-    var text = '나에게 딱 맞는 영어 선생님은 「' + c.name + '」 (' + pct + '% 매칭) · 배곳 30초 선생님 찾기';
+    var prefix = c.group === 'kid' ? '우리 아이에게 딱 맞는 영어는 ' : '나에게 딱 맞는 영어 선생님은 ';
+    var text = prefix + '「' + c.name + '」 (' + pct + '% 매칭) · 배곳 30초 선생님 찾기';
     if(navigator.share){
-      navigator.share({ title:'나에게 딱 맞는 영어 선생님은 ' + c.name, text:text, url:url })
+      navigator.share({ title:prefix + c.name, text:text, url:url })
         .then(function(){ toast('공유 창을 열었어요! ' + hook); })
         .catch(function(err){ if(err && err.name === 'AbortError') return; copyShare(text, url); });
     } else {
@@ -816,10 +1184,10 @@ a{color:inherit}
   }
 
   /* ───────────── 진입 ───────────── */
-  function readAnswersFromParams(){
+  function readParamsAnswers(keys, validator){
     var a = {};
-    QK.forEach(function(k){ a[k] = pageParams.get(k); });
-    return validAnswers(a) ? a : null;
+    keys.forEach(function(k){ a[k] = pageParams.get(k); });
+    return validator(a) ? a : null;
   }
 
   (function init(){
@@ -833,18 +1201,22 @@ a{color:inherit}
     $('#restartBtn').addEventListener('click', function(){ setUrl(null, null); startQuiz(); });
     $('#bannerBtn').addEventListener('click', function(){
       setUrl(null, null);
-      state.answers = {}; state.slug = null; state.shared = false;
       startQuiz();
     });
 
     var slug = pageParams.get('teacher');
     if(slug && BY_SLUG[slug]){
-      var a = readAnswersFromParams();
-      var shared = !a;
-      if(!a){
-        var c = BY_SLUG[slug];
-        a = { q1:c.sig.q1, q2:c.sig.q2, q3:c.sig.q3, q4:c.sig.q4 };
+      var c = BY_SLUG[slug];
+      var a;
+      if(c.group === 'kid'){
+        a = readParamsAnswers(KK, validKidAnswers);
+        if(!a) a = { k1:c.sig.k1, k2:c.sig.k2 };
+      } else {
+        a = readParamsAnswers(QK, validAdultAnswers);
+        if(!a) a = { q1:c.sig.q1, q2:c.sig.q2, q3:c.sig.q3, q4:c.sig.q4 };
       }
+      var shared = !readParamsAnswers(c.group === 'kid' ? KK : QK, c.group === 'kid' ? validKidAnswers : validAdultAnswers);
+      state.path = c.group;
       state.answers = a;
       renderResult(slug, a, shared);
       showView('result');
